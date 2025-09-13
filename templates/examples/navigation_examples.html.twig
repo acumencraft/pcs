@@ -1,0 +1,259 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ნავიგაციის კომპონენტის მაგალითები - {{ site_name }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <h2 class="mb-4">ნავიგაციის კომპონენტის მაგალითები</h2>
+            <p class="lead">
+                ეს გვერდი გვიჩვენებს სხვადასხვა ვარიანტებს თუ როგორ შეგვიძლია გამოვიყენოთ ნავიგაციის კომპონენტი.
+            </p>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">მარტივი ნავიგაცია</h3>
+                </div>
+                <div class="card-body">
+                    <p>მარტივი ნავიგაცია ძირითადი მენიუს ელემენტებით:</p>
+                    
+                    <div class="example-box border rounded p-3 mb-3">
+                        {% set navigationItems = [
+                            {'label': 'მთავარი', 'path': 'app_homepage', 'icon': 'bi-house-door'},
+                            {'label': 'სტატიები', 'path': 'app_resources_articles_index', 'icon': 'bi-file-text'},
+                            {'label': 'კვლევები', 'path': 'app_resources_research_index', 'icon': 'bi-journal'},
+                            {'label': 'პროგრამები', 'path': 'app_resources_programs_index', 'icon': 'bi-clipboard-check'},
+                            {'label': 'კონტაქტი', 'path': 'app_contact', 'icon': 'bi-envelope'}
+                        ] %}
+                        
+                        {% include 'components/navigation.html.twig' with {
+                            'items': navigationItems,
+                            'brand': 'PCS'
+                        } %}
+                    </div>
+                    
+                    <p>კოდი:</p>
+                    <pre class="bg-light p-3 rounded"><code>{{ "{% set navigationItems = [
+    {'label': 'მთავარი', 'path': 'app_homepage', 'icon': 'bi-house-door'},
+    {'label': 'სტატიები', 'path': 'app_resources_articles_index', 'icon': 'bi-file-text'},
+    {'label': 'კვლევები', 'path': 'app_resources_research_index', 'icon': 'bi-journal'},
+    {'label': 'პროგრამები', 'path': 'app_resources_programs_index', 'icon': 'bi-clipboard-check'},
+    {'label': 'კონტაქტი', 'path': 'app_contact', 'icon': 'bi-envelope'}
+] %}
+
+{% include 'components/navigation.html.twig' with {
+    'items': navigationItems,
+    'brand': 'PCS'
+} %}" }}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">მუქი თემის ნავიგაცია</h3>
+                </div>
+                <div class="card-body">
+                    <p>ნავიგაცია მუქი თემით:</p>
+                    
+                    <div class="example-box border rounded p-3 mb-3">
+                        {% set navigationItems = [
+                            {'label': 'მთავარი', 'path': 'app_homepage', 'icon': 'bi-house-door'},
+                            {'label': 'სტატიები', 'path': 'app_resources_articles_index', 'icon': 'bi-file-text'},
+                            {'label': 'კვლევები', 'path': 'app_resources_research_index', 'icon': 'bi-journal', 'active': true},
+                            {'label': 'პროგრამები', 'path': 'app_resources_programs_index', 'icon': 'bi-clipboard-check'},
+                            {'label': 'კონტაქტი', 'path': 'app_contact', 'icon': 'bi-envelope'}
+                        ] %}
+                        
+                        {% include 'components/navigation.html.twig' with {
+                            'items': navigationItems,
+                            'brand': 'PCS',
+                            'theme': 'dark'
+                        } %}
+                    </div>
+                    
+                    <p>კოდი:</p>
+                    <pre class="bg-light p-3 rounded"><code>{{ "{% set navigationItems = [
+    {'label': 'მთავარი', 'path': 'app_homepage', 'icon': 'bi-house-door'},
+    {'label': 'სტატიები', 'path': 'app_resources_articles_index', 'icon': 'bi-file-text'},
+    {'label': 'კვლევები', 'path': 'app_resources_research_index', 'icon': 'bi-journal', 'active': true},
+    {'label': 'პროგრამები', 'path': 'app_resources_programs_index', 'icon': 'bi-clipboard-check'},
+    {'label': 'კონტაქტი', 'path': 'app_contact', 'icon': 'bi-envelope'}
+] %}
+
+{% include 'components/navigation.html.twig' with {
+    'items': navigationItems,
+    'brand': 'PCS',
+    'theme': 'dark'
+} %}" }}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">ნავიგაცია დროფდაუნ მენიუთი</h3>
+                </div>
+                <div class="card-body">
+                    <p>ნავიგაცია ჩამოსაშლელი მენიუს ელემენტებით:</p>
+                    
+                    <div class="example-box border rounded p-3 mb-3">
+                        {% set navigationItems = [
+                            {'label': 'მთავარი', 'path': 'app_homepage', 'icon': 'bi-house-door'},
+                            {'label': 'სტატიები', 'path': 'app_resources_articles_index', 'icon': 'bi-file-text'},
+                            {
+                                'label': 'კვლევები', 
+                                'path': 'app_resources_research_index', 
+                                'icon': 'bi-journal',
+                                'children': [
+                                    {'label': 'აკადემიური ნაშრომები', 'path': 'app_resources_research_academic'},
+                                    {'label': 'პოლიტიკის დოკუმენტები', 'path': 'app_resources_research_policy'},
+                                    {'label': 'ანგარიშები', 'path': 'app_resources_research_reports'}
+                                ]
+                            },
+                            {'label': 'პროგრამები', 'path': 'app_resources_programs_index', 'icon': 'bi-clipboard-check'},
+                            {'label': 'კონტაქტი', 'path': 'app_contact', 'icon': 'bi-envelope'}
+                        ] %}
+                        
+                        {% include 'components/navigation.html.twig' with {
+                            'items': navigationItems,
+                            'brand': 'PCS'
+                        } %}
+                    </div>
+                    
+                    <p>კოდი:</p>
+                    <pre class="bg-light p-3 rounded"><code>{{ "{% set navigationItems = [
+    {'label': 'მთავარი', 'path': 'app_homepage', 'icon': 'bi-house-door'},
+    {'label': 'სტატიები', 'path': 'app_resources_articles_index', 'icon': 'bi-file-text'},
+    {
+        'label': 'კვლევები', 
+        'path': 'app_resources_research_index', 
+        'icon': 'bi-journal',
+        'children': [
+            {'label': 'აკადემიური ნაშრომები', 'path': 'app_resources_research_academic'},
+            {'label': 'პოლიტიკის დოკუმენტები', 'path': 'app_resources_research_policy'},
+            {'label': 'ანგარიშები', 'path': 'app_resources_research_reports'}
+        ]
+    },
+    {'label': 'პროგრამები', 'path': 'app_resources_programs_index', 'icon': 'bi-clipboard-check'},
+    {'label': 'კონტაქტი', 'path': 'app_contact', 'icon': 'bi-envelope'}
+] %}
+
+{% include 'components/navigation.html.twig' with {
+    'items': navigationItems,
+    'brand': 'PCS'
+} %}" }}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">ნავიგაცია ბრენდის სურათით</h3>
+                </div>
+                <div class="card-body">
+                    <p>ნავიგაცია ბრენდის ლოგოთი:</p>
+                    
+                    <div class="example-box border rounded p-3 mb-3">
+                        {% set navigationItems = [
+                            {'label': 'მთავარი', 'path': 'app_homepage', 'icon': 'bi-house-door'},
+                            {'label': 'სტატიები', 'path': 'app_resources_articles_index', 'icon': 'bi-file-text'},
+                            {'label': 'კვლევები', 'path': 'app_resources_research_index', 'icon': 'bi-journal'},
+                            {'label': 'პროგრამები', 'path': 'app_resources_programs_index', 'icon': 'bi-clipboard-check'},
+                            {'label': 'კონტაქტი', 'path': 'app_contact', 'icon': 'bi-envelope'}
+                        ] %}
+                        
+                        {% include 'components/navigation.html.twig' with {
+                            'items': navigationItems,
+                            'brand': 'PCS',
+                            'brandImage': 'https://picsum.photos/30/30'
+                        } %}
+                    </div>
+                    
+                    <p>კოდი:</p>
+                    <pre class="bg-light p-3 rounded"><code>{{ "{% set navigationItems = [
+    {'label': 'მთავარი', 'path': 'app_homepage', 'icon': 'bi-house-door'},
+    {'label': 'სტატიები', 'path': 'app_resources_articles_index', 'icon': 'bi-file-text'},
+    {'label': 'კვლევები', 'path': 'app_resources_research_index', 'icon': 'bi-journal'},
+    {'label': 'პროგრამები', 'path': 'app_resources_programs_index', 'icon': 'bi-clipboard-check'},
+    {'label': 'კონტაქტი', 'path': 'app_contact', 'icon': 'bi-envelope'}
+] %}
+
+{% include 'components/navigation.html.twig' with {
+    'items': navigationItems,
+    'brand': 'PCS',
+    'brandImage': 'https://picsum.photos/30/30'
+} %}" }}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">პოზიციონირებული ნავიგაცია</h3>
+                </div>
+                <div class="card-body">
+                    <p>ნავიგაცია პოზიციონირების პარამეტრით (მაგალითად, sticky-top):</p>
+                    
+                    <div class="example-box border rounded p-3 mb-3">
+                        {% set navigationItems = [
+                            {'label': 'მთავარი', 'path': 'app_homepage', 'icon': 'bi-house-door'},
+                            {'label': 'სტატიები', 'path': 'app_resources_articles_index', 'icon': 'bi-file-text'},
+                            {'label': 'კვლევები', 'path': 'app_resources_research_index', 'icon': 'bi-journal'},
+                            {'label': 'პროგრამები', 'path': 'app_resources_programs_index', 'icon': 'bi-clipboard-check'},
+                            {'label': 'კონტაქტი', 'path': 'app_contact', 'icon': 'bi-envelope'}
+                        ] %}
+                        
+                        {% include 'components/navigation.html.twig' with {
+                            'items': navigationItems,
+                            'brand': 'PCS',
+                            'position': 'sticky-top'
+                        } %}
+                    </div>
+                    
+                    <p>კოდი:</p>
+                    <pre class="bg-light p-3 rounded"><code>{{ "{% set navigationItems = [
+    {'label': 'მთავარი', 'path': 'app_homepage', 'icon': 'bi-house-door'},
+    {'label': 'სტატიები', 'path': 'app_resources_articles_index', 'icon': 'bi-file-text'},
+    {'label': 'კვლევები', 'path': 'app_resources_research_index', 'icon': 'bi-journal'},
+    {'label': 'პროგრამები', 'path': 'app_resources_programs_index', 'icon': 'bi-clipboard-check'},
+    {'label': 'კონტაქტი', 'path': 'app_contact', 'icon': 'bi-envelope'}
+] %}
+
+{% include 'components/navigation.html.twig' with {
+    'items': navigationItems,
+    'brand': 'PCS',
+    'position': 'sticky-top'
+} %}" }}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    .example-box {
+        overflow: hidden;
+    }
+</style>
+{% endblock %}

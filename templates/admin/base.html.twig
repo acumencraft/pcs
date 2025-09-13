@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PCS ადმინისტრირება{% endblock %}</title>
+    
+    {# Bootstrap 5 CDN #}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    {# Font Awesome #}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+    
+    {# Inter Font #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    {# ქართული ფონტები #}
+    <link rel="stylesheet" href="{{ asset('css/pcs-fonts.css') }}">
+    
+    {# Custom CSS #}
+    <link href="{{ asset('css/pcs-custom.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/pcs-admin.css') }}" rel="stylesheet">
+    
+    {% block stylesheets %}{% endblock %}
+</head>
+<body class="pcs-admin-body">
+    <div class="container-fluid">
+        <div class="row">
+            {# სანავიგაციო პანელი #}
+            <nav id="pcs-admin-sidebar" class="col-md-3 col-lg-2 d-md-block bg-dark sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <div class="px-3 mb-4">
+                        <a href="{{ path('app_home') }}" class="d-flex align-items-center text-decoration-none">
+                            <img src="{{ asset('images/pcs-logo.svg') }}" alt="PCS Logo" height="30">
+                            <span class="fs-4 ms-2 text-white pcs-georgian-title">PCS Admin</span>
+                        </a>
+                    </div>
+                    
+                    <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mb-1 text-muted">
+                        <span>მართვა</span>
+                    </h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link {% if app.request.get('_route') == 'app_admin_dashboard' %}active{% endif %}" href="{{ path('app_admin_dashboard') }}">
+                                <i class="bi bi-speedometer2 me-2"></i>
+                                დაშბორდი
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if app.request.get('_route') starts with 'app_admin_users' %}active{% endif %}" href="{{ path('app_admin_users') }}">
+                                <i class="bi bi-people me-2"></i>
+                                მომხმარებლები
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if app.request.get('_route') starts with 'app_admin_projects' %}active{% endif %}" href="{{ path('app_admin_projects') }}">
+                                <i class="bi bi-folder me-2"></i>
+                                პროექტები
+                            </a>
+                        </li>
+                    </ul>
+                    
+                    <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                        <span>შინაარსი</span>
+                    </h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link {% if app.request.get('_route') starts with 'app_admin_articles' %}active{% endif %}" href="{{ path('app_admin_articles') }}">
+                                <i class="bi bi-file-text me-2"></i>
+                                სტატიები
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if app.request.get('_route') starts with 'app_admin_publications' %}active{% endif %}" href="{{ path('app_admin_publications') }}">
+                                <i class="bi bi-journal me-2"></i>
+                                პუბლიკაციები
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if app.request.get('_route') starts with 'app_admin_resources' %}active{% endif %}" href="{{ path('app_admin_resources') }}">
+                                <i class="bi bi-database me-2"></i>
+                                რესურსები
+                            </a>
+                        </li>
+                    </ul>
+                    
+                    <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                        <span>სისტემა</span>
+                    </h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link {% if app.request.get('_route') starts with 'app_admin_reviews' %}active{% endif %}" href="{{ path('app_admin_reviews') }}">
+                                <i class="bi bi-check-circle me-2"></i>
+                                განხილვები
+                                {% if pending_reviews_count is defined and pending_reviews_count > 0 %}
+                                    <span class="badge bg-danger rounded-pill ms-1">{{ pending_reviews_count }}</span>
+                                {% endif %}
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if app.request.get('_route') starts with 'app_admin_settings' %}active{% endif %}" href="{{ path('app_admin_settings') }}">
+                                <i class="bi bi-gear me-2"></i>
+                                პარამეტრები
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if app.request.get('_route') starts with 'app_admin_logs' %}active{% endif %}" href="{{ path('app_admin_logs') }}">
+                                <i class="bi bi-list-ul me-2"></i>
+                                ლოგები
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            {# მთავარი შიგთავსი #}
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <button type="button" class="btn btn-sm btn-outline-secondary d-md-none" data-bs-toggle="collapse" data-bs-target="#pcs-admin-sidebar">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person me-1"></i>
+                                {{ app.user.firstName }}
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li><a class="dropdown-item" href="{{ path('app_profile') }}">ჩემი პროფილი</a></li>
+                                <li><a class="dropdown-item" href="{{ path('app_home') }}">საიტზე დაბრუნება</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{{ path('app_logout') }}">გასვლა</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                {# ფლეშ შეტყობინებები #}
+                {% include 'components/flash_messages.html.twig' %}
+                
+                {# მთავარი შიგთავსი #}
+                {% block body %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    {# Bootstrap JS #}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    
+    {# Chart.js #}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js" integrity="sha384-FcQlsUOd0TJjROrBxhJdUhXTUgNJQxTMcxZe6nHbaEfFL1zjQ+bq/uRoBQxb0KMo" crossorigin="anonymous"></script>
+    
+    {# Custom JS #}
+    <script src="{{ asset('js/pcs-custom.js') }}"></script>
+    <script src="{{ asset('js/pcs-admin.js') }}"></script>
+    
+    {% block javascripts %}{% endblock %}
+</body>
+</html>

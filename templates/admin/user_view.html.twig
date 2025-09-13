@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}User Details{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <h1>User Details</h1>
+            
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ user.firstName }} {{ user.lastName }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">{{ user.email }}</h6>
+                    
+                    <p>
+                        <strong>ID:</strong> {{ user.id }}<br>
+                        <strong>Name (English):</strong> {{ user.firstName }} {{ user.lastName }}<br>
+                        <strong>Name (Georgian):</strong> {{ user.firstName_ka }} {{ user.lastName_ka }}<br>
+                        <strong>Email:</strong> {{ user.email }}<br>
+                        <strong>Email Verified:</strong> {{ user.isVerified ? 'Yes' : 'No' }}<br>
+                        <strong>Roles:</strong> {{ user.roles|join(', ') }}<br>
+                        <strong>Created:</strong> {{ user.createdAt|date('Y-m-d H:i:s') }}<br>
+                        <strong>Last Updated:</strong> {{ user.updatedAt|date('Y-m-d H:i:s') }}
+                    </p>
+                    
+                    <a href="{{ path('app_admin_users') }}" class="btn btn-secondary">Back to User List</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

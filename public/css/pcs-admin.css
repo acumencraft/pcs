@@ -1,0 +1,292 @@
+/**
+ * PCS - Person • Crime • Society
+ * Admin Panel Styles
+ */
+
+/* ===== ქართული ფონტების გამოყენება ადმინ პანელში ===== */
+.pcs-admin-body {
+    min-height: 100vh;
+    font-family: var(--pcs-font-base, 'BPG Glaho Web', 'Inter', sans-serif);
+}
+
+.pcs-georgian-title {
+    font-family: 'BPG Nino Mtavruli', 'Noto Sans Georgian', sans-serif;
+    font-weight: var(--pcs-font-bold, 700);
+}
+
+/* ===== სანავიგაციო პანელი ===== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+    background-color: var(--pcs-gray-900) !important;
+}
+
+.sidebar .nav-link {
+    color: var(--pcs-gray-200);
+    padding: 0.75rem 1rem;
+    border-left: 3px solid transparent;
+}
+
+.sidebar .nav-link:hover {
+    color: var(--pcs-white);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar .nav-link.active {
+    color: var(--pcs-primary);
+    background-color: rgba(var(--pcs-primary-rgb), 0.1);
+    border-left: 3px solid var(--pcs-primary);
+}
+
+.sidebar .nav-link i {
+    margin-right: 0.5rem;
+}
+
+.sidebar-heading {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    padding: 1rem;
+    color: var(--pcs-gray-400);
+}
+
+@media (max-width: 767.98px) {
+    .sidebar {
+        top: 5rem;
+    }
+}
+
+/* ===== დაშბორდი ===== */
+.pcs-quick-action-card {
+    padding: 1.5rem;
+    text-align: center;
+    background-color: var(--pcs-gray-100);
+    border-radius: var(--pcs-border-radius);
+    transition: all 0.3s ease;
+}
+
+.pcs-quick-action-card:hover {
+    background-color: var(--pcs-primary-light);
+    transform: translateY(-5px);
+}
+
+.pcs-quick-action-card .pcs-icon-container {
+    margin: 0 auto;
+    font-size: 1.5rem;
+}
+
+.pcs-quick-action-card h5 {
+    color: var(--pcs-gray-700);
+    margin-bottom: 0;
+}
+
+/* ===== ცხრილები ===== */
+.pcs-admin-table {
+    font-size: 0.9rem;
+}
+
+.pcs-admin-table thead {
+    background-color: var(--pcs-gray-100);
+}
+
+.pcs-admin-table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--pcs-gray-600);
+}
+
+.pcs-admin-table td {
+    vertical-align: middle;
+}
+
+.pcs-admin-table .pcs-actions {
+    width: 1%;
+    white-space: nowrap;
+}
+
+/* ===== ფორმები ===== */
+.pcs-admin-form {
+    max-width: 800px;
+}
+
+.pcs-admin-form .form-label {
+    font-weight: 500;
+}
+
+.pcs-admin-form .form-text {
+    font-size: 0.8rem;
+}
+
+.pcs-admin-form .required:after {
+    content: " *";
+    color: var(--pcs-danger);
+}
+
+.pcs-admin-form .pcs-file-preview {
+    max-width: 200px;
+    max-height: 200px;
+    border: 1px solid var(--pcs-gray-300);
+    border-radius: var(--pcs-border-radius);
+    padding: 3px;
+    margin-top: 0.5rem;
+}
+
+.pcs-drag-area {
+    border: 2px dashed var(--pcs-gray-300);
+    border-radius: var(--pcs-border-radius);
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.pcs-drag-area:hover, 
+.pcs-drag-area.active {
+    border-color: var(--pcs-primary);
+    background-color: rgba(var(--pcs-primary-rgb), 0.05);
+}
+
+/* ===== ფილტრაცია ===== */
+.pcs-filter-form {
+    background-color: var(--pcs-gray-100);
+    padding: 1rem;
+    border-radius: var(--pcs-border-radius);
+    margin-bottom: 1.5rem;
+}
+
+.pcs-filter-form .form-control, 
+.pcs-filter-form .form-select {
+    font-size: 0.9rem;
+}
+
+/* ===== სორტირება ===== */
+.pcs-sort-handle {
+    cursor: move;
+    color: var(--pcs-gray-500);
+}
+
+.pcs-sortable-item {
+    background-color: var(--pcs-white);
+    border: 1px solid var(--pcs-gray-200);
+    border-radius: var(--pcs-border-radius);
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ===== განხილვები ===== */
+.pcs-review-timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.pcs-review-timeline:before {
+    content: "";
+    position: absolute;
+    left: 0.75rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--pcs-gray-300);
+}
+
+.pcs-review-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+}
+
+.pcs-review-item:before {
+    content: "";
+    position: absolute;
+    left: -2rem;
+    top: 0.25rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background-color: var(--pcs-white);
+    border: 2px solid var(--pcs-primary);
+}
+
+.pcs-review-item:last-child {
+    padding-bottom: 0;
+}
+
+.pcs-review-content {
+    background-color: var(--pcs-gray-100);
+    border-radius: var(--pcs-border-radius);
+    padding: 1rem;
+}
+
+/* ===== დიფები ===== */
+.pcs-diff {
+    font-family: monospace;
+    white-space: pre-wrap;
+    line-height: 1.5;
+    background-color: var(--pcs-gray-100);
+    padding: 1rem;
+    border-radius: var(--pcs-border-radius);
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.pcs-diff-add {
+    background-color: rgba(var(--pcs-success-rgb), 0.2);
+    color: var(--pcs-success);
+}
+
+.pcs-diff-remove {
+    background-color: rgba(var(--pcs-danger-rgb), 0.2);
+    color: var(--pcs-danger);
+    text-decoration: line-through;
+}
+
+/* ===== ბარათები ===== */
+.pcs-card.border-primary {
+    border-top: 3px solid var(--pcs-primary);
+}
+
+.pcs-card.border-success {
+    border-top: 3px solid var(--pcs-success);
+}
+
+.pcs-card.border-info {
+    border-top: 3px solid var(--pcs-info);
+}
+
+.pcs-card.border-warning {
+    border-top: 3px solid var(--pcs-warning);
+}
+
+.pcs-card.border-danger {
+    border-top: 3px solid var(--pcs-danger);
+}
+
+/* ===== ხატულები ===== */
+.pcs-icon-container {
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.25rem;
+}
+
+/* ===== ანიმაციები ===== */
+.pcs-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

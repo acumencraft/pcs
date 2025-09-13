@@ -1,0 +1,70 @@
+{# templates/components/pagination.html.twig #}
+{# ეს კომპონენტი გამოიყენება სიების პაგინაციისთვის #}
+{# პარამეტრები: #}
+{# - pagination - პაგინაციის ობიექტი #}
+{# - route - მარშრუტის სახელი #}
+{# - route_params - მარშრუტის პარამეტრები (არააუცილებელი) #}
+
+{% if pagination.pageCount > 1 %}
+<nav aria-label="გვერდები">
+    <ul class="pagination pcs-pagination justify-content-center">
+        {# წინა გვერდის ლინკი #}
+        {% if pagination.hasPreviousPage %}
+            <li class="page-item">
+                <a class="page-link" href="{{ path(route, (route_params|default({}))|merge({'page': pagination.previousPage})) }}" aria-label="წინა">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+        {% else %}
+            <li class="page-item disabled">
+                <span class="page-link">&laquo;</span>
+            </li>
+        {% endif %}
+        
+        {# გვერდების ნომრები #}
+        {% set startPage = max(1, pagination.currentPage - 2) %}
+        {% set endPage = min(pagination.pageCount, pagination.currentPage + 2) %}
+        
+        {% if startPage > 1 %}
+            <li class="page-item">
+                <a class="page-link" href="{{ path(route, (route_params|default({}))|merge({'page': 1})) }}">1</a>
+            </li>
+            {% if startPage > 2 %}
+                <li class="page-item disabled">
+                    <span class="page-link">...</span>
+                </li>
+            {% endif %}
+        {% endif %}
+        
+        {% for i in startPage..endPage %}
+            <li class="page-item {{ (i == pagination.currentPage) ? 'active' : '' }}">
+                <a class="page-link" href="{{ path(route, (route_params|default({}))|merge({'page': i})) }}">{{ i }}</a>
+            </li>
+        {% endfor %}
+        
+        {% if endPage < pagination.pageCount %}
+            {% if endPage < pagination.pageCount - 1 %}
+                <li class="page-item disabled">
+                    <span class="page-link">...</span>
+                </li>
+            {% endif %}
+            <li class="page-item">
+                <a class="page-link" href="{{ path(route, (route_params|default({}))|merge({'page': pagination.pageCount})) }}">{{ pagination.pageCount }}</a>
+            </li>
+        {% endif %}
+        
+        {# შემდეგი გვერდის ლინკი #}
+        {% if pagination.hasNextPage %}
+            <li class="page-item">
+                <a class="page-link" href="{{ path(route, (route_params|default({}))|merge({'page': pagination.nextPage})) }}" aria-label="შემდეგი">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+        {% else %}
+            <li class="page-item disabled">
+                <span class="page-link">&raquo;</span>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}

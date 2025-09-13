@@ -1,0 +1,59 @@
+{% set type = type|default('view') %}
+{% set outline = outline|default(false) %}
+{% set iconOnly = iconOnly|default(false) %}
+{% set disabled = disabled|default(false) %}
+{% set title = title|default(null) %}
+{% set text = text|default(null) %}
+{% set url = url|default('#') %}
+{% set method = method|default('get') %}
+{% set csrfToken = csrfToken|default(null) %}
+{% set confirmMessage = confirmMessage|default(null) %}
+
+{% set icon = icon|default(
+    type == 'add' ? 'fas fa-plus' :
+    type == 'edit' ? 'fas fa-edit' :
+    type == 'view' ? 'fas fa-eye' :
+    type == 'send' ? 'fas fa-paper-plane' :
+    type == 'delete' ? 'fas fa-trash-alt' : 'fas fa-check'
+) %}
+
+{% set buttonTitle = title|default(
+    type == 'add' ? 'დამატება' :
+    type == 'edit' ? 'რედაქტირება' :
+    type == 'view' ? 'ნახვა' :
+    type == 'send' ? 'გაგზავნა' :
+    type == 'delete' ? 'წაშლა' : 'მოქმედება'
+) %}
+
+{% set buttonClass = 'pcs-action-button ' ~ type %}
+{% if outline %}
+    {% set buttonClass = buttonClass ~ ' outline' %}
+{% endif %}
+{% if iconOnly %}
+    {% set buttonClass = buttonClass ~ ' icon-only' %}
+{% endif %}
+{% if disabled %}
+    {% set buttonClass = buttonClass ~ ' disabled' %}
+{% endif %}
+{% set buttonClass = buttonClass ~ ' ' ~ (class|default('')) %}
+
+{% if method|lower != 'get' %}
+    <form action="{{ url }}" method="{{ method }}" class="d-inline"{% if confirmMessage %} onsubmit="return confirm('{{ confirmMessage }}')"{% endif %}>
+        {% if csrfToken %}
+            <input type="hidden" name="_token" value="{{ csrfToken }}">
+        {% endif %}
+        <button type="submit" class="{{ buttonClass }}" {% if disabled %}disabled{% endif %} title="{{ buttonTitle }}">
+            <i class="{{ icon }}"></i>
+            {% if not iconOnly and text %}
+                {{ text }}
+            {% endif %}
+        </button>
+    </form>
+{% else %}
+    <a href="{{ disabled ? '#' : url }}" class="{{ buttonClass }}" title="{{ buttonTitle }}"{% if confirmMessage %} onclick="return confirm('{{ confirmMessage }}')"{% endif %}>
+        <i class="{{ icon }}"></i>
+        {% if not iconOnly and text %}
+            {{ text }}
+        {% endif %}
+    </a>
+{% endif %}

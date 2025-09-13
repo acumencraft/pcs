@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Test Statistics{% endblock %}
+
+{% block body %}
+<div class="container">
+    <h1>Test Statistics</h1>
+    
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Value</th>
+                    <th>Unit</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for stat in statistics %}
+                    <tr>
+                        <td>{{ stat.id }}</td>
+                        <td>{{ stat.title }}</td>
+                        <td>{{ stat.value }}</td>
+                        <td>{% if stat.unit %}{{ stat.unit }}{% endif %}</td>
+                        <td>
+                            {% if stat.status is defined %}
+                                {% if stat.status.value is defined %}
+                                    {{ stat.status.value }}
+                                {% else %}
+                                    {{ stat.status }}
+                                {% endif %}
+                            {% else %}
+                                Status not available
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5">No statistics found</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

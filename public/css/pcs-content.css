@@ -1,0 +1,1238 @@
+/**
+ * PCS - Person • Crime • Society
+ * Content Components Styles
+ */
+
+/* ===== მოქმედების ღილაკები ===== */
+.pcs-action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.pcs-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--pcs-font-medium);
+    font-size: var(--pcs-text-sm);
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.pcs-action-button i {
+    margin-right: 0.5rem;
+}
+
+.pcs-action-button.icon-only {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+}
+
+.pcs-action-button.icon-only i {
+    margin-right: 0;
+}
+
+/* Primary Action Button - Add/Create */
+.pcs-action-button.add {
+    background-color: var(--pcs-primary-600);
+    color: var(--pcs-white);
+    border-color: var(--pcs-primary-600);
+}
+
+.pcs-action-button.add:hover {
+    background-color: var(--pcs-primary-700);
+    border-color: var(--pcs-primary-700);
+}
+
+/* Edit Action Button */
+.pcs-action-button.edit {
+    background-color: var(--pcs-yellow-500);
+    color: var(--pcs-gray-900);
+    border-color: var(--pcs-yellow-500);
+}
+
+.pcs-action-button.edit:hover {
+    background-color: var(--pcs-yellow-600);
+    border-color: var(--pcs-yellow-600);
+}
+
+/* View Action Button */
+.pcs-action-button.view {
+    background-color: var(--pcs-gray-100);
+    color: var(--pcs-gray-700);
+    border-color: var(--pcs-gray-300);
+}
+
+.pcs-action-button.view:hover {
+    background-color: var(--pcs-gray-200);
+    border-color: var(--pcs-gray-400);
+}
+
+/* Send Action Button */
+.pcs-action-button.send {
+    background-color: var(--pcs-blue-500);
+    color: var(--pcs-white);
+    border-color: var(--pcs-blue-500);
+}
+
+.pcs-action-button.send:hover {
+    background-color: var(--pcs-blue-600);
+    border-color: var(--pcs-blue-600);
+}
+
+/* Delete Action Button */
+.pcs-action-button.delete {
+    background-color: var(--pcs-red-500);
+    color: var(--pcs-white);
+    border-color: var(--pcs-red-500);
+}
+
+.pcs-action-button.delete:hover {
+    background-color: var(--pcs-red-600);
+    border-color: var(--pcs-red-600);
+}
+
+/* Outline Variants */
+.pcs-action-button.outline {
+    background-color: transparent;
+}
+
+.pcs-action-button.outline.add {
+    color: var(--pcs-primary-600);
+    border-color: var(--pcs-primary-600);
+}
+
+.pcs-action-button.outline.add:hover {
+    background-color: var(--pcs-primary-50);
+}
+
+.pcs-action-button.outline.edit {
+    color: var(--pcs-yellow-600);
+    border-color: var(--pcs-yellow-500);
+}
+
+.pcs-action-button.outline.edit:hover {
+    background-color: var(--pcs-yellow-50);
+}
+
+.pcs-action-button.outline.view {
+    color: var(--pcs-gray-700);
+    border-color: var(--pcs-gray-300);
+}
+
+.pcs-action-button.outline.view:hover {
+    background-color: var(--pcs-gray-100);
+}
+
+.pcs-action-button.outline.send {
+    color: var(--pcs-blue-600);
+    border-color: var(--pcs-blue-500);
+}
+
+.pcs-action-button.outline.send:hover {
+    background-color: var(--pcs-blue-50);
+}
+
+.pcs-action-button.outline.delete {
+    color: var(--pcs-red-600);
+    border-color: var(--pcs-red-500);
+}
+
+.pcs-action-button.outline.delete:hover {
+    background-color: var(--pcs-red-50);
+}
+
+/* Disabled state */
+.pcs-action-button.disabled,
+.pcs-action-button:disabled {
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+/* ===== ნავიგაცია ===== */
+.pcs-navbar {
+    padding: 0.75rem 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    transition: all 0.3s ease;
+}
+
+.pcs-navbar .navbar-brand {
+    font-weight: var(--pcs-font-bold);
+    font-family: var(--pcs-font-georgian);
+    font-size: var(--pcs-text-xl);
+    color: var(--pcs-primary-600);
+}
+
+.pcs-navbar .navbar-nav .nav-link {
+    font-weight: var(--pcs-font-medium);
+    color: var(--pcs-gray-700);
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    transition: all 0.2s ease;
+}
+
+.pcs-navbar .navbar-nav .nav-link:hover {
+    color: var(--pcs-primary-600);
+    background-color: var(--pcs-primary-50);
+}
+
+.pcs-navbar .navbar-nav .nav-link.active {
+    color: var(--pcs-primary-600);
+    background-color: var(--pcs-primary-100);
+    position: relative;
+}
+
+.pcs-navbar .navbar-nav .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 2px;
+    background-color: var(--pcs-primary-600);
+    border-radius: 2px;
+}
+
+.pcs-navbar.navbar-dark .navbar-nav .nav-link {
+    color: var(--pcs-gray-200);
+}
+
+.pcs-navbar.navbar-dark .navbar-nav .nav-link:hover {
+    color: var(--pcs-white);
+    background-color: rgba(255,255,255,0.1);
+}
+
+.pcs-navbar.navbar-dark .navbar-nav .nav-link.active {
+    color: var(--pcs-white);
+    background-color: rgba(255,255,255,0.15);
+}
+
+.pcs-navbar.navbar-dark .navbar-nav .nav-link.active::after {
+    background-color: var(--pcs-white);
+}
+
+/* მობილური ნავიგაცია */
+@media (max-width: 991.98px) {
+    .pcs-navbar .navbar-collapse {
+        margin-top: 1rem;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        background-color: var(--pcs-white);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .pcs-navbar.navbar-dark .navbar-collapse {
+        background-color: var(--pcs-gray-800);
+    }
+    
+    .pcs-navbar .navbar-nav .nav-link {
+        padding: 0.75rem 1rem;
+        margin: 0.25rem 0;
+    }
+}
+
+/* ===== ბარათები ===== */
+.pcs-card {
+    background-color: var(--pcs-white);
+    border-radius: 0.75rem;
+    border: 1px solid var(--pcs-gray-200);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.pcs-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    border-color: var(--pcs-gray-300);
+}
+
+.pcs-card-header {
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--pcs-gray-100);
+}
+
+.pcs-card-title {
+    margin: 0;
+    font-size: var(--pcs-text-xl);
+    font-weight: var(--pcs-font-semibold);
+    color: var(--pcs-gray-900);
+    line-height: 1.4;
+}
+
+.pcs-card-subtitle {
+    margin-top: 0.5rem;
+    font-size: var(--pcs-text-sm);
+    color: var(--pcs-gray-600);
+}
+
+.pcs-card-body {
+    padding: 1.25rem;
+    flex: 1 1 auto;
+}
+
+.pcs-card-text {
+    color: var(--pcs-gray-700);
+    font-size: var(--pcs-text-base);
+    line-height: 1.6;
+}
+
+.pcs-card-footer {
+    padding: 1.25rem;
+    border-top: 1px solid var(--pcs-gray-100);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pcs-card-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.pcs-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--pcs-primary-600);
+    font-weight: var(--pcs-font-medium);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.pcs-card-link:hover {
+    color: var(--pcs-primary-700);
+    gap: 0.75rem;
+}
+
+.pcs-card-tag {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.25rem 0.75rem;
+    font-size: var(--pcs-text-xs);
+    font-weight: var(--pcs-font-semibold);
+    border-radius: 1rem;
+    z-index: 10;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.pcs-card-tag-info {
+    background-color: var(--pcs-info-100);
+    color: var(--pcs-info-700);
+}
+
+.pcs-card-tag-success {
+    background-color: var(--pcs-success-100);
+    color: var(--pcs-success-700);
+}
+
+.pcs-card-tag-warning {
+    background-color: var(--pcs-warning-100);
+    color: var(--pcs-warning-700);
+}
+
+.pcs-card-tag-danger {
+    background-color: var(--pcs-danger-100);
+    color: var(--pcs-danger-700);
+}
+
+.pcs-card-tag-primary {
+    background-color: var(--pcs-primary-100);
+    color: var(--pcs-primary-700);
+}
+
+.pcs-card-meta {
+    padding: 0 1.25rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: var(--pcs-text-sm);
+    color: var(--pcs-gray-600);
+}
+
+.pcs-card-meta .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pcs-card-meta .meta-label {
+    font-weight: var(--pcs-font-medium);
+}
+
+/* კვლევითი ბარათი */
+.pcs-card-research {
+    border-top: 4px solid var(--pcs-primary-600);
+}
+
+.pcs-card-research .pcs-card-subtitle {
+    font-style: italic;
+}
+
+/* სტატისტიკის ბარათი */
+.pcs-card-statistics {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--pcs-primary-50), var(--pcs-primary-100));
+    border: 1px solid var(--pcs-primary-200);
+    border-radius: 1rem;
+}
+
+.pcs-card-statistics .stat-number {
+    font-size: 2.5rem;
+    font-weight: var(--pcs-font-bold);
+    color: var(--pcs-primary-600);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.pcs-card-statistics .stat-label {
+    font-size: 0.875rem;
+    color: var(--pcs-gray-700);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: var(--pcs-font-medium);
+}
+
+/* პროგრამის ბარათი */
+.pcs-card-program {
+    border-left: 4px solid var(--pcs-success-600);
+}
+
+.pcs-card-program .program-location {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    color: var(--pcs-gray-600);
+    font-size: var(--pcs-text-sm);
+}
+
+.pcs-card-program .program-location i {
+    color: var(--pcs-success-600);
+}
+
+/* მობილური სტილები */
+@media (max-width: 768px) {
+    .pcs-card {
+        margin-bottom: 1.5rem;
+    }
+
+    .pcs-card-header,
+    .pcs-card-body,
+    .pcs-card-footer,
+    .pcs-card-meta {
+        padding: 1rem;
+    }
+
+    .pcs-card-title {
+        font-size: var(--pcs-text-lg);
+    }
+}
+
+/* ===== გვერდის სათაური ===== */
+.pcs-page-header {
+    background-color: var(--pcs-gray-50);
+    border-bottom: 1px solid var(--pcs-gray-200);
+    position: relative;
+}
+
+.pcs-page-header h1 {
+    color: var(--pcs-gray-900);
+    font-weight: var(--pcs-font-semibold);
+    font-size: var(--pcs-text-3xl);
+}
+
+.pcs-page-header .lead {
+    color: var(--pcs-gray-600);
+    font-size: var(--pcs-text-base);
+}
+
+/* ფონის სურათით სათაური */
+.pcs-page-header-with-image {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    padding: 3rem 0;
+}
+
+.pcs-page-header-with-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.pcs-page-header-with-image .container {
+    position: relative;
+    z-index: 2;
+}
+
+.pcs-page-header-with-image h1 {
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.pcs-page-header-with-image .lead {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* მუქი თემა */
+.pcs-page-header-dark {
+    background-color: var(--pcs-gray-800);
+}
+
+.pcs-page-header-dark h1 {
+    color: #fff;
+}
+
+.pcs-page-header-dark .lead {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ===== კონტენტის ბარათი ===== */
+.pcs-card {
+    position: relative;
+    border-radius: 8px;
+    border: 1px solid var(--pcs-gray-200);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.pcs-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-color: var(--pcs-gray-300);
+}
+
+.pcs-card .card-img-top {
+    height: 180px;
+    object-fit: cover;
+}
+
+.pcs-card-img-placeholder {
+    height: 180px;
+    background-color: var(--pcs-gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pcs-gray-400);
+}
+
+.pcs-card .card-body {
+    padding: 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.pcs-card .card-title {
+    font-weight: var(--pcs-font-semibold);
+    margin-bottom: 0.75rem;
+}
+
+.pcs-card .card-text {
+    color: var(--pcs-gray-700);
+    margin-bottom: 1rem;
+    flex: 1;
+}
+
+.pcs-card .btn-outline-primary {
+    border-width: 1px;
+}
+
+.pcs-avatar-placeholder {
+    width: 32px;
+    height: 32px;
+    background-color: var(--pcs-gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pcs-gray-500);
+}
+
+/* ===== სტატიის გვერდი ===== */
+.pcs-article {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.pcs-article-header {
+    margin-bottom: 2rem;
+}
+
+.pcs-article-header .article-title {
+    font-size: var(--pcs-text-3xl);
+    margin-bottom: 1rem;
+}
+
+.pcs-article-header .article-meta {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    color: var(--pcs-gray-600);
+    font-size: var(--pcs-text-sm);
+}
+
+.pcs-article-header .article-author {
+    display: flex;
+    align-items: center;
+    margin-right: 1.5rem;
+}
+
+.pcs-article-header .author-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 0.75rem;
+    object-fit: cover;
+}
+
+.pcs-article-featured-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.pcs-article-content {
+    font-size: var(--pcs-text-base);
+    line-height: var(--pcs-leading-relaxed);
+    color: var(--pcs-gray-800);
+}
+
+.pcs-article-content p {
+    margin-bottom: 1.5rem;
+}
+
+.pcs-article-content h2 {
+    font-size: var(--pcs-text-2xl);
+    margin: 2rem 0 1rem;
+    color: var(--pcs-gray-900);
+}
+
+.pcs-article-content h3 {
+    font-size: var(--pcs-text-xl);
+    margin: 1.5rem 0 1rem;
+    color: var(--pcs-gray-900);
+}
+
+.pcs-article-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    margin: 1.5rem 0;
+}
+
+.pcs-article-content blockquote {
+    border-left: 3px solid var(--pcs-primary);
+    padding-left: 1.5rem;
+    margin-left: 0;
+    color: var(--pcs-gray-700);
+    font-style: italic;
+}
+
+.pcs-article-content code {
+    background-color: var(--pcs-gray-100);
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    font-family: var(--pcs-font-monospace);
+    font-size: 0.9em;
+}
+
+.pcs-article-content pre {
+    background-color: var(--pcs-gray-100);
+    padding: 1rem;
+    border-radius: 5px;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+}
+
+.pcs-article-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.pcs-article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2rem 0;
+}
+
+.pcs-article-tag {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    background-color: var(--pcs-gray-100);
+    border-radius: 30px;
+    color: var(--pcs-gray-700);
+    font-size: var(--pcs-text-xs);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.pcs-article-tag:hover {
+    background-color: var(--pcs-gray-200);
+    color: var(--pcs-gray-900);
+}
+
+/* ===== პროექტის გვერდი ===== */
+.pcs-project {
+    margin-bottom: 3rem;
+}
+
+.pcs-project-header {
+    margin-bottom: 2rem;
+}
+
+.pcs-project-header .project-title {
+    font-size: var(--pcs-text-3xl);
+    margin-bottom: 1rem;
+}
+
+.pcs-project-details {
+    background-color: var(--pcs-gray-50);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.pcs-project-details .detail-item {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: flex-start;
+}
+
+.pcs-project-details .detail-label {
+    font-weight: var(--pcs-font-semibold);
+    width: 150px;
+    color: var(--pcs-gray-700);
+}
+
+.pcs-project-details .detail-value {
+    flex: 1;
+}
+
+.pcs-project-timeline {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 2rem;
+}
+
+.pcs-project-timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--pcs-primary-300);
+}
+
+.pcs-timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--pcs-gray-100);
+}
+
+.pcs-timeline-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.pcs-timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--pcs-primary);
+    border: 2px solid white;
+}
+
+.pcs-timeline-date {
+    font-size: var(--pcs-text-sm);
+    color: var(--pcs-gray-600);
+    margin-bottom: 0.5rem;
+}
+
+.pcs-timeline-title {
+    font-weight: var(--pcs-font-semibold);
+    margin-bottom: 0.5rem;
+}
+
+.pcs-timeline-description {
+    color: var(--pcs-gray-700);
+}
+
+.pcs-project-team {
+    margin-top: 2rem;
+}
+
+.pcs-team-member {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background-color: var(--pcs-gray-50);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.pcs-team-member:hover {
+    background-color: var(--pcs-gray-100);
+}
+
+.pcs-team-member-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 1rem;
+}
+
+.pcs-team-member-info {
+    flex: 1;
+}
+
+.pcs-team-member-name {
+    font-weight: var(--pcs-font-semibold);
+    margin-bottom: 0.25rem;
+}
+
+.pcs-team-member-role {
+    font-size: var(--pcs-text-sm);
+    color: var(--pcs-gray-600);
+}
+
+/* ===== კვლევის გვერდი ===== */
+.pcs-research {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.pcs-research-header {
+    margin-bottom: 2rem;
+}
+
+.pcs-research-header .research-title {
+    font-size: var(--pcs-text-3xl);
+    margin-bottom: 1rem;
+}
+
+.pcs-research-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--pcs-gray-600);
+    font-size: var(--pcs-text-sm);
+}
+
+.pcs-research-meta-item {
+    display: flex;
+    align-items: center;
+}
+
+.pcs-research-meta-item i {
+    margin-right: 0.5rem;
+}
+
+.pcs-research-abstract {
+    background-color: var(--pcs-gray-50);
+    border-left: 4px solid var(--pcs-primary);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: 0 8px 8px 0;
+}
+
+.pcs-research-abstract-title {
+    font-weight: var(--pcs-font-semibold);
+    margin-bottom: 1rem;
+    color: var(--pcs-gray-900);
+}
+
+.pcs-research-content {
+    font-size: var(--pcs-text-base);
+    line-height: var(--pcs-leading-relaxed);
+    color: var(--pcs-gray-800);
+}
+
+.pcs-research-section {
+    margin-bottom: 2rem;
+}
+
+.pcs-research-section-title {
+    font-size: var(--pcs-text-xl);
+    font-weight: var(--pcs-font-semibold);
+    color: var(--pcs-gray-900);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--pcs-gray-200);
+}
+
+.pcs-research-references {
+    background-color: var(--pcs-gray-50);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-top: 2rem;
+}
+
+.pcs-research-reference {
+    margin-bottom: 1rem;
+    padding-left: 2rem;
+    position: relative;
+    font-size: var(--pcs-text-sm);
+}
+
+.pcs-research-reference:last-child {
+    margin-bottom: 0;
+}
+
+.pcs-research-reference::before {
+    content: attr(data-index);
+    position: absolute;
+    left: 0;
+    font-weight: var(--pcs-font-semibold);
+}
+
+/* ===== სტატისტიკის გვერდი ===== */
+.pcs-statistics {
+    margin-bottom: 3rem;
+}
+
+.pcs-statistics-header {
+    margin-bottom: 2rem;
+}
+
+.pcs-statistics-title {
+    font-size: var(--pcs-text-3xl);
+    margin-bottom: 1rem;
+}
+
+.pcs-statistics-meta {
+    color: var(--pcs-gray-600);
+    margin-bottom: 1.5rem;
+}
+
+.pcs-chart-container {
+    background-color: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+}
+
+.pcs-chart-title {
+    font-size: var(--pcs-text-lg);
+    font-weight: var(--pcs-font-semibold);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.pcs-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+}
+
+.pcs-data-table th,
+.pcs-data-table td {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--pcs-gray-200);
+}
+
+.pcs-data-table th {
+    background-color: var(--pcs-gray-100);
+    font-weight: var(--pcs-font-semibold);
+    text-align: left;
+}
+
+.pcs-data-table tr:nth-child(even) {
+    background-color: var(--pcs-gray-50);
+}
+
+/* რესპონსიული დიზაინი */
+@media (max-width: 768px) {
+    .pcs-card .card-img-top {
+        height: 160px;
+    }
+    
+    .pcs-article-header .article-title {
+        font-size: var(--pcs-text-2xl);
+    }
+    
+    .pcs-project-details .detail-item {
+        flex-direction: column;
+    }
+    
+    .pcs-project-details .detail-label {
+        width: 100%;
+        margin-bottom: 0.25rem;
+    }
+    
+    .pcs-research-meta {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .pcs-chart-container {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .pcs-team-member {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: center;
+    }
+    
+    .pcs-team-member-avatar {
+        margin: 0 auto 1rem;
+    }
+    
+    .pcs-team-member-info {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ===== კომენტარების სექცია ===== */
+.pcs-comments-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--pcs-gray-200);
+}
+
+.pcs-comment {
+    padding: 1rem;
+    border-radius: 8px;
+    background-color: var(--pcs-gray-50);
+    margin-bottom: 1.5rem;
+    transition: background-color 0.2s ease;
+}
+
+.pcs-comment:hover {
+    background-color: var(--pcs-gray-100);
+}
+
+.pcs-comment-header strong {
+    color: var(--pcs-gray-900);
+    font-weight: var(--pcs-font-semibold);
+}
+
+.pcs-comment-content {
+    color: var(--pcs-gray-800);
+    line-height: var(--pcs-leading-relaxed);
+    word-break: break-word;
+}
+
+.pcs-comment-actions button {
+    font-size: var(--pcs-text-sm);
+    transition: color 0.2s ease;
+}
+
+.pcs-comment-actions button:hover {
+    color: var(--pcs-primary) !important;
+}
+
+.pcs-comment-actions .like-button.active {
+    color: var(--pcs-primary) !important;
+}
+
+.pcs-comment-replies {
+    margin-left: 1.5rem;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--pcs-gray-200);
+}
+
+.pcs-comment-reply {
+    background-color: var(--pcs-white);
+    border: 1px solid var(--pcs-gray-200);
+}
+
+.pcs-comment-edited {
+    font-size: var(--pcs-text-xs);
+    color: var(--pcs-gray-500);
+}
+
+.pcs-comment-form, .pcs-reply-form {
+    margin-bottom: 2rem;
+}
+
+/* ===== მომხმარებლის პროფილი ===== */
+.pcs-user-profile-card {
+    background-color: var(--pcs-white);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    border: 1px solid var(--pcs-gray-200);
+}
+
+.pcs-user-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.pcs-user-avatar-placeholder {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: var(--pcs-gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pcs-gray-500);
+    font-size: 2rem;
+}
+
+.pcs-user-title, .pcs-user-organization {
+    font-size: var(--pcs-text-sm);
+    line-height: 1.4;
+}
+
+.pcs-user-stats {
+    padding-top: 1rem;
+    border-top: 1px solid var(--pcs-gray-200);
+}
+
+.pcs-stat-value {
+    font-size: var(--pcs-text-xl);
+    font-weight: var(--pcs-font-semibold);
+    color: var(--pcs-primary);
+}
+
+.pcs-stat-label {
+    font-size: var(--pcs-text-xs);
+    color: var(--pcs-gray-600);
+}
+
+.pcs-user-bio {
+    color: var(--pcs-gray-700);
+    font-size: var(--pcs-text-sm);
+    line-height: var(--pcs-leading-relaxed);
+    padding-top: 1rem;
+    border-top: 1px solid var(--pcs-gray-200);
+}
+
+.pcs-contact-item {
+    font-size: var(--pcs-text-sm);
+    color: var(--pcs-gray-700);
+    margin-bottom: 0.5rem;
+}
+
+.pcs-user-social a {
+    color: var(--pcs-gray-600);
+    font-size: 1.25rem;
+    transition: color 0.2s ease;
+}
+
+.pcs-user-social a:hover {
+    color: var(--pcs-primary);
+}
+
+/* ===== ტეგების ღრუბელი ===== */
+.pcs-tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.pcs-tag {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    background-color: var(--pcs-gray-100);
+    border-radius: 30px;
+    color: var(--pcs-gray-700);
+    font-size: var(--pcs-text-sm);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    line-height: 1.2;
+}
+
+.pcs-tag:hover {
+    background-color: var(--pcs-gray-200);
+    color: var(--pcs-gray-900);
+    text-decoration: none;
+}
+
+.pcs-tag-selected {
+    background-color: var(--pcs-primary-100);
+    color: var(--pcs-primary-700);
+    border: 1px solid var(--pcs-primary-300);
+}
+
+.pcs-tag-selected:hover {
+    background-color: var(--pcs-primary-200);
+    color: var(--pcs-primary-800);
+}
+
+.pcs-tag-count {
+    font-size: 0.85em;
+    opacity: 0.7;
+}
+
+.pcs-tag-more {
+    background-color: var(--pcs-gray-200);
+    font-weight: var(--pcs-font-medium);
+}
+
+.pcs-tag-cloud-empty {
+    font-style: italic;
+    color: var(--pcs-gray-500);
+    padding: 1rem 0;
+}
+
+/* ===== წასაკითხი დრო ===== */
+.pcs-reading-time {
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--pcs-text-sm);
+    color: var(--pcs-gray-600);
+    background-color: var(--pcs-gray-100);
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+}
+
+.pcs-reading-time i {
+    font-size: 0.85em;
+    margin-right: 0.3rem;
+}
+
+@media (max-width: 576px) {
+    .pcs-comment-replies {
+        margin-left: 0.5rem;
+        padding-left: 0.5rem;
+    }
+}

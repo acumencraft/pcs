@@ -1,0 +1,1222 @@
+/**
+ * PCS - Person • Crime • Society
+ * ფორმის ელემენტების სტილი
+ * ქართული ინტერფეისით
+ */
+
+/* ========== ფორმის საბაზისო სტილები ========== */
+.pcs-form {
+    margin-bottom: 2rem;
+}
+
+.pcs-form label {
+    font-family: "BPG Glaho Web", sans-serif;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.pcs-form-title {
+    font-family: "BPG Nino Mtavruli", sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #343a40;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 0.75rem;
+}
+
+.pcs-form-subtitle {
+    font-size: 1.25rem;
+    margin: 1.5rem 0 1rem;
+    color: #495057;
+}
+
+.pcs-form-group {
+    margin-bottom: 1.5rem;
+}
+
+.pcs-form-hint {
+    color: #6c757d;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+.pcs-form-error {
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* ========== ინფუთის ელემენტები ========== */
+.pcs-input {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-family: "BPG Glaho Web", sans-serif;
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: 0.375rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.pcs-input:focus {
+    color: #212529;
+    background-color: #fff;
+    border-color: #86b7fe;
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.pcs-input::placeholder {
+    color: #adb5bd;
+    opacity: 1;
+}
+
+.pcs-input:disabled,
+.pcs-input[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.pcs-input-sm {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    border-radius: 0.25rem;
+}
+
+.pcs-input-lg {
+    padding: 1rem 1.25rem;
+    font-size: 1.125rem;
+    border-radius: 0.5rem;
+}
+
+.pcs-input-error {
+    border-color: #dc3545;
+}
+
+.pcs-input-error:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+}
+
+.pcs-input-success {
+    border-color: #198754;
+}
+
+.pcs-input-success:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
+}
+
+/* ========== ტექსტის ფართო ველი ========== */
+.pcs-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* ========== მონიშვნის ელემენტები ========== */
+.pcs-checkbox-group, 
+.pcs-radio-group {
+    margin-bottom: 1rem;
+}
+
+.pcs-checkbox-inline, 
+.pcs-radio-inline {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 1.5rem;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+}
+
+.pcs-checkbox, 
+.pcs-radio {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+}
+
+.pcs-checkbox input[type="checkbox"],
+.pcs-radio input[type="radio"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.5rem;
+    cursor: pointer;
+}
+
+.pcs-checkbox input[type="checkbox"]:checked,
+.pcs-radio input[type="radio"]:checked {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+/* კასტომ ჩეკბოქსი */
+.pcs-custom-checkbox {
+    position: relative;
+    padding-left: 2rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.pcs-custom-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.pcs-custom-checkbox .checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 1.25rem;
+    width: 1.25rem;
+    background-color: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+    transition: all 0.2s ease;
+}
+
+.pcs-custom-checkbox:hover input ~ .checkmark {
+    border-color: #adb5bd;
+}
+
+.pcs-custom-checkbox input:checked ~ .checkmark {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.pcs-custom-checkbox .checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 0.45rem;
+    top: 0.2rem;
+    width: 0.375rem;
+    height: 0.75rem;
+    border: solid white;
+    border-width: 0 0.125rem 0.125rem 0;
+    transform: rotate(45deg);
+}
+
+.pcs-custom-checkbox input:checked ~ .checkmark:after {
+    display: block;
+}
+
+/* ========== სელექთის ელემენტები ========== */
+.pcs-select {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-family: "BPG Glaho Web", sans-serif;
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 16px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 0.375rem;
+    appearance: none;
+}
+
+.pcs-select:focus {
+    border-color: #86b7fe;
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.pcs-select option {
+    font-family: "BPG Glaho Web", sans-serif;
+}
+
+.pcs-select:disabled {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+/* მრავლობითი არჩევანი */
+.pcs-select[multiple] {
+    padding-right: 1rem;
+    background-image: none;
+    min-height: 120px;
+}
+
+/* ========== ფაილის ატვირთვა ========== */
+.pcs-file-upload {
+    display: block;
+    width: 100%;
+}
+
+.pcs-file-input {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.pcs-file-drop-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    border: 2px dashed #ced4da;
+    border-radius: 0.5rem;
+    background-color: #f8f9fa;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.pcs-file-drop-area:hover {
+    background-color: #e9ecef;
+    border-color: #adb5bd;
+}
+
+.pcs-file-drop-area.dragover {
+    background-color: #e9ecef;
+    border-color: #0d6efd;
+}
+
+.pcs-file-drop-icon {
+    font-size: 2.5rem;
+    color: #6c757d;
+    margin-bottom: 1rem;
+}
+
+.pcs-file-drop-message {
+    font-size: 1rem;
+    color: #495057;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.pcs-file-drop-hint {
+    font-size: 0.875rem;
+    color: #6c757d;
+    text-align: center;
+}
+
+.pcs-file-input input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* ფაილის სია */
+.pcs-file-list {
+    margin-top: 1rem;
+}
+
+.pcs-file-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    background-color: #f8f9fa;
+    border: 1px solid #ced4da;
+    border-radius: 0.375rem;
+    margin-bottom: 0.5rem;
+}
+
+.pcs-file-icon {
+    font-size: 1.25rem;
+    margin-right: 0.75rem;
+    color: #0d6efd;
+}
+
+.pcs-file-info {
+    flex-grow: 1;
+}
+
+.pcs-file-name {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.pcs-file-size {
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+.pcs-file-remove {
+    color: #dc3545;
+    font-size: 1.25rem;
+    cursor: pointer;
+    margin-left: 0.5rem;
+}
+
+/* ========== ღილაკები ========== */
+.pcs-btn {
+    display: inline-block;
+    font-family: "BPG Glaho Web", sans-serif;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    user-select: none;
+    border: 1px solid transparent;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-radius: 0.375rem;
+    transition: all 0.15s ease-in-out;
+    cursor: pointer;
+}
+
+.pcs-btn:focus {
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.pcs-btn:disabled {
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+/* ზომები */
+.pcs-btn-sm {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    border-radius: 0.25rem;
+}
+
+.pcs-btn-lg {
+    padding: 1rem 1.5rem;
+    font-size: 1.125rem;
+    border-radius: 0.5rem;
+}
+
+/* ფერები */
+.pcs-btn-primary {
+    color: #fff;
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.pcs-btn-primary:hover {
+    color: #fff;
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+}
+
+.pcs-btn-secondary {
+    color: #fff;
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+.pcs-btn-secondary:hover {
+    color: #fff;
+    background-color: #5c636a;
+    border-color: #565e64;
+}
+
+.pcs-btn-success {
+    color: #fff;
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.pcs-btn-success:hover {
+    color: #fff;
+    background-color: #157347;
+    border-color: #146c43;
+}
+
+.pcs-btn-danger {
+    color: #fff;
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+.pcs-btn-danger:hover {
+    color: #fff;
+    background-color: #bb2d3b;
+    border-color: #b02a37;
+}
+
+.pcs-btn-warning {
+    color: #000;
+    background-color: #ffc107;
+    border-color: #ffc107;
+}
+
+.pcs-btn-warning:hover {
+    color: #000;
+    background-color: #ffca2c;
+    border-color: #ffc720;
+}
+
+.pcs-btn-info {
+    color: #000;
+    background-color: #0dcaf0;
+    border-color: #0dcaf0;
+}
+
+.pcs-btn-info:hover {
+    color: #000;
+    background-color: #31d2f2;
+    border-color: #25cff2;
+}
+
+.pcs-btn-light {
+    color: #000;
+    background-color: #f8f9fa;
+    border-color: #f8f9fa;
+}
+
+.pcs-btn-light:hover {
+    color: #000;
+    background-color: #d3d4d5;
+    border-color: #c6c7c8;
+}
+
+.pcs-btn-dark {
+    color: #fff;
+    background-color: #212529;
+    border-color: #212529;
+}
+
+.pcs-btn-dark:hover {
+    color: #fff;
+    background-color: #1c1f23;
+    border-color: #1a1e21;
+}
+
+/* მონახაზული ღილაკები */
+.pcs-btn-outline-primary {
+    color: #0d6efd;
+    border-color: #0d6efd;
+    background-color: transparent;
+}
+
+.pcs-btn-outline-primary:hover {
+    color: #fff;
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.pcs-btn-outline-secondary {
+    color: #6c757d;
+    border-color: #6c757d;
+    background-color: transparent;
+}
+
+.pcs-btn-outline-secondary:hover {
+    color: #fff;
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+.pcs-btn-outline-success {
+    color: #198754;
+    border-color: #198754;
+    background-color: transparent;
+}
+
+.pcs-btn-outline-success:hover {
+    color: #fff;
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.pcs-btn-outline-danger {
+    color: #dc3545;
+    border-color: #dc3545;
+    background-color: transparent;
+}
+
+.pcs-btn-outline-danger:hover {
+    color: #fff;
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+/* ღილაკების ჯგუფი */
+.pcs-btn-group {
+    display: inline-flex;
+    position: relative;
+    vertical-align: middle;
+}
+
+.pcs-btn-group > .pcs-btn {
+    position: relative;
+    flex: 1 1 auto;
+}
+
+.pcs-btn-group > .pcs-btn:not(:first-child) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.pcs-btn-group > .pcs-btn:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: 0;
+}
+
+/* ღილაკების ფორმაში განლაგება */
+.pcs-form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+/* ========== სანავიგაციო ღილაკები ========== */
+.pcs-pagination {
+    display: flex;
+    padding-left: 0;
+    list-style: none;
+    border-radius: 0.375rem;
+}
+
+.pcs-pagination-item {
+    margin: 0 0.25rem;
+}
+
+.pcs-pagination-link {
+    position: relative;
+    display: block;
+    padding: 0.5rem 0.75rem;
+    line-height: 1.25;
+    color: #0d6efd;
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    text-decoration: none;
+}
+
+.pcs-pagination-link:hover {
+    z-index: 2;
+    color: #0a58ca;
+    background-color: #e9ecef;
+    border-color: #dee2e6;
+}
+
+.pcs-pagination-link:focus {
+    z-index: 3;
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.pcs-pagination-active .pcs-pagination-link {
+    z-index: 3;
+    color: #fff;
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.pcs-pagination-disabled .pcs-pagination-link {
+    color: #6c757d;
+    pointer-events: none;
+    background-color: #fff;
+    border-color: #dee2e6;
+}
+
+/* ========== პროგრესის აღმნიშვნელი ========== */
+.pcs-progress {
+    display: flex;
+    height: 1rem;
+    overflow: hidden;
+    font-size: 0.75rem;
+    background-color: #e9ecef;
+    border-radius: 0.25rem;
+}
+
+.pcs-progress-bar {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    background-color: #0d6efd;
+    transition: width 0.6s ease;
+}
+
+.pcs-progress-striped .pcs-progress-bar {
+    background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%, transparent 75%, transparent);
+    background-size: 1rem 1rem;
+}
+
+.pcs-progress-animated .pcs-progress-bar {
+    animation: pcs-progress-bar-stripes 1s linear infinite;
+}
+
+@keyframes pcs-progress-bar-stripes {
+    from {
+        background-position: 1rem 0;
+    }
+    to {
+        background-position: 0 0;
+    }
+}
+
+/* ფერები */
+.pcs-progress-bar-success {
+    background-color: #198754;
+}
+
+.pcs-progress-bar-warning {
+    background-color: #ffc107;
+}
+
+.pcs-progress-bar-danger {
+    background-color: #dc3545;
+}
+
+/* ========== პროგრესის ნაბიჯები ========== */
+.pcs-stepper {
+    margin: 2rem 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.pcs-stepper-item {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.pcs-stepper-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 1.25rem;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background-color: #e9ecef;
+    z-index: 1;
+}
+
+.pcs-stepper-item.completed:not(:last-child)::after {
+    background-color: #0d6efd;
+}
+
+.pcs-stepper-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: #e9ecef;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    z-index: 2;
+    position: relative;
+}
+
+.pcs-stepper-item.active .pcs-stepper-icon {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+.pcs-stepper-item.completed .pcs-stepper-icon {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+.pcs-stepper-text {
+    color: #6c757d;
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.pcs-stepper-item.active .pcs-stepper-text {
+    color: #0d6efd;
+    font-weight: 600;
+}
+
+.pcs-stepper-item.completed .pcs-stepper-text {
+    color: #0d6efd;
+}
+
+/* ========== ფორმის სწრაფი ძიება ========== */
+.pcs-search-form {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.pcs-search-input {
+    padding-left: 2.5rem;
+}
+
+.pcs-search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    pointer-events: none;
+}
+
+.pcs-search-clear {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    cursor: pointer;
+    font-size: 1rem;
+    display: none;
+}
+
+.pcs-search-input:not(:placeholder-shown) ~ .pcs-search-clear {
+    display: block;
+}
+
+/* ========== ფილტრის ფორმა ========== */
+.pcs-filter-form {
+    background-color: #f8f9fa;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid #e9ecef;
+}
+
+.pcs-filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.pcs-filter-title {
+    font-family: "BPG Nino Mtavruli", sans-serif;
+    font-size: 1.25rem;
+    margin: 0;
+    color: #343a40;
+}
+
+.pcs-filter-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.pcs-filter-toggle {
+    background: none;
+    border: none;
+    color: #0d6efd;
+    font-size: 0.875rem;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+}
+
+.pcs-filter-toggle:hover {
+    text-decoration: underline;
+}
+
+.pcs-filter-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.pcs-filter-group {
+    margin-bottom: 0;
+}
+
+.pcs-filter-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e9ecef;
+}
+
+/* ========== დატარების ფილტრი ========== */
+.pcs-date-range {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.pcs-date-input {
+    flex: 1;
+}
+
+/* ========== სლაიდერი ========== */
+.pcs-range {
+    width: 100%;
+    height: 1.5rem;
+    padding: 0;
+    background-color: transparent;
+    appearance: none;
+}
+
+.pcs-range:focus {
+    outline: none;
+}
+
+.pcs-range::-webkit-slider-thumb {
+    width: 1rem;
+    height: 1rem;
+    margin-top: -0.25rem;
+    background-color: #0d6efd;
+    border: 0;
+    border-radius: 1rem;
+    appearance: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.pcs-range::-webkit-slider-thumb:active {
+    background-color: #b6d4fe;
+}
+
+.pcs-range::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 0.5rem;
+    color: transparent;
+    cursor: pointer;
+    background-color: #dee2e6;
+    border-color: transparent;
+    border-radius: 1rem;
+}
+
+.pcs-range::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    background-color: #0d6efd;
+    border: 0;
+    border-radius: 1rem;
+    appearance: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.pcs-range::-moz-range-thumb:active {
+    background-color: #b6d4fe;
+}
+
+.pcs-range::-moz-range-track {
+    width: 100%;
+    height: 0.5rem;
+    color: transparent;
+    cursor: pointer;
+    background-color: #dee2e6;
+    border-color: transparent;
+    border-radius: 1rem;
+}
+
+.pcs-range-value {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin-top: 0.5rem;
+}
+
+/* ========== ფერის არჩევანი ========== */
+.pcs-color-picker {
+    width: 100%;
+    height: 2.5rem;
+    padding: 0.25rem;
+    background-color: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 0.375rem;
+    cursor: pointer;
+}
+
+.pcs-color-picker::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.pcs-color-picker::-webkit-color-swatch {
+    border: none;
+    border-radius: 0.25rem;
+}
+
+.pcs-color-picker::-moz-color-swatch {
+    border: none;
+    border-radius: 0.25rem;
+}
+
+/* ========== ფორმის წარმატებით/შეცდომით გაგზავნის მესიჯები ========== */
+.pcs-form-message {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    border-radius: 0.375rem;
+    font-weight: 500;
+}
+
+.pcs-form-message-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+.pcs-form-message-error {
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+}
+
+.pcs-form-message-warning {
+    background-color: #fff3cd;
+    color: #664d03;
+    border: 1px solid #ffecb5;
+}
+
+.pcs-form-message-info {
+    background-color: #cff4fc;
+    color: #055160;
+    border: 1px solid #b6effb;
+}
+
+/* ========== სურათის წინასწარი ნახვა ფორმაში ========== */
+.pcs-image-preview {
+    margin-top: 1rem;
+    width: 100%;
+    border-radius: 0.375rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.pcs-image-preview img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.pcs-image-preview-actions {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.pcs-image-preview-action {
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #212529;
+    border: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.pcs-image-preview-action:hover {
+    background-color: rgba(255, 255, 255, 1);
+}
+
+.pcs-image-preview-action.delete:hover {
+    color: #dc3545;
+}
+
+/* ========== ფორმების რესპონსიული სტილები ========== */
+@media (max-width: 768px) {
+    .pcs-filter-body {
+        grid-template-columns: 1fr;
+    }
+    
+    .pcs-date-range {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: stretch;
+    }
+    
+    .pcs-date-range span {
+        text-align: center;
+    }
+    
+    .pcs-form-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .pcs-form-buttons .pcs-btn {
+        width: 100%;
+    }
+    
+    .pcs-btn-group {
+        flex-direction: column;
+    }
+    
+    .pcs-btn-group > .pcs-btn {
+        width: 100%;
+    }
+    
+    .pcs-btn-group > .pcs-btn:not(:first-child) {
+        border-top-left-radius: 0.375rem;
+        border-bottom-left-radius: 0.375rem;
+        border-top-right-radius: 0.375rem;
+        border-bottom-right-radius: 0.375rem;
+        border-right: 1px solid transparent;
+        border-top: 0;
+    }
+    
+    .pcs-btn-group > .pcs-btn:not(:last-child) {
+        border-top-left-radius: 0.375rem;
+        border-bottom-left-radius: 0.375rem;
+        border-top-right-radius: 0.375rem;
+        border-bottom-right-radius: 0.375rem;
+    }
+    
+    .pcs-stepper {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .pcs-stepper-item {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e9ecef;
+    }
+    
+    .pcs-stepper-item:not(:last-child)::after {
+        display: none;
+    }
+    
+    .pcs-stepper-icon {
+        margin-bottom: 0;
+        margin-right: 1rem;
+    }
+    
+    .pcs-stepper-text {
+        text-align: left;
+    }
+}
+
+/* ========== ფორმის ვალიდაციის ანიმაცია ========== */
+@keyframes pcs-shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+.pcs-form-shake {
+    animation: pcs-shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+/* ========== რთული ფორმის ელემენტები ========== */
+/* მდებარეობის არჩევა რუკაზე */
+.pcs-map-picker {
+    width: 100%;
+    height: 300px;
+    margin-bottom: 1rem;
+    border: 1px solid #ced4da;
+    border-radius: 0.375rem;
+    overflow: hidden;
+}
+
+.pcs-map-coordinates {
+    display: flex;
+    gap: 1rem;
+}
+
+.pcs-map-coordinates .pcs-form-group {
+    flex: 1;
+}
+
+/* ტეგების არჩევა */
+.pcs-tags-input {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0.5rem;
+    min-height: 3rem;
+    background-color: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 0.375rem;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.pcs-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.5rem;
+    background-color: #e9ecef;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+}
+
+.pcs-tag-text {
+    margin-right: 0.5rem;
+}
+
+.pcs-tag-remove {
+    color: #6c757d;
+    cursor: pointer;
+    font-size: 0.75rem;
+    width: 1rem;
+    height: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(0,0,0,0.1);
+}
+
+.pcs-tag-remove:hover {
+    color: #dc3545;
+    background-color: rgba(0,0,0,0.2);
+}
+
+.pcs-tags-input-field {
+    flex: 1;
+    min-width: 100px;
+    border: none;
+    outline: none;
+    padding: 0.25rem;
+    font-size: 0.875rem;
+}
+
+/* დროის არჩევანი */
+.pcs-time-picker {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pcs-time-input {
+    width: 4rem;
+    text-align: center;
+}
+
+.pcs-time-separator {
+    font-weight: 600;
+    color: #6c757d;
+}
+
+.pcs-time-ampm {
+    width: 3.5rem;
+}

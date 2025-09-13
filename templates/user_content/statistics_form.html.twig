@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{% if is_edit %}სტატისტიკის რედაქტირება{% else %}ახალი სტატისტიკა{% endif %}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h1>{% if is_edit %}სტატისტიკის რედაქტირება{% else %}ახალი სტატისტიკა{% endif %}</h1>
+        </div>
+        <div class="col-auto">
+            <a href="{{ path('app_user_content') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> უკან დაბრუნება
+            </a>
+        </div>
+    </div>
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <div class="card">
+        <div class="card-body">
+            {{ form_start(form) }}
+                <div class="row">
+                    <div class="col-md-6">
+                        {{ form_row(form.title) }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form_row(form.titleKa) }}
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        {{ form_row(form.description) }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form_row(form.descriptionKa) }}
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        {{ form_row(form.value) }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form_row(form.unit) }}
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-12">
+                        {{ form_row(form.imageFile) }}
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> {% if is_edit %}განახლება{% else %}შენახვა{% endif %}
+                    </button>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

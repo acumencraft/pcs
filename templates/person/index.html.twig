@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Persons - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="mb-4">{% trans %}Persons{% endtrans %}</h1>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for person in persons %}
+            <div class="col">
+                <div class="card h-100">
+                    {% if person.imageFilename %}
+                        <img src="{{ asset('uploads/persons/' ~ person.imageFilename) }}" 
+                             class="card-img-top" 
+                             alt="{{ app.request.locale == 'ka' ? person.nameKa : person.name }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            {{ app.request.locale == 'ka' ? person.nameKa : person.name }}
+                        </h5>
+                        <p class="card-text">
+                            {% if app.request.locale == 'ka' and person.descriptionKa %}
+                                {{ person.descriptionKa|u.truncate(150, '...') }}
+                            {% else %}
+                                {{ person.description|u.truncate(150, '...') }}
+                            {% endif %}
+                        </p>
+                        <a href="{{ path('app_person_show', {'id': person.id}) }}" class="btn btn-primary">
+                            {% trans %}Read more{% endtrans %}
+                        </a>
+                    </div>
+                    <div class="card-footer text-muted">
+                        {{ person.createdAt|date('Y-m-d') }}
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <p>{% trans %}No persons found{% endtrans %}</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

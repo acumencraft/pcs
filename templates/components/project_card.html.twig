@@ -1,0 +1,39 @@
+{# templates/components/project_card.html.twig #}
+{# ეს კომპონენტი გამოიყენება პროექტის ბარათის შესაქმნელად #}
+{# პარამეტრები: #}
+{# - project - პროექტის ობიექტი #}
+
+<div class="pcs-card h-100">
+    {% if project.featuredImage %}
+        <img src="{{ asset(project.featuredImage) }}" class="card-img-top" alt="{{ project.title }}">
+    {% else %}
+        <div class="pcs-card-img-placeholder"></div>
+    {% endif %}
+    <div class="card-body">
+        <h3 class="card-title h5">{{ project.title }}</h3>
+        <p class="card-text small text-muted">
+            {{ project.startDate|date('Y-m-d') }} - 
+            {% if project.endDate %}
+                {{ project.endDate|date('Y-m-d') }}
+            {% else %}
+                მიმდინარე
+            {% endif %}
+        </p>
+        
+        {% if project.status is defined %}
+            <div class="mb-2">
+                {% include 'components/status_badge.html.twig' with {'status': project.status} %}
+            </div>
+        {% endif %}
+        
+        <p class="card-text">{{ project.shortDescription }}</p>
+        
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <a href="{{ path('app_projects_show', {'slug': project.slug}) }}" class="btn btn-sm btn-outline-primary">დეტალურად</a>
+            
+            {% if project.researcherCount is defined and project.researcherCount > 0 %}
+                <span class="text-muted small">{{ project.researcherCount }} მკვლევარი</span>
+            {% endif %}
+        </div>
+    </div>
+</div>

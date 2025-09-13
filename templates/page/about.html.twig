@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{% if app.request.locale == 'en' %}About Us{% else %}ჩვენს შესახებ{% endif %} - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="mb-4">{% if app.request.locale == 'en' %}About Person • Crime • Society{% else %}პიროვნება • დანაშაული • საზოგადოება - ჩვენს შესახებ{% endif %}</h1>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">{% if app.request.locale == 'en' %}Our Mission{% else %}ჩვენი მისია{% endif %}</h5>
+                    <p class="card-text">
+                        {% if app.request.locale == 'en' %}
+                        Our mission is to study the relationship between individuals, criminal behavior, and society to develop effective strategies for crime prevention, rehabilitation, and social harmony.
+                        {% else %}
+                        ჩვენი მისიაა პიროვნებებს, კრიმინალურ ქცევასა და საზოგადოებას შორის ურთიერთობის შესწავლა, რათა შევიმუშაოთ ეფექტური სტრატეგიები დანაშაულის პრევენციის, რეაბილიტაციისა და სოციალური ჰარმონიისთვის.
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">{% if app.request.locale == 'en' %}Who We Are{% else %}ვინ ვართ ჩვენ{% endif %}</h5>
+                    <p class="card-text">
+                        {% if app.request.locale == 'en' %}
+                        We are a dedicated team of researchers, practitioners, and advocates working to better understand the complex dynamics between individuals, criminal justice systems, and broader society. Our interdisciplinary approach combines expertise from criminology, psychology, sociology, law, and public policy.
+                        {% else %}
+                        ჩვენ ვართ მკვლევართა, პრაქტიკოსთა და ადვოკატთა გუნდი, რომელიც მუშაობს პიროვნებებს, სისხლის სამართლის სისტემებსა და ფართო საზოგადოებას შორის კომპლექსური დინამიკის უკეთ გასაგებად. ჩვენი ინტერდისციპლინური მიდგომა აერთიანებს ექსპერტიზას კრიმინოლოგიაში, ფსიქოლოგიაში, სოციოლოგიაში, სამართალსა და საჯარო პოლიტიკაში.
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">{% if app.request.locale == 'en' %}Our Approach{% else %}ჩვენი მიდგომა{% endif %}</h5>
+                    <p class="card-text">
+                        {% if app.request.locale == 'en' %}
+                        We believe in evidence-based approaches to understanding and addressing crime. Our work is guided by rigorous research, data analysis, and a commitment to promoting justice, equity, and human rights.
+                        {% else %}
+                        ჩვენ გვჯერა მტკიცებულებებზე დაფუძნებული მიდგომების დანაშაულის გაგებისა და გადაჭრისთვის. ჩვენი საქმიანობა ხელმძღვანელობს მკაცრი კვლევით, მონაცემთა ანალიზით და ვალდებულებით ხელი შეუწყოს სამართლიანობას, თანასწორობასა და ადამიანის უფლებებს.
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

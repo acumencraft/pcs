@@ -1,0 +1,126 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{% if is_edit %}პროგრამის რედაქტირება{% else %}ახალი პროგრამა{% endif %}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h1>{% if is_edit %}პროგრამის რედაქტირება{% else %}ახალი პროგრამა{% endif %}</h1>
+        </div>
+        <div class="col-auto">
+            <a href="{{ path('app_user_content') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> უკან დაბრუნება
+            </a>
+        </div>
+    </div>
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <div class="card">
+        <div class="card-body">
+            {{ form_start(form) }}
+                <div class="row">
+                    <div class="col-md-6">
+                        {{ form_row(form.title) }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form_row(form.titleKa) }}
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        {{ form_row(form.summary) }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form_row(form.summaryKa) }}
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        {{ form_row(form.content) }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form_row(form.contentKa) }}
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        {{ form_row(form.objectives) }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form_row(form.objectivesKa) }}
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        {{ form_row(form.startDate) }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form_row(form.endDate) }}
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ form_row(form.location) }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form_row(form.locationKa) }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ form_row(form.organizer) }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form_row(form.organizerKa) }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-12">
+                        {{ form_row(form.imageFile) }}
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> {% if is_edit %}განახლება{% else %}შენახვა{% endif %}
+                    </button>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+
+{% block javascripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize markdown editors if available
+        if (typeof SimpleMDE !== 'undefined') {
+            document.querySelectorAll('.markdown-editor').forEach(function(element) {
+                new SimpleMDE({ element: element });
+            });
+        }
+    });
+</script>
+{% endblock %}
+{% endblock %}

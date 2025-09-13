@@ -1,0 +1,29 @@
+{# templates/components/status_badge.html.twig #}
+{# ეს კომპონენტი გამოიყენება სტატუსის ბეჯის შესაქმნელად #}
+{# პარამეტრები: #}
+{# - status - სტატუსი (ContentStatus ობიექტი ან სტრინგი) #}
+
+{% set status_class = '' %}
+{% set status_text = '' %}
+
+{% if status is same as('DRAFT') or status.name is defined and status.name == 'DRAFT' %}
+    {% set status_class = 'bg-secondary' %}
+    {% set status_text = 'მონახაზი' %}
+{% elseif status is same as('PENDING_REVIEW') or status.name is defined and status.name == 'PENDING_REVIEW' %}
+    {% set status_class = 'bg-info' %}
+    {% set status_text = 'განხილვის პროცესში' %}
+{% elseif status is same as('PUBLISHED') or status.name is defined and status.name == 'PUBLISHED' %}
+    {% set status_class = 'bg-success' %}
+    {% set status_text = 'გამოქვეყნებული' %}
+{% elseif status is same as('ARCHIVED') or status.name is defined and status.name == 'ARCHIVED' %}
+    {% set status_class = 'bg-warning' %}
+    {% set status_text = 'დაარქივებული' %}
+{% elseif status is same as('REJECTED') or status.name is defined and status.name == 'REJECTED' %}
+    {% set status_class = 'bg-danger' %}
+    {% set status_text = 'უარყოფილი' %}
+{% else %}
+    {% set status_class = 'bg-secondary' %}
+    {% set status_text = status is same as(null) ? 'უცნობი' : status %}
+{% endif %}
+
+<span class="badge {{ status_class }} rounded-pill">{{ status_text }}</span>

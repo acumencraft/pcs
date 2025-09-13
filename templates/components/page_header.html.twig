@@ -1,0 +1,31 @@
+{# templates/components/page_header.html.twig #}
+{# ეს კომპონენტი გამოიყენება გვერდის სათაურისთვის #}
+{# პარამეტრები: #}
+{# - title - გვერდის სათაური #}
+{# - description - გვერდის აღწერა (არააუცილებელი) #}
+{# - actions - მოქმედებები (HTML) (არააუცილებელი) #}
+{# - backgroundImage - ფონის სურათი (არააუცილებელი) #}
+{# - theme - თემა ('light' ან 'dark', არააუცილებელი, სტანდარტული: 'light') #}
+
+<div class="pcs-page-header py-4 mb-4 {% if backgroundImage is defined and backgroundImage %}pcs-page-header-with-image{% endif %} {% if theme is defined and theme == 'dark' %}pcs-page-header-dark{% endif %}"
+    {% if backgroundImage is defined and backgroundImage %}
+        style="background-image: url('{{ asset(backgroundImage) }}');"
+    {% endif %}
+>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-{% if actions is defined and actions %}8{% else %}12{% endif %}">
+                <h1 class="mb-2">{{ title }}</h1>
+                {% if description is defined and description %}
+                    <div class="lead text-muted">{{ description }}</div>
+                {% endif %}
+            </div>
+            
+            {% if actions is defined and actions %}
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    {{ actions|raw }}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>

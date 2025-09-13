@@ -1,0 +1,620 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ფორმის კომპონენტები - {{ site_name }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/pcs-forms.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {% include 'components/breadcrumb.html.twig' with {
+        'items': [
+            {'text': 'მთავარი', 'path': path('app_homepage')},
+            {'text': 'კომპონენტები', 'path': path('app_resources_articles_index')},
+            {'text': 'ფორმის კომპონენტები', 'active': true}
+        ]
+    } %}
+    
+    <h1 class="mb-5">ფორმის კომპონენტები</h1>
+    
+    <div class="pcs-form">
+        <h2 class="pcs-form-title">რეგისტრაციის ფორმა</h2>
+        
+        <!-- ფორმის წარმატებით გაგზავნის მესიჯი -->
+        <div class="pcs-form-message pcs-form-message-success">
+            <i class="bi bi-check-circle me-2"></i> თქვენი ანგარიში წარმატებით შეიქმნა!
+        </div>
+        
+        <!-- ფორმის შეცდომით გაგზავნის მესიჯი -->
+        <div class="pcs-form-message pcs-form-message-error">
+            <i class="bi bi-exclamation-triangle me-2"></i> ფორმის შევსებისას დაფიქსირდა შეცდომა. გთხოვთ გადაამოწმოთ შეყვანილი ინფორმაცია.
+        </div>
+        
+        <h3 class="pcs-form-subtitle">პირადი ინფორმაცია</h3>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="pcs-form-group">
+                    <label for="firstName">სახელი</label>
+                    <input type="text" class="pcs-input" id="firstName" placeholder="შეიყვანეთ სახელი">
+                    <div class="pcs-form-hint">გთხოვთ მიუთითოთ სრული სახელი</div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="pcs-form-group">
+                    <label for="lastName">გვარი</label>
+                    <input type="text" class="pcs-input" id="lastName" placeholder="შეიყვანეთ გვარი">
+                </div>
+            </div>
+        </div>
+        
+        <div class="pcs-form-group">
+            <label for="email">ელ-ფოსტა</label>
+            <input type="email" class="pcs-input pcs-input-error" id="email" placeholder="შეიყვანეთ ელ-ფოსტა">
+            <div class="pcs-form-error">გთხოვთ მიუთითოთ სწორი ელ-ფოსტის მისამართი</div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="pcs-form-group">
+                    <label for="password">პაროლი</label>
+                    <input type="password" class="pcs-input" id="password" placeholder="შეიყვანეთ პაროლი">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="pcs-form-group">
+                    <label for="confirmPassword">გაიმეორეთ პაროლი</label>
+                    <input type="password" class="pcs-input" id="confirmPassword" placeholder="გაიმეორეთ პაროლი">
+                </div>
+            </div>
+        </div>
+        
+        <div class="pcs-form-group">
+            <label for="birthDate">დაბადების თარიღი</label>
+            <input type="date" class="pcs-input" id="birthDate">
+        </div>
+        
+        <div class="pcs-form-group">
+            <label>სქესი</label>
+            <div class="pcs-radio-group">
+                <label class="pcs-radio">
+                    <input type="radio" name="gender" value="male"> მამრობითი
+                </label>
+                <label class="pcs-radio">
+                    <input type="radio" name="gender" value="female"> მდედრობითი
+                </label>
+                <label class="pcs-radio">
+                    <input type="radio" name="gender" value="other"> სხვა
+                </label>
+            </div>
+        </div>
+        
+        <h3 class="pcs-form-subtitle">საკონტაქტო ინფორმაცია</h3>
+        
+        <div class="pcs-form-group">
+            <label for="phone">ტელეფონის ნომერი</label>
+            <input type="tel" class="pcs-input" id="phone" placeholder="+995 5xx xx xx xx">
+        </div>
+        
+        <div class="pcs-form-group">
+            <label for="address">მისამართი</label>
+            <input type="text" class="pcs-input" id="address" placeholder="შეიყვანეთ მისამართი">
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="pcs-form-group">
+                    <label for="city">ქალაქი</label>
+                    <input type="text" class="pcs-input" id="city" placeholder="შეიყვანეთ ქალაქი">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="pcs-form-group">
+                    <label for="postalCode">საფოსტო ინდექსი</label>
+                    <input type="text" class="pcs-input" id="postalCode" placeholder="შეიყვანეთ საფოსტო ინდექსი">
+                </div>
+            </div>
+        </div>
+        
+        <div class="pcs-form-group">
+            <label for="country">ქვეყანა</label>
+            <select class="pcs-select" id="country">
+                <option value="">აირჩიეთ ქვეყანა</option>
+                <option value="ge">საქართველო</option>
+                <option value="am">სომხეთი</option>
+                <option value="az">აზერბაიჯანი</option>
+                <option value="tr">თურქეთი</option>
+                <option value="ru">რუსეთი</option>
+                <option value="other">სხვა</option>
+            </select>
+        </div>
+        
+        <h3 class="pcs-form-subtitle">დამატებითი ინფორმაცია</h3>
+        
+        <div class="pcs-form-group">
+            <label for="bio">ბიოგრაფია</label>
+            <textarea class="pcs-input pcs-textarea" id="bio" placeholder="მოგვიყევით თქვენს შესახებ..."></textarea>
+        </div>
+        
+        <div class="pcs-form-group">
+            <label for="interests">ინტერესები</label>
+            <div class="pcs-tags-input">
+                <div class="pcs-tag">
+                    <span class="pcs-tag-text">იურისპრუდენცია</span>
+                    <span class="pcs-tag-remove">×</span>
+                </div>
+                <div class="pcs-tag">
+                    <span class="pcs-tag-text">კრიმინოლოგია</span>
+                    <span class="pcs-tag-remove">×</span>
+                </div>
+                <div class="pcs-tag">
+                    <span class="pcs-tag-text">სამართალი</span>
+                    <span class="pcs-tag-remove">×</span>
+                </div>
+                <input type="text" class="pcs-tags-input-field" placeholder="დაამატეთ ინტერესი...">
+            </div>
+        </div>
+        
+        <div class="pcs-form-group">
+            <label for="profileImage">პროფილის სურათი</label>
+            <div class="pcs-file-input">
+                <div class="pcs-file-drop-area">
+                    <i class="bi bi-cloud-arrow-up pcs-file-drop-icon"></i>
+                    <div class="pcs-file-drop-message">ჩააგდეთ ფაილი ან დააწკაპუნეთ არჩევისთვის</div>
+                    <div class="pcs-file-drop-hint">მაქსიმალური ზომა: 5MB, JPG, PNG ან GIF</div>
+                    <input type="file" id="profileImage" accept="image/*">
+                </div>
+                
+                <div class="pcs-file-list">
+                    <div class="pcs-file-item">
+                        <i class="bi bi-file-earmark-image pcs-file-icon"></i>
+                        <div class="pcs-file-info">
+                            <div class="pcs-file-name">profile-photo.jpg</div>
+                            <div class="pcs-file-size">2.3 MB</div>
+                        </div>
+                        <i class="bi bi-x-circle pcs-file-remove"></i>
+                    </div>
+                </div>
+                
+                <div class="pcs-image-preview">
+                    <img src="https://via.placeholder.com/800x400" alt="Profile Preview">
+                    <div class="pcs-image-preview-actions">
+                        <button class="pcs-image-preview-action" title="ჩამოტვირთვა">
+                            <i class="bi bi-download"></i>
+                        </button>
+                        <button class="pcs-image-preview-action delete" title="წაშლა">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="pcs-form-group">
+            <label class="pcs-custom-checkbox">
+                <input type="checkbox">
+                <span class="checkmark"></span>
+                ვეთანხმები <a href="#">წესებსა და პირობებს</a>
+            </label>
+        </div>
+        
+        <div class="pcs-form-group">
+            <label class="pcs-custom-checkbox">
+                <input type="checkbox">
+                <span class="checkmark"></span>
+                მსურს მივიღო სიახლეები ელ-ფოსტაზე
+            </label>
+        </div>
+        
+        <div class="pcs-form-buttons">
+            <button type="button" class="pcs-btn pcs-btn-secondary">გაუქმება</button>
+            <button type="submit" class="pcs-btn pcs-btn-primary">რეგისტრაცია</button>
+        </div>
+    </div>
+    
+    <hr class="my-5">
+    
+    <h2 class="mb-4">ღილაკების სტილები</h2>
+    
+    <div class="mb-4">
+        <h3 class="mb-3">სტანდარტული ღილაკები</h3>
+        <div class="d-flex flex-wrap gap-2">
+            <button class="pcs-btn pcs-btn-primary">Primary</button>
+            <button class="pcs-btn pcs-btn-secondary">Secondary</button>
+            <button class="pcs-btn pcs-btn-success">Success</button>
+            <button class="pcs-btn pcs-btn-danger">Danger</button>
+            <button class="pcs-btn pcs-btn-warning">Warning</button>
+            <button class="pcs-btn pcs-btn-info">Info</button>
+            <button class="pcs-btn pcs-btn-light">Light</button>
+            <button class="pcs-btn pcs-btn-dark">Dark</button>
+        </div>
+    </div>
+    
+    <div class="mb-4">
+        <h3 class="mb-3">მონახაზული ღილაკები</h3>
+        <div class="d-flex flex-wrap gap-2">
+            <button class="pcs-btn pcs-btn-outline-primary">Primary</button>
+            <button class="pcs-btn pcs-btn-outline-secondary">Secondary</button>
+            <button class="pcs-btn pcs-btn-outline-success">Success</button>
+            <button class="pcs-btn pcs-btn-outline-danger">Danger</button>
+        </div>
+    </div>
+    
+    <div class="mb-4">
+        <h3 class="mb-3">ღილაკების ზომები</h3>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <button class="pcs-btn pcs-btn-primary pcs-btn-lg">Large Button</button>
+            <button class="pcs-btn pcs-btn-primary">Normal Button</button>
+            <button class="pcs-btn pcs-btn-primary pcs-btn-sm">Small Button</button>
+        </div>
+    </div>
+    
+    <div class="mb-4">
+        <h3 class="mb-3">ღილაკების ჯგუფი</h3>
+        <div class="pcs-btn-group">
+            <button class="pcs-btn pcs-btn-primary">მარცხენა</button>
+            <button class="pcs-btn pcs-btn-primary">შუა</button>
+            <button class="pcs-btn pcs-btn-primary">მარჯვენა</button>
+        </div>
+    </div>
+    
+    <hr class="my-5">
+    
+    <h2 class="mb-4">ფორმის ელემენტები</h2>
+    
+    <div class="row">
+        <div class="col-lg-6">
+            <h3 class="mb-3">ინფუთები</h3>
+            
+            <div class="pcs-form-group">
+                <label for="standardInput">სტანდარტული ინფუთი</label>
+                <input type="text" class="pcs-input" id="standardInput" placeholder="შეიყვანეთ ტექსტი">
+            </div>
+            
+            <div class="pcs-form-group">
+                <label for="smallInput">პატარა ინფუთი</label>
+                <input type="text" class="pcs-input pcs-input-sm" id="smallInput" placeholder="პატარა ინფუთი">
+            </div>
+            
+            <div class="pcs-form-group">
+                <label for="largeInput">დიდი ინფუთი</label>
+                <input type="text" class="pcs-input pcs-input-lg" id="largeInput" placeholder="დიდი ინფუთი">
+            </div>
+            
+            <div class="pcs-form-group">
+                <label for="errorInput">შეცდომის ინფუთი</label>
+                <input type="text" class="pcs-input pcs-input-error" id="errorInput" placeholder="შეცდომა">
+                <div class="pcs-form-error">გთხოვთ შეასწოროთ ეს ველი</div>
+            </div>
+            
+            <div class="pcs-form-group">
+                <label for="successInput">წარმატებული ინფუთი</label>
+                <input type="text" class="pcs-input pcs-input-success" id="successInput" value="სწორი მონაცემები">
+            </div>
+            
+            <div class="pcs-form-group">
+                <label for="disabledInput">გათიშული ინფუთი</label>
+                <input type="text" class="pcs-input" id="disabledInput" placeholder="გათიშულია" disabled>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <h3 class="mb-3">სელექთები და სხვა ელემენტები</h3>
+            
+            <div class="pcs-form-group">
+                <label for="selectExample">სტანდარტული სელექთი</label>
+                <select class="pcs-select" id="selectExample">
+                    <option value="">აირჩიეთ ვარიანტი</option>
+                    <option value="1">ვარიანტი 1</option>
+                    <option value="2">ვარიანტი 2</option>
+                    <option value="3">ვარიანტი 3</option>
+                </select>
+            </div>
+            
+            <div class="pcs-form-group">
+                <label for="multiSelect">მრავლობითი სელექთი</label>
+                <select class="pcs-select" id="multiSelect" multiple>
+                    <option value="1">ვარიანტი 1</option>
+                    <option value="2">ვარიანტი 2</option>
+                    <option value="3">ვარიანტი 3</option>
+                    <option value="4">ვარიანტი 4</option>
+                    <option value="5">ვარიანტი 5</option>
+                </select>
+            </div>
+            
+            <div class="pcs-form-group">
+                <label for="colorPicker">ფერის არჩევა</label>
+                <input type="color" class="pcs-color-picker" id="colorPicker" value="#0d6efd">
+            </div>
+            
+            <div class="pcs-form-group">
+                <label for="rangeInput">დიაპაზონი</label>
+                <input type="range" class="pcs-range" id="rangeInput" min="0" max="100" value="50">
+                <div class="pcs-range-value">
+                    <span>0</span>
+                    <span>50</span>
+                    <span>100</span>
+                </div>
+            </div>
+            
+            <div class="pcs-form-group">
+                <label>დროის არჩევა</label>
+                <div class="pcs-time-picker">
+                    <input type="number" class="pcs-input pcs-time-input" min="1" max="12" value="10">
+                    <span class="pcs-time-separator">:</span>
+                    <input type="number" class="pcs-input pcs-time-input" min="0" max="59" value="30">
+                    <select class="pcs-select pcs-time-ampm">
+                        <option value="am">AM</option>
+                        <option value="pm" selected>PM</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <hr class="my-5">
+    
+    <h2 class="mb-4">ძიებისა და ფილტრის ფორმები</h2>
+    
+    <div class="row mb-5">
+        <div class="col-lg-6">
+            <h3 class="mb-3">ძიების ფორმა</h3>
+            
+            <div class="pcs-search-form">
+                <i class="bi bi-search pcs-search-icon"></i>
+                <input type="text" class="pcs-input pcs-search-input" placeholder="ძიება...">
+                <i class="bi bi-x-circle pcs-search-clear"></i>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <h3 class="mb-3">თარიღის დიაპაზონი</h3>
+            
+            <div class="pcs-form-group">
+                <label>თარიღის დიაპაზონი</label>
+                <div class="pcs-date-range">
+                    <input type="date" class="pcs-input pcs-date-input">
+                    <span>-</span>
+                    <input type="date" class="pcs-input pcs-date-input">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="pcs-filter-form">
+        <div class="pcs-filter-header">
+            <h4 class="pcs-filter-title">ფილტრი</h4>
+            <div class="pcs-filter-actions">
+                <button class="pcs-filter-toggle">გაშლა</button>
+                <button class="pcs-filter-toggle">გასუფთავება</button>
+            </div>
+        </div>
+        
+        <div class="pcs-filter-body">
+            <div class="pcs-form-group pcs-filter-group">
+                <label for="filterCategory">კატეგორია</label>
+                <select class="pcs-select" id="filterCategory">
+                    <option value="">ყველა კატეგორია</option>
+                    <option value="1">სისხლის სამართალი</option>
+                    <option value="2">სამოქალაქო სამართალი</option>
+                    <option value="3">ადმინისტრაციული სამართალი</option>
+                </select>
+            </div>
+            
+            <div class="pcs-form-group pcs-filter-group">
+                <label for="filterStatus">სტატუსი</label>
+                <select class="pcs-select" id="filterStatus">
+                    <option value="">ყველა სტატუსი</option>
+                    <option value="published">გამოქვეყნებული</option>
+                    <option value="draft">დრაფტი</option>
+                    <option value="review">განხილვის პროცესში</option>
+                </select>
+            </div>
+            
+            <div class="pcs-form-group pcs-filter-group">
+                <label for="filterAuthor">ავტორი</label>
+                <input type="text" class="pcs-input" id="filterAuthor" placeholder="ძიება ავტორის მიხედვით">
+            </div>
+            
+            <div class="pcs-form-group pcs-filter-group">
+                <label>თარიღი</label>
+                <div class="pcs-date-range">
+                    <input type="date" class="pcs-input pcs-date-input">
+                    <span>-</span>
+                    <input type="date" class="pcs-input pcs-date-input">
+                </div>
+            </div>
+        </div>
+        
+        <div class="pcs-filter-footer">
+            <button class="pcs-btn pcs-btn-outline-secondary">გასუფთავება</button>
+            <button class="pcs-btn pcs-btn-primary">ფილტრი</button>
+        </div>
+    </div>
+    
+    <hr class="my-5">
+    
+    <h2 class="mb-4">სხვა კომპონენტები</h2>
+    
+    <div class="row mb-5">
+        <div class="col-lg-6">
+            <h3 class="mb-3">პროგრესის ზოლი</h3>
+            
+            <div class="pcs-progress mb-3">
+                <div class="pcs-progress-bar" style="width: 25%;">25%</div>
+            </div>
+            
+            <div class="pcs-progress mb-3">
+                <div class="pcs-progress-bar pcs-progress-bar-success" style="width: 50%;">50%</div>
+            </div>
+            
+            <div class="pcs-progress mb-3">
+                <div class="pcs-progress-bar pcs-progress-bar-warning" style="width: 75%;">75%</div>
+            </div>
+            
+            <div class="pcs-progress mb-3 pcs-progress-striped pcs-progress-animated">
+                <div class="pcs-progress-bar" style="width: 60%;">60%</div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <h3 class="mb-3">პაგინაცია</h3>
+            
+            <ul class="pcs-pagination">
+                <li class="pcs-pagination-item pcs-pagination-disabled">
+                    <a class="pcs-pagination-link" href="#" aria-label="წინა">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+                <li class="pcs-pagination-item pcs-pagination-active">
+                    <a class="pcs-pagination-link" href="#">1</a>
+                </li>
+                <li class="pcs-pagination-item">
+                    <a class="pcs-pagination-link" href="#">2</a>
+                </li>
+                <li class="pcs-pagination-item">
+                    <a class="pcs-pagination-link" href="#">3</a>
+                </li>
+                <li class="pcs-pagination-item">
+                    <a class="pcs-pagination-link" href="#">4</a>
+                </li>
+                <li class="pcs-pagination-item">
+                    <a class="pcs-pagination-link" href="#">5</a>
+                </li>
+                <li class="pcs-pagination-item">
+                    <a class="pcs-pagination-link" href="#" aria-label="შემდეგი">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="mb-5">
+        <h3 class="mb-3">პროგრესის ნაბიჯები</h3>
+        
+        <ul class="pcs-stepper">
+            <li class="pcs-stepper-item completed">
+                <div class="pcs-stepper-icon">
+                    <i class="bi bi-check"></i>
+                </div>
+                <div class="pcs-stepper-text">პროფილის შექმნა</div>
+            </li>
+            <li class="pcs-stepper-item completed">
+                <div class="pcs-stepper-icon">
+                    <i class="bi bi-check"></i>
+                </div>
+                <div class="pcs-stepper-text">პირადი ინფორმაცია</div>
+            </li>
+            <li class="pcs-stepper-item active">
+                <div class="pcs-stepper-icon">3</div>
+                <div class="pcs-stepper-text">დოკუმენტები</div>
+            </li>
+            <li class="pcs-stepper-item">
+                <div class="pcs-stepper-icon">4</div>
+                <div class="pcs-stepper-text">დადასტურება</div>
+            </li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ძიების ფორმის გასუფთავება
+    const searchInput = document.querySelector('.pcs-search-input');
+    const clearButton = document.querySelector('.pcs-search-clear');
+    
+    if (searchInput && clearButton) {
+        clearButton.addEventListener('click', function() {
+            searchInput.value = '';
+            searchInput.focus();
+            this.style.display = 'none';
+        });
+        
+        searchInput.addEventListener('input', function() {
+            clearButton.style.display = this.value ? 'block' : 'none';
+        });
+    }
+    
+    // ფაილის ჩაგდების ზონა
+    const dropArea = document.querySelector('.pcs-file-drop-area');
+    const fileInput = document.querySelector('.pcs-file-input input[type="file"]');
+    
+    if (dropArea && fileInput) {
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropArea.addEventListener(eventName, highlight, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, unhighlight, false);
+        });
+        
+        function highlight() {
+            dropArea.classList.add('dragover');
+        }
+        
+        function unhighlight() {
+            dropArea.classList.remove('dragover');
+        }
+    }
+    
+    // ტეგების შეტანა
+    const tagsInput = document.querySelector('.pcs-tags-input-field');
+    const tagsContainer = document.querySelector('.pcs-tags-input');
+    
+    if (tagsInput && tagsContainer) {
+        tagsInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ',') {
+                e.preventDefault();
+                
+                const tag = this.value.trim();
+                if (tag) {
+                    const tagEl = document.createElement('div');
+                    tagEl.className = 'pcs-tag';
+                    tagEl.innerHTML = `
+                        <span class="pcs-tag-text">${tag}</span>
+                        <span class="pcs-tag-remove">×</span>
+                    `;
+                    
+                    tagsContainer.insertBefore(tagEl, this);
+                    this.value = '';
+                    
+                    tagEl.querySelector('.pcs-tag-remove').addEventListener('click', function() {
+                        tagEl.remove();
+                    });
+                }
+            }
+        });
+        
+        // არსებული ტეგების წაშლა
+        document.querySelectorAll('.pcs-tag-remove').forEach(button => {
+            button.addEventListener('click', function() {
+                this.closest('.pcs-tag').remove();
+            });
+        });
+    }
+    
+    // ფაილის წაშლა
+    const fileRemoveButton = document.querySelector('.pcs-file-remove');
+    if (fileRemoveButton) {
+        fileRemoveButton.addEventListener('click', function() {
+            this.closest('.pcs-file-item').remove();
+        });
+    }
+});
+</script>
+{% endblock %}

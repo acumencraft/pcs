@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Programs'|trans }} - {{ parent() }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .program-card {
+            height: 100%;
+            transition: transform 0.3s;
+        }
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .filter-section {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .type-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 10;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1>{{ 'Programs'|trans }}</h1>
+        
+        <div class="filter-section">
+            <form method="get" class="row g-3">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" name="search" class="form-control" placeholder="{{ 'Search...'|trans }}" value="{{ currentSearch }}">
+                        <button class="btn btn-primary" type="submit">{{ 'Search'|trans }}</button>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <select name="type" class="form-select" onchange="this.form.submit()">
+                        <option value="">{{ 'All Types'|trans }}</option>
+                        {% for type in types %}
+                            <option value="{{ type }}" {% if currentType == type %}selected{% endif %}>
+                                {{ type }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="col-md-2">
+                    <a href="{{ path('app_program_index') }}" class="btn btn-outline-secondary w-100">{{ 'Reset'|trans }}</a>
+                </div>
+            </form>
+        </div>
+        
+        {% if programs|length > 0 %}
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                {% for program in programs %}
+                    <div class="col">
+                        <div class="card program-card">
+                            <div class="position-relative">
+                                {% if program.imageFilename %}
+                                    <img src="{{ asset('uploads/programs/' ~ program.imageFilename) }}" class="card-img-top" alt="{{ program.title }}">
+                                {% endif %}
+                                <span class="badge bg-info type-badge">
+                                    {{ program.category }}
+                                </span>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">{{ program.title }}</h5>
+                                <p class="card-text">{{ program.shortDescription|striptags|slice(0, 100) }}{% if program.shortDescription|length > 100 %}...{% endif %}</p>
+                                <a href="{{ path('app_program_show', {'id': program.id}) }}" class="btn btn-primary">{{ 'View Program'|trans }}</a>
+                            </div>
+                            <div class="card-footer">
+                                <small class="text-muted">{{ 'program.status'|trans }}: {{ program.status.value }}</small>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                {{ 'No programs found'|trans }}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

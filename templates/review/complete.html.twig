@@ -1,0 +1,125 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Complete Review{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card mb-4">
+                <div class="card-header pb-0">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h5 class="mb-0">Review: {{ review.content.title }}</h5>
+                            <p class="text-sm mb-0">{{ review.contentType }} by 
+                                {% if review.content.author is defined %}
+                                    {{ review.content.author.fullName }}
+                                {% elseif review.content.createdBy is defined %}
+                                    {{ review.content.createdBy.fullName }}
+                                {% else %}
+                                    Unknown
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div>
+                            <a href="{{ path('app_reviews_index') }}" class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Reviews
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="content-preview p-3 border rounded mb-4">
+                                <h3>{{ review.content.title }}</h3>
+                                
+                                {% if review.content.subtitle is defined and review.content.subtitle %}
+                                    <h5 class="text-muted">{{ review.content.subtitle }}</h5>
+                                {% endif %}
+                                
+                                {% if review.content.summary is defined and review.content.summary %}
+                                    <div class="summary mb-3 p-3 bg-light rounded">
+                                        <strong>Summary:</strong> {{ review.content.summary }}
+                                    </div>
+                                {% endif %}
+                                
+                                {% if review.content.content is defined and review.content.content %}
+                                    <div class="content">
+                                        {{ review.content.content|raw }}
+                                    </div>
+                                {% endif %}
+                                
+                                {% if review.content.body is defined and review.content.body %}
+                                    <div class="content">
+                                        {{ review.content.body|raw }}
+                                    </div>
+                                {% endif %}
+                                
+                                {% if review.content.attachments is defined and review.content.attachments|length > 0 %}
+                                    <div class="attachments mt-4">
+                                        <h6>Attachments:</h6>
+                                        <ul class="list-group">
+                                            {% for attachment in review.content.attachments %}
+                                                <li class="list-group-item">
+                                                    <a href="{{ asset(attachment.path) }}" target="_blank">
+                                                        {{ attachment.name }}
+                                                    </a>
+                                                </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            {{ form_start(form) }}
+                                <div class="mb-3">
+                                    {{ form_label(form.approved) }}
+                                    {{ form_widget(form.approved, {'attr': {'class': 'form-check-input'}}) }}
+                                    {{ form_errors(form.approved) }}
+                                </div>
+                                
+                                <div class="mb-3">
+                                    {{ form_label(form.feedback) }}
+                                    {{ form_widget(form.feedback, {'attr': {'class': 'form-control', 'rows': 6}}) }}
+                                    {{ form_errors(form.feedback) }}
+                                    <div class="form-text">
+                                        Provide constructive feedback about the content. This will be shared with the author.
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    {{ form_label(form.internalNotes) }}
+                                    {{ form_widget(form.internalNotes, {'attr': {'class': 'form-control', 'rows': 4}}) }}
+                                    {{ form_errors(form.internalNotes) }}
+                                    <div class="form-text">
+                                        These notes are visible only to reviewers and editors, not to the author.
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between mt-4">
+                                    <a href="{{ path('app_reviews_index') }}" class="btn btn-outline-secondary">Cancel</a>
+                                    <button type="submit" class="btn btn-primary">Submit Review</button>
+                                </div>
+                            {{ form_end(form) }}
+                            
+                            <div class="mt-4">
+                                <h6>Review Guidelines</h6>
+                                <ul class="text-sm">
+                                    <li>Check for factual accuracy and quality of sources</li>
+                                    <li>Ensure content follows style guidelines</li>
+                                    <li>Verify all required sections are complete</li>
+                                    <li>Suggest improvements in your feedback</li>
+                                    <li>Be constructive even when rejecting content</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

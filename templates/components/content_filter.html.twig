@@ -1,0 +1,95 @@
+{# templates/components/content_filter.html.twig #}
+{# ეს კომპონენტი გამოიყენება კონტენტის ფილტრის პანელის შესაქმნელად #}
+{# პარამეტრები: #}
+{# - contentType - კონტენტის ტიპი (articles, projects, research, statistics) #}
+{# - categories - კატეგორიების მასივი (არასავალდებულო) #}
+{# - years - წლების მასივი (არასავალდებულო) #}
+{# - tags - ტეგების მასივი (არასავალდებულო) #}
+{# - currentFilters - მიმდინარე ფილტრების მასივი (არასავალდებულო) #}
+
+<div class="pcs-content-filter mb-4 p-3 border rounded bg-light">
+    <form action="{{ path('app_' ~ contentType ~ '_index') }}" method="get" class="row g-3">
+        
+        <div class="col-12">
+            <div class="input-group">
+                <input type="text" name="q" class="form-control" placeholder="ძიება..." 
+                    value="{{ currentFilters.q|default('') }}">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+        </div>
+        
+        {% if categories is defined and categories|length > 0 %}
+            <div class="col-md-4">
+                <label for="category" class="form-label small">კატეგორია</label>
+                <select name="category" id="category" class="form-select form-select-sm">
+                    <option value="">ყველა კატეგორია</option>
+                    {% for category in categories %}
+                        {% if category is iterable and category.id is defined and category.name is defined %}
+                            {# ობიექტების ან ასოციაციური მასივების შემთხვევაში #}
+                            <option value="{{ category.id }}" 
+                                {% if currentFilters.category|default('') == category.id|string %}selected{% endif %}>
+                                {{ category.name }}
+                            </option>
+                        {% else %}
+                            {# სტრინგების შემთხვევაში (მაგ. სტატისტიკის გვერდზე) #}
+                            <option value="{{ category }}" 
+                                {% if currentFilters.category|default('') == category %}selected{% endif %}>
+                                {{ category }}
+                            </option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+        {% endif %}
+        
+        {% if years is defined and years|length > 0 %}
+            <div class="col-md-4">
+                <label for="year" class="form-label small">წელი</label>
+                <select name="year" id="year" class="form-select form-select-sm">
+                    <option value="">ყველა წელი</option>
+                    {% for year in years %}
+                        <option value="{{ year }}" 
+                            {% if currentFilters.year|default('') == year|string %}selected{% endif %}>
+                            {{ year }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        {% endif %}
+        
+        {% if contentType == 'articles' or contentType == 'research' %}
+            <div class="col-md-4">
+                <label for="status" class="form-label small">სტატუსი</label>
+                <select name="status" id="status" class="form-select form-select-sm">
+                    <option value="">ყველა სტატუსი</option>
+                    <option value="PUBLISHED" {% if currentFilters.status|default('') == 'PUBLISHED' %}selected{% endif %}>გამოქვეყნებული</option>
+                    <option value="PENDING_REVIEW" {% if currentFilters.status|default('') == 'PENDING_REVIEW' %}selected{% endif %}>განხილვის პროცესში</option>
+                    <option value="DRAFT" {% if currentFilters.status|default('') == 'DRAFT' %}selected{% endif %}>მონახაზი</option>
+                </select>
+            </div>
+        {% endif %}
+        
+        {% if tags is defined and tags|length > 0 %}
+            <div class="col-12 mt-3">
+                <label class="form-label small d-block">ტეგები</label>
+                <div class="pcs-tag-cloud">
+                    {% for tag in tags %}
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="tags[]" id="tag-{{ tag.id }}" 
+                                value="{{ tag.id }}" {% if currentFilters.tags is defined and tag.id in currentFilters.tags %}checked{% endif %}>
+                            <label class="form-check-label small" for="tag-{{ tag.id }}">{{ tag.name }}</label>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+        
+        <div class="col-12 d-flex justify-content-between mt-3">
+            <button type="submit" class="btn btn-primary btn-sm">ფილტრი</button>
+            <a href="{{ path('app_' ~ contentType ~ '_index') }}" class="btn btn-outline-secondary btn-sm">გასუფთავება</a>
+        </div>
+        
+    </form>
+</div>

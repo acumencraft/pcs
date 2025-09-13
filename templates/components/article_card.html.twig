@@ -1,0 +1,41 @@
+{# templates/components/article_card.html.twig #}
+{# ეს კომპონენტი გამოიყენება სტატიის ბარათის შესაქმნელად #}
+{# პარამეტრები: #}
+{# - article - სტატიის ობიექტი #}
+
+<div class="pcs-card h-100">
+    {% if article.featuredImage %}
+        <img src="{{ asset(article.featuredImage) }}" class="card-img-top" alt="{{ article.title }}">
+    {% endif %}
+    <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+            {% if article.author.profileImage %}
+                <img src="{{ asset(article.author.profileImage) }}" class="rounded-circle me-2" alt="{{ article.author.firstName }}" width="32" height="32">
+            {% else %}
+                <div class="pcs-avatar-placeholder rounded-circle me-2"></div>
+            {% endif %}
+            <span class="small">{{ article.author.firstName }} {{ article.author.lastName }}</span>
+            <span class="small text-muted ms-auto">{{ article.publicationDate|date('Y-m-d') }}</span>
+        </div>
+        
+        <h3 class="card-title h5">{{ article.title }}</h3>
+        
+        {% if article.status is defined %}
+            <div class="mb-2">
+                {% include 'components/status_badge.html.twig' with {'status': article.status} %}
+            </div>
+        {% endif %}
+        
+        <p class="card-text">{{ article.shortDescription }}</p>
+        
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <a href="{{ path('app_resources_articles_show', {'slug': article.slug}) }}" class="btn btn-sm btn-outline-primary">სრულად</a>
+            
+            {% if article.commentCount is defined %}
+                <span class="text-muted small">
+                    <i class="bi bi-chat"></i> {{ article.commentCount }}
+                </span>
+            {% endif %}
+        </div>
+    </div>
+</div>

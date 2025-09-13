@@ -1,0 +1,66 @@
+/**
+ * PCS - Georgian Fonts
+ * ქართული ფონტების განსაზღვრა
+ */
+
+/* BPG Glaho Web - ქართული ძირითადი შრიფტი */
+@font-face {
+    font-family: 'BPG Glaho Web';
+    src: url('../fonts/bpg-glaho-web.woff2') format('woff2'),
+         url('../fonts/bpg-glaho-web.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* BPG Nino Mtavruli - ქართული სათაურის შრიფტი */
+@font-face {
+    font-family: 'BPG Nino Mtavruli';
+    src: url('../fonts/bpg-nino-mtavruli.woff2') format('woff2'),
+         url('../fonts/bpg-nino-mtavruli.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ქართული ტექსტისთვის კლასი */
+.georgian-text {
+    font-family: 'BPG Glaho Web', 'Noto Sans Georgian', sans-serif;
+}
+
+/* ქართული სათაურებისთვის კლასი */
+.georgian-title {
+    font-family: 'BPG Nino Mtavruli', 'Noto Sans Georgian', sans-serif;
+    font-weight: bold;
+}
+
+/* გამოიყენე ქართული ფონტები ქართული ენის ელემენტებზე */
+[lang="ka"] {
+    font-family: 'BPG Glaho Web', 'Noto Sans Georgian', sans-serif;
+}
+
+[lang="ka"] h1, 
+[lang="ka"] h2, 
+[lang="ka"] h3, 
+[lang="ka"] h4, 
+[lang="ka"] h5, 
+[lang="ka"] h6, 
+[lang="ka"] .h1, 
+[lang="ka"] .h2, 
+[lang="ka"] .h3, 
+[lang="ka"] .h4, 
+[lang="ka"] .h5, 
+[lang="ka"] .h6 {
+    font-family: 'BPG Nino Mtavruli', 'Noto Sans Georgian', sans-serif;
+    font-weight: bold;
+}
+
+/* საკლასო სელექტორები პირდაპირი მითითებისთვის */
+.pcs-georgian-text {
+    font-family: 'BPG Glaho Web', 'Noto Sans Georgian', sans-serif;
+}
+
+.pcs-georgian-title {
+    font-family: 'BPG Nino Mtavruli', 'Noto Sans Georgian', sans-serif;
+    font-weight: bold;
+}

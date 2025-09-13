@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ app.request.locale == 'ka' ? society.titleKa : society.title }} - {{ parent() }}
+{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">{% trans %}Home{% endtrans %}</a></li>
+            <li class="breadcrumb-item"><a href="{{ path('app_society_index') }}">{% trans %}Society{% endtrans %}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ app.request.locale == 'ka' ? society.titleKa : society.title }}</li>
+        </ol>
+    </nav>
+
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="mb-3">{{ app.request.locale == 'ka' ? society.titleKa : society.title }}</h1>
+            <p class="text-muted mb-4">
+                <small>
+                    {% trans %}Organization{% endtrans %}: {{ app.request.locale == 'ka' ? society.organizationKa : society.organization }} | 
+                    {% trans %}Added on{% endtrans %} {{ society.createdAt|date('d.m.Y') }}
+                </small>
+            </p>
+            
+            {% if society.imageFilename %}
+                <figure class="figure mb-4">
+                    <img src="{{ asset('uploads/societies/' ~ society.imageFilename) }}" 
+                         class="figure-img img-fluid rounded" 
+                         alt="{{ app.request.locale == 'ka' ? society.titleKa : society.title }}">
+                </figure>
+            {% endif %}
+            
+            <div class="content mb-5">
+                {% if app.request.locale == 'ka' and society.contentKa %}
+                    {{ society.contentKa|raw }}
+                {% else %}
+                    {{ society.content|raw }}
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">{% trans %}Society Information{% endtrans %}</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>{% trans %}Organization{% endtrans %}:</strong> {{ app.request.locale == 'ka' ? society.organizationKa : society.organization }}</p>
+                    
+                    <hr>
+                    
+                    <a href="{{ path('app_society_index') }}" class="btn btn-outline-primary">
+                        {% trans %}Back to Society List{% endtrans %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Review Details{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card mb-4">
+                <div class="card-header pb-0">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h5 class="mb-0">Review Details</h5>
+                            <p class="text-sm mb-0">{{ review.contentType }}: {{ review.content.title }}</p>
+                        </div>
+                        <div>
+                            <a href="{{ path('app_reviews_index') }}" class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Reviews
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="content-preview p-3 border rounded mb-4">
+                                <h3>{{ review.content.title }}</h3>
+                                
+                                {% if review.content.subtitle is defined and review.content.subtitle %}
+                                    <h5 class="text-muted">{{ review.content.subtitle }}</h5>
+                                {% endif %}
+                                
+                                {% if review.content.summary is defined and review.content.summary %}
+                                    <div class="summary mb-3 p-3 bg-light rounded">
+                                        <strong>Summary:</strong> {{ review.content.summary }}
+                                    </div>
+                                {% endif %}
+                                
+                                {% if review.content.content is defined and review.content.content %}
+                                    <div class="content">
+                                        {{ review.content.content|raw }}
+                                    </div>
+                                {% endif %}
+                                
+                                {% if review.content.body is defined and review.content.body %}
+                                    <div class="content">
+                                        {{ review.content.body|raw }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="review-details p-3 border rounded">
+                                <h6>Review Information</h6>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <strong>Status:</strong>
+                                        {% if review.approved %}
+                                            <span class="badge bg-success">Approved</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Rejected</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <strong>Completed:</strong>
+                                    <p>{{ review.completedAt|date('Y-m-d H:i') }}</p>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <strong>Reviewer:</strong>
+                                    <p>{{ review.reviewer.fullName }}</p>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <strong>Author:</strong>
+                                    <p>
+                                        {% if review.content.author is defined %}
+                                            {{ review.content.author.fullName }}
+                                        {% elseif review.content.createdBy is defined %}
+                                            {{ review.content.createdBy.fullName }}
+                                        {% else %}
+                                            Unknown
+                                        {% endif %}
+                                    </p>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <strong>Feedback to Author:</strong>
+                                    <div class="p-2 bg-light rounded mt-1">
+                                        {{ review.feedback|nl2br }}
+                                    </div>
+                                </div>
+                                
+                                {% if is_granted('ROLE_REVIEWER') or is_granted('ROLE_EDITOR') or is_granted('ROLE_ADMIN') %}
+                                    <div class="mb-3">
+                                        <strong>Internal Notes:</strong>
+                                        <div class="p-2 bg-light rounded mt-1">
+                                            {{ review.internalNotes ? review.internalNotes|nl2br : 'No internal notes provided.' }}
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

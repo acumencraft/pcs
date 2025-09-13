@@ -1,0 +1,154 @@
+nav:
+  home: 'Home'
+  about: 'About Us'
+  research: 'Research'
+  data: 'Data & Metrics'
+  contact: 'Contact'
+  login: 'Login'
+  register: 'Register'
+  logout: 'Logout'
+  profile: 'My Profile'
+  admin: 'Admin Panel'
+  persons: 'Persons'
+  crimes: 'Crimes'
+  society: 'Society'
+  statistics: 'Statistics'
+  projects: 'Projects'
+  programs: 'Programs'
+
+footer:
+  description: 'A Georgian language website focused on criminal justice research and advocacy.'
+  links: 'Quick Links'
+  about: 'About Us'
+  privacy: 'Privacy Policy'
+  terms: 'Terms of Service'
+  contact: 'Contact'
+  connect: 'Connect With Us'
+  rights: 'All Rights Reserved'
+
+# Person related translations
+person:
+  title: 'Persons'
+  read_more: 'Read more'
+  created_at: 'Created at'
+  updated_at: 'Updated at'
+  back_to_list: 'Back to list'
+  edit: 'Edit'
+  no_persons: 'No persons found'
+
+# Common translations
+common:
+  home: 'Home'
+  persons: 'Persons'
+  read_more: 'Read more'
+  created_at: 'Created at'
+  updated_at: 'Updated at'
+  back_to_list: 'Back to list'
+  edit: 'Edit'
+  no_persons: 'No persons found'
+
+# Home page
+home:
+  title: 'Home'
+  description: 'A Georgian language website combining the state of individuals in the penitentiary system, crime policy analysis, and community engagement practices in Georgia.'
+
+# Statistics related translations
+statistics:
+  title: 'Statistics'
+  description: 'Statistical data and analysis related to criminal justice in Georgia.'
+  all_categories: 'All Categories'
+  category: 'Category'
+  year: 'Year'
+  source: 'Source'
+  search: 'Search'
+  reset: 'Reset'
+  view_details: 'View Details'
+  data_visualization: 'Data Visualization'
+  published: 'Published'
+  details: 'Details'
+  related_statistics: 'Related Statistics'
+  view_category: 'View Category'
+  no_statistics: 'No statistics found'
+
+# Projects related translations
+project:
+  title: 'Projects'
+  description: 'Projects and initiatives related to criminal justice reform in Georgia.'
+  all_statuses: 'All Statuses'
+  status: 'Status'
+  search: 'Search'
+  reset: 'Reset'
+  view_project: 'View Project'
+  timeline: 'Timeline'
+  ongoing: 'Ongoing'
+  published: 'Published'
+  project_description: 'Project Description'
+  project_goals: 'Project Goals'
+  results_outcomes: 'Results & Outcomes'
+  project_details: 'Project Details'
+  start_date: 'Start Date'
+  end_date: 'End Date'
+  budget: 'Budget'
+  partners: 'Partners'
+  related_projects: 'Related Projects'
+  view_status: 'View Status'
+  no_projects: 'No projects found'
+
+# Programs related translations
+program:
+  title: 'Programs'
+  description: 'Programs focused on rehabilitation and reintegration in Georgia.'
+  all_types: 'All Types'
+  type: 'Type'
+  search: 'Search'
+  reset: 'Reset'
+  view_program: 'View Program'
+  duration: 'Duration'
+  published: 'Published'
+  program_description: 'Program Description'
+  program_objectives: 'Program Objectives'
+  program_structure: 'Program Structure'
+  benefits: 'Benefits'
+  eligibility_criteria: 'Eligibility Criteria'
+  program_details: 'Program Details'
+  location: 'Location'
+  capacity: 'Capacity'
+  cost: 'Cost'
+  contact_information: 'Contact Information'
+  related_programs: 'Related Programs'
+  view_type: 'View Type'
+  no_programs: 'No programs found'
+  button:
+    research: 'View Research'
+    contact: 'Contact Us'
+  card:
+    person:
+      title: 'Person'
+      description: 'Research and information on the status and rights of persons in the penitentiary system.'
+      button: 'Learn More'
+    crime:
+      title: 'Crime'
+      description: 'Analysis of crime policy, trends, and prevention strategies in Georgia.'
+      button: 'Learn More'
+    society:
+      title: 'Society'
+      description: 'Community engagement practices and reintegration programs for former inmates.'
+      button: 'Learn More'
+  statistics:
+    title: 'Key Statistics'
+    research: 'Research Papers'
+    programs: 'Programs'
+    beneficiaries: 'Beneficiaries'
+    partners: 'Partners'
+
+login:
+  title: 'Login'
+  submit: 'Login'
+  no_account: 'Don''t have an account?'
+  register_link: 'Register'
+
+register:
+  title: 'Register'
+  submit: 'Register'
+  have_account: 'Already have an account?'
+  login_link: 'Login'

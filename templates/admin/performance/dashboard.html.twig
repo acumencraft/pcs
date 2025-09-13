@@ -1,0 +1,171 @@
+{% extends 'admin_base.html.twig' %}
+
+{% block title %}{% trans %}Performance Feedback Dashboard{% endtrans %}{% endblock %}
+
+{% block body %}
+<div class="container-fluid px-4">
+    <h1 class="mt-4">{% trans %}Performance Feedback Dashboard{% endtrans %}</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a href="{{ path('admin_dashboard') }}">{% trans %}Dashboard{% endtrans %}</a></li>
+        <li class="breadcrumb-item active">{% trans %}Performance Feedback{% endtrans %}</li>
+    </ol>
+    
+    <div class="row">
+        <div class="col-xl-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-star me-1"></i>
+                    {% trans %}User Satisfaction by Page{% endtrans %}
+                </div>
+                <div class="card-body">
+                    {% if ratingsByPage|length > 0 %}
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>{% trans %}Page{% endtrans %}</th>
+                                    <th>{% trans %}Average Rating{% endtrans %}</th>
+                                    <th>{% trans %}Responses{% endtrans %}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for page, data in ratingsByPage %}
+                                    <tr>
+                                        <td>{{ page }}</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="progress flex-grow-1 me-2" style="height: 10px;">
+                                                    {% set percentage = (data.average_rating / 5) * 100 %}
+                                                    <div class="progress-bar {% if percentage > 80 %}bg-success{% elseif percentage > 60 %}bg-info{% elseif percentage > 40 %}bg-warning{% else %}bg-danger{% endif %}" 
+                                                         role="progressbar" 
+                                                         style="width: {{ percentage }}%;" 
+                                                         aria-valuenow="{{ data.average_rating }}" 
+                                                         aria-valuemin="0" 
+                                                         aria-valuemax="5">
+                                                    </div>
+                                                </div>
+                                                <span class="text-nowrap">{{ data.average_rating }}/5</span>
+                                            </div>
+                                        </td>
+                                        <td>{{ data.count }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <div class="alert alert-info">
+                            {% trans %}No feedback data available yet.{% endtrans %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-tachometer-alt me-1"></i>
+                    {% trans %}Average Load Times by Page{% endtrans %}
+                </div>
+                <div class="card-body">
+                    {% if loadTimesByPage|length > 0 %}
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>{% trans %}Page{% endtrans %}</th>
+                                    <th>{% trans %}Average Load Time{% endtrans %}</th>
+                                    <th>{% trans %}Samples{% endtrans %}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for page, data in loadTimesByPage %}
+                                    <tr>
+                                        <td>{{ page }}</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                {% set load_quality = data.average_load_time <= 1 ? 'success' : (data.average_load_time <= 2 ? 'info' : (data.average_load_time <= 3 ? 'warning' : 'danger')) %}
+                                                <span class="badge bg-{{ load_quality }} me-2">{{ data.average_load_time }}s</span>
+                                                {% if load_quality == 'success' %}
+                                                    <i class="fas fa-thumbs-up text-success"></i>
+                                                {% elseif load_quality == 'info' %}
+                                                    <i class="fas fa-check text-info"></i>
+                                                {% elseif load_quality == 'warning' %}
+                                                    <i class="fas fa-exclamation-circle text-warning"></i>
+                                                {% else %}
+                                                    <i class="fas fa-exclamation-triangle text-danger"></i>
+                                                {% endif %}
+                                            </div>
+                                        </td>
+                                        <td>{{ data.count }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <div class="alert alert-info">
+                            {% trans %}No load time data available yet.{% endtrans %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="fas fa-comments me-1"></i>
+            {% trans %}Recent Feedback{% endtrans %}
+        </div>
+        <div class="card-body">
+            {% if recentFeedback|length > 0 %}
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>{% trans %}Date{% endtrans %}</th>
+                            <th>{% trans %}Page{% endtrans %}</th>
+                            <th>{% trans %}Rating{% endtrans %}</th>
+                            <th>{% trans %}Load Time{% endtrans %}</th>
+                            <th>{% trans %}User{% endtrans %}</th>
+                            <th>{% trans %}Comments{% endtrans %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for feedback in recentFeedback %}
+                            <tr>
+                                <td>{{ feedback.createdAt|date('Y-m-d H:i') }}</td>
+                                <td>{{ feedback.page }}</td>
+                                <td>
+                                    {% set rating_class = feedback.rating >= 4 ? 'text-success' : (feedback.rating >= 3 ? 'text-info' : (feedback.rating >= 2 ? 'text-warning' : 'text-danger')) %}
+                                    <span class="{{ rating_class }}">
+                                        {% for i in 1..5 %}
+                                            {% if i <= feedback.rating %}
+                                                <i class="fas fa-star"></i>
+                                            {% else %}
+                                                <i class="far fa-star"></i>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </span>
+                                </td>
+                                <td>{{ feedback.loadTime is not null ? feedback.loadTime ~ 's' : 'N/A' }}</td>
+                                <td>{{ feedback.user ? feedback.user.email : feedback.ipAddress }}</td>
+                                <td>{{ feedback.comment }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="alert alert-info">
+                    {% trans %}No feedback data available yet.{% endtrans %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add JavaScript chart code here if needed
+});
+</script>
+{% endblock %}

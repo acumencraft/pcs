@@ -1,0 +1,47 @@
+{% if app.user and notificationCount > 0 %}
+    <div class="dropdown">
+        <a class="nav-link position-relative" href="#" role="button" id="notificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-bell"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                {{ notificationCount }}
+                <span class="visually-hidden">unread notifications</span>
+            </span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationsDropdown" style="width: 320px; max-height: 400px; overflow-y: auto;">
+            <li><h6 class="dropdown-header">Notifications</h6></li>
+            
+            {% if notifications|length > 0 %}
+                {% for notification in notifications %}
+                    <li>
+                        <a class="dropdown-item py-2 d-flex flex-column" href="{{ notification.link }}">
+                            <div class="d-flex justify-content-between">
+                                <strong class="{% if notification.type == 'review' %}text-primary{% elseif notification.status == 'approved' %}text-success{% else %}text-danger{% endif %}">
+                                    {{ notification.title }}
+                                </strong>
+                                <small class="text-muted">{{ notification.date|date('M d') }}</small>
+                            </div>
+                            <div class="text-truncate">{{ notification.message }}</div>
+                            {% if notification.due is defined and notification.due %}
+                                <div class="mt-1">{{ notification.due|raw }}</div>
+                            {% endif %}
+                        </a>
+                    </li>
+                    {% if not loop.last %}
+                        <li><hr class="dropdown-divider"></li>
+                    {% endif %}
+                {% endfor %}
+            {% else %}
+                <li><span class="dropdown-item">No notifications</span></li>
+            {% endif %}
+            
+            {% if notificationCount > 0 %}
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <a class="dropdown-item text-center" href="{{ path('app_reviews_index') }}">
+                        View all notifications
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+    </div>
+{% endif %}

@@ -1,0 +1,238 @@
+/**
+ * Role-based styling for content management
+ */
+
+/* Role indicator badges */
+.role-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.role-badge-admin {
+    background-color: #dc3545;
+    color: white;
+}
+
+.role-badge-editor {
+    background-color: #198754;
+    color: white;
+}
+
+.role-badge-user {
+    background-color: #0d6efd;
+    color: white;
+}
+
+/* Dashboard stats cards */
+.dashboard-stats .card {
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.dashboard-stats .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.dashboard-stats .icon-box {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    margin-right: 1rem;
+}
+
+/* Action buttons */
+.action-buttons .btn {
+    margin-right: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+}
+
+.action-buttons .btn i {
+    margin-right: 0.25rem;
+}
+
+/* Content tabs styling */
+.nav-tabs .nav-link {
+    color: #6c757d;
+    border: 1px solid transparent;
+}
+
+.nav-tabs .nav-link.active {
+    color: #212529;
+    border-color: #dee2e6 #dee2e6 #fff;
+    font-weight: bold;
+}
+
+.nav-tabs .nav-link:hover:not(.active) {
+    border-color: transparent;
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.nav-tabs .badge {
+    margin-left: 0.25rem;
+}
+
+/* Empty state styling */
+.empty-state {
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    color: #dee2e6;
+    margin-bottom: 1rem;
+}
+
+.empty-state p {
+    color: #6c757d;
+    margin-bottom: 1.5rem;
+}
+
+/* Status badges */
+.status-badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+}
+
+/* Role-specific container styles */
+.admin-container {
+    border-left: 4px solid #dc3545;
+}
+
+.editor-container {
+    border-left: 4px solid #198754;
+}
+
+.user-container {
+    border-left: 4px solid #0d6efd;
+}
+
+/* Responsive table adjustments */
+@media (max-width: 767.98px) {
+    .table-responsive th:nth-child(3),
+    .table-responsive td:nth-child(3) {
+        display: none;
+    }
+    
+    .action-buttons .btn span {
+        display: none;
+    }
+    
+    .action-buttons .btn i {
+        margin-right: 0;
+    }
+}
+
+/* Admin panel toolbar */
+.admin-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    padding: 0.5rem 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-toolbar .role-indicator {
+    display: flex;
+    align-items: center;
+}
+
+.admin-toolbar .role-indicator i {
+    margin-right: 0.5rem;
+    font-size: 1.25rem;
+}
+
+/* Content review panel for editors */
+.review-panel {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.review-panel .title {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.review-panel .description {
+    color: #6c757d;
+    margin-bottom: 1rem;
+}
+
+.review-panel .action-buttons {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Content workflow progress indicator */
+.workflow-progress {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.workflow-progress .step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+}
+
+.workflow-progress .step .indicator {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #dee2e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.5rem;
+    color: white;
+}
+
+.workflow-progress .step.active .indicator {
+    background-color: #0d6efd;
+}
+
+.workflow-progress .step.completed .indicator {
+    background-color: #198754;
+}
+
+.workflow-progress .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    right: -50%;
+    width: 100%;
+    height: 2px;
+    background-color: #dee2e6;
+    z-index: -1;
+}
+
+.workflow-progress .step.completed:not(:last-child)::after {
+    background-color: #198754;
+}
+
+.workflow-progress .step .label {
+    font-size: 0.75rem;
+    color: #6c757d;
+}
+
+.workflow-progress .step.active .label {
+    font-weight: bold;
+    color: #212529;
+}

@@ -1,0 +1,138 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ program.title }} - {{ parent() }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .program-image {
+            max-width: 100%;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .program-details {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .module {
+            border-left: 3px solid #007bff;
+            padding-left: 15px;
+            margin-bottom: 15px;
+        }
+        .module h4 {
+            color: #007bff;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ path('app_program_index') }}">{{ 'Programs'|trans }}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ program.title }}</li>
+            </ol>
+        </nav>
+        
+        <div class="row">
+            <div class="col-md-8">
+                <h1>{{ program.title }}</h1>
+                <span class="badge bg-info">{{ program.category }}</span>
+                
+                {% if program.imageFilename %}
+                    <img src="{{ asset('uploads/programs/' ~ program.imageFilename) }}" class="program-image mt-3" alt="{{ program.title }}">
+                {% endif %}
+                
+                <div class="program-details">
+                    <h3>{{ 'Program Description'|trans }}</h3>
+                    <div>{{ program.description|raw }}</div>
+                </div>
+                
+                <div class="program-details">
+                    <h3>{{ 'Program Objectives'|trans }}</h3>
+                    <div>{{ program.objectives|raw }}</div>
+                </div>
+                
+                {% if program.structure %}
+                    <div class="program-details">
+                        <h3>{{ 'Program Structure'|trans }}</h3>
+                        <div>{{ program.structure|raw }}</div>
+                    </div>
+                {% endif %}
+                
+                {% if program.benefits %}
+                    <div class="program-details">
+                        <h3>{{ 'Benefits'|trans }}</h3>
+                        <div>{{ program.benefits|raw }}</div>
+                    </div>
+                {% endif %}
+                
+                {% if program.eligibility %}
+                    <div class="program-details">
+                        <h3>{{ 'Eligibility Criteria'|trans }}</h3>
+                        <div>{{ program.eligibility|raw }}</div>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        {{ 'Program Details'|trans }}
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <strong>{{ 'Type'|trans }}:</strong> {{ program.category }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>{{ 'Duration'|trans }}:</strong> {{ program.duration }}
+                        </li>
+                        {% if program.location %}
+                            <li class="list-group-item">
+                                <strong>{{ 'Location'|trans }}:</strong> {{ program.location }}
+                            </li>
+                        {% endif %}
+                        {% if program.capacity %}
+                            <li class="list-group-item">
+                                <strong>{{ 'Capacity'|trans }}:</strong> {{ program.capacity }}
+                            </li>
+                        {% endif %}
+                        {% if program.cost %}
+                            <li class="list-group-item">
+                                <strong>{{ 'Cost'|trans }}:</strong> {{ program.cost }}
+                            </li>
+                        {% endif %}
+                        <li class="list-group-item">
+                            <strong>{{ 'Published'|trans }}:</strong> {{ program.publishedAt ? program.publishedAt|date('Y-m-d') : 'N/A' }}
+                        </li>
+                    </ul>
+                </div>
+                
+                {% if program.contactInfo %}
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            {{ 'Contact Information'|trans }}
+                        </div>
+                        <div class="card-body">
+                            {{ program.contactInfo|raw }}
+                        </div>
+                    </div>
+                {% endif %}
+                
+                <div class="card">
+                    <div class="card-header">
+                        {{ 'Related Programs'|trans }}
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">{{ 'View more programs of the same type'|trans }}</p>
+                        <a href="{{ path('app_program_type', {'type': program.category}) }}" class="btn btn-primary">
+                            {{ 'View Type'|trans }}: {{ program.category }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{# templates/components/flash_messages.html.twig #}
+{# ეს კომპონენტი გამოიყენება ფლეშ შეტყობინებების გამოსაჩენად #}
+
+{% for label, messages in app.flashes %}
+    {% for message in messages %}
+        <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="დახურვა"></button>
+        </div>
+    {% endfor %}
+{% endfor %}

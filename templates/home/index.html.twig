@@ -1,0 +1,154 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'home.title'|trans }} - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="px-4 py-5 my-5 text-center">
+    <h1 class="display-5 fw-bold">პიროვნება • დანაშაული • საზოგადოება</h1>
+    <h2 class="display-6 mb-4">Person • Crime • Society</h2>
+    <div class="col-lg-8 mx-auto">
+        <p class="lead mb-4">
+            {{ 'home.platform'|trans }}
+        </p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a href="{{ path('app_person_index') }}" class="btn btn-primary btn-lg px-4 gap-3">{{ 'nav.persons'|trans }}</a>
+            <a href="{{ path('app_crime_index') }}" class="btn btn-danger btn-lg px-4">{{ 'nav.crimes'|trans }}</a>
+            <a href="{{ path('app_society_index') }}" class="btn btn-success btn-lg px-4">{{ 'nav.society'|trans }}</a>
+        </div>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <h2 class="text-center mb-4">{{ 'home.recent_people'|trans }}</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for person in people %}
+            <div class="col">
+                <div class="card h-100">
+                    {% if person.imageFilename %}
+                        <img src="{{ asset('uploads/persons/' ~ person.imageFilename) }}" 
+                             class="card-img-top" 
+                             alt="{{ app.request.locale == 'ka' ? person.nameKa : person.name }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ app.request.locale == 'ka' ? person.nameKa : person.name }}</h5>
+                        <p class="text-muted">{{ app.request.locale == 'ka' ? person.professionKa : person.profession }}</p>
+                        <p class="card-text">
+                            {% set bio = app.request.locale == 'ka' ? person.bioKa : person.bio %}
+                            {{ bio|striptags|slice(0, 120) }}{% if bio|length > 120 %}...{% endif %}
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="{{ path('app_person_show', {'id': person.id}) }}" class="btn btn-outline-primary">{{ 'person.read_more'|trans }}</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12 text-center">
+                <p>{{ 'No people found'|trans }}</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="container mb-5 bg-light py-4 rounded">
+    <h2 class="text-center mb-4">{{ 'home.recent_crimes'|trans }}</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for crime in crimes %}
+            <div class="col">
+                <div class="card h-100">
+                    {% if crime.imageFilename %}
+                        <img src="{{ asset('uploads/crimes/' ~ crime.imageFilename) }}" 
+                             class="card-img-top" 
+                             alt="{{ app.request.locale == 'ka' ? crime.titleKa : crime.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ app.request.locale == 'ka' ? crime.titleKa : crime.title }}</h5>
+                        <span class="badge bg-secondary mb-2">{{ app.request.locale == 'ka' ? crime.categoryKa : crime.category }}</span>
+                        <p class="card-text">
+                            {% set content = app.request.locale == 'ka' ? crime.contentKa : crime.content %}
+                            {{ content|striptags|slice(0, 120) }}{% if content|length > 120 %}...{% endif %}
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="{{ path('app_crime_show', {'id': crime.id}) }}" class="btn btn-outline-danger">{{ 'crime.read_more'|trans }}</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12 text-center">
+                <p>{{ 'No crimes found'|trans }}</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="container mb-5">
+    <h2 class="text-center mb-4">{{ 'home.society_initiatives'|trans }}</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for society in societies %}
+            <div class="col">
+                <div class="card h-100">
+                    {% if society.imageFilename %}
+                        <img src="{{ asset('uploads/societies/' ~ society.imageFilename) }}" 
+                             class="card-img-top" 
+                             alt="{{ app.request.locale == 'ka' ? society.titleKa : society.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ app.request.locale == 'ka' ? society.titleKa : society.title }}</h5>
+                        <span class="badge bg-success mb-2">{{ app.request.locale == 'ka' ? society.organizationKa : society.organization }}</span>
+                        <p class="card-text">
+                            {% set content = app.request.locale == 'ka' ? society.contentKa : society.content %}
+                            {{ content|striptags|slice(0, 120) }}{% if content|length > 120 %}...{% endif %}
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="{{ path('app_society_show', {'id': society.id}) }}" class="btn btn-outline-success">{{ 'society.read_more'|trans }}</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12 text-center">
+                <p>{{ 'No society initiatives found'|trans }}</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="py-5 text-center">
+    <h2 class="mb-4">{{ 'home.statistics.title'|trans }}</h2>
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title text-primary">200+</h3>
+                    <p class="card-text">{{ 'home.statistics.research'|trans }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title text-primary">50+</h3>
+                    <p class="card-text">{{ 'home.statistics.programs'|trans }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title text-primary">1000+</h3>
+                    <p class="card-text">{{ 'home.statistics.beneficiaries'|trans }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title text-primary">30+</h3>
+                    <p class="card-text">{{ 'home.statistics.partners'|trans }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

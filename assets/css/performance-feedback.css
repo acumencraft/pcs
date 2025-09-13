@@ -1,0 +1,46 @@
+/* Performance Feedback Styles */
+.performance-feedback-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 350px;
+    z-index: 9999;
+    animation: slideIn 0.5s ease-out;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.feedback-btn {
+    flex: 1;
+    margin: 0 3px;
+    font-size: 0.8rem;
+    padding: 0.3rem;
+}
+
+.feedback-btn.active {
+    box-shadow: 0 0 0 2px var(--bs-primary);
+}
+
+/* Additional responsive adjustments */
+@media (max-width: 576px) {
+    .performance-feedback-container {
+        width: 90%;
+        bottom: 10px;
+        right: 5%;
+    }
+    
+    .feedback-btn {
+        font-size: 0.7rem;
+        padding: 0.2rem;
+    }
+}

@@ -1,0 +1,212 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ article.title }} - {{ site_name }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {% include 'components/breadcrumb.html.twig' with {
+        'items': [
+            {'text': 'მთავარი', 'path': path('app_homepage')},
+            {'text': 'სტატიები', 'path': path('app_resources_articles_index')},
+            {'text': article.title, 'active': true}
+        ]
+    } %}
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="pcs-article">
+                <div class="pcs-article-header">
+                    <h1 class="article-title">{{ article.title }}</h1>
+                    
+                    <div class="d-flex align-items-center mt-3 mb-4">
+                        {% include 'components/reading_time.html.twig' with {'minutes': article.readingTime|default(5)} %}
+                        
+                        {% if article.status is defined %}
+                            <div class="ms-3">
+                                {% include 'components/status_badge.html.twig' with {'status': article.status} %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="article-meta mb-4">
+                        <div class="d-flex align-items-center">
+                            {% if article.author.profileImage %}
+                                <img src="{{ asset(article.author.profileImage) }}" class="author-avatar me-3" alt="{{ article.author.firstName }}" width="50" height="50">
+                            {% else %}
+                                <div class="pcs-avatar-placeholder rounded-circle me-3" style="width:50px;height:50px;">
+                                    <i class="bi bi-person"></i>
+                                </div>
+                            {% endif %}
+                            <div>
+                                <div class="fw-semibold">{{ article.author.firstName }} {{ article.author.lastName }}</div>
+                                <div class="d-flex align-items-center text-muted small">
+                                    <span>{{ article.publicationDate|date('d.m.Y') }}</span>
+                                    <span class="mx-2">•</span>
+                                    <span>{{ 'Last updated'|trans }}: {{ article.updatedAt|date('d.m.Y') }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                {% if article.featuredImage %}
+                    <img src="{{ asset(article.featuredImage) }}" class="pcs-article-featured-image" alt="{{ article.title }}">
+                {% endif %}
+                
+                <div class="pcs-article-content">
+                    {{ article.content|raw }}
+                </div>
+                
+                {% if article.tags is defined and article.tags|length > 0 %}
+                    <div class="mt-5">
+                        <h4 class="mb-3">{{ 'Tags'|trans }}</h4>
+                        {% include 'components/tag_cloud.html.twig' with {
+                            'tags': article.tags,
+                            'route': 'app_resources_articles_index'
+                        } %}
+                    </div>
+                {% endif %}
+                
+                <div class="pcs-article-actions mt-4 d-flex justify-content-between">
+                    <div>
+                        <a href="{{ path('app_resources_articles_index') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i> {{ 'Back to articles'|trans }}
+                        </a>
+                    </div>
+                    
+                    <div>
+                        {% if is_granted('EDIT', article) %}
+                            <a href="{{ path('app_articles_edit', {'id': article.id}) }}" class="btn btn-outline-primary me-2">
+                                <i class="bi bi-pencil me-1"></i> {{ 'Edit'|trans }}
+                            </a>
+                        {% endif %}
+                        
+                        <button class="btn btn-outline-success share-btn" data-url="{{ url('app_resources_articles_show', {'slug': article.slug}) }}">
+                            <i class="bi bi-share me-1"></i> {{ 'Share'|trans }}
+                        </button>
+                    </div>
+                </div>
+                
+                {% include 'components/comments.html.twig' with {
+                    'comments': article.comments|default([]),
+                    'contentId': article.id,
+                    'contentType': 'article'
+                } %}
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top: 2rem;">
+                {% include 'components/user_profile_card.html.twig' with {
+                    'user': article.author,
+                    'showStats': true
+                } %}
+                
+                {% if relatedArticles is defined and relatedArticles|length > 0 %}
+                    <div class="mt-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">{{ 'Similar articles'|trans }}</h5>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="list-group list-group-flush">
+                                    {% for relatedArticle in relatedArticles %}
+                                        <a href="{{ path('app_resources_articles_show', {'slug': relatedArticle.slug}) }}" class="list-group-item list-group-item-action">
+                                            <div class="d-flex w-100 justify-content-between">
+                                                <h6 class="mb-1">{{ relatedArticle.title }}</h6>
+                                            </div>
+                                            <small class="text-muted">{{ relatedArticle.publicationDate|date('d.m.Y') }}</small>
+                                        </a>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+                
+                {% if popularTags is defined and popularTags|length > 0 %}
+                    <div class="mt-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">{{ 'Popular tags'|trans }}</h5>
+                            </div>
+                            <div class="card-body">
+                                {% include 'components/tag_cloud.html.twig' with {
+                                    'tags': popularTags,
+                                    'route': 'app_resources_articles_index',
+                                    'maxCount': 10
+                                } %}
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    {% if relatedContent is defined and relatedContent|length > 0 %}
+        <div class="mt-5 pt-5 border-top">
+            {% include 'components/related_content.html.twig' with {
+                'title': 'You might also be interested in'|trans,
+                'items': relatedContent,
+                'type': 'article',
+                'columns': 3,
+                'viewAllLink': path('app_resources_articles_index'),
+                'viewAllText': 'View all articles'|trans
+            } %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // გაზიარების ფუნქციონალი
+    const shareButtons = document.querySelectorAll('.share-btn');
+    
+    shareButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const url = this.getAttribute('data-url');
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: document.title,
+                    url: url
+                }).catch(console.error);
+            } else {
+                // Fallback for browsers that don't support the Web Share API
+                navigator.clipboard.writeText(url)
+                    .then(() => {
+                        // Create and show temporary tooltip
+                        const tooltip = document.createElement('div');
+                        tooltip.textContent = 'ბმული დაკოპირებულია!';
+                        tooltip.style.position = 'fixed';
+                        tooltip.style.background = 'rgba(0,0,0,0.8)';
+                        tooltip.style.color = 'white';
+                        tooltip.style.padding = '8px 12px';
+                        tooltip.style.borderRadius = '4px';
+                        tooltip.style.zIndex = '9999';
+                        tooltip.style.fontSize = '14px';
+                        
+                        // Position near the button
+                        const rect = this.getBoundingClientRect();
+                        tooltip.style.top = (rect.top - 40) + 'px';
+                        tooltip.style.left = (rect.left + rect.width/2 - 75) + 'px';
+                        
+                        document.body.appendChild(tooltip);
+                        
+                        // Remove after 2 seconds
+                        setTimeout(() => {
+                            tooltip.style.opacity = '0';
+                            tooltip.style.transition = 'opacity 0.5s';
+                            setTimeout(() => tooltip.remove(), 500);
+                        }, 2000);
+                    })
+                    .catch(console.error);
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

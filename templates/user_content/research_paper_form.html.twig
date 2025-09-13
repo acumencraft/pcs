@@ -1,0 +1,136 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{% if is_edit %}კვლევითი ნაშრომის რედაქტირება{% else %}ახალი კვლევითი ნაშრომი{% endif %}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link href="https://cdn.jsdelivr.net/npm/tinymce@6.4.2/skins/ui/oxide/skin.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="https://cdn.jsdelivr.net/npm/tinymce@6.4.2/tinymce.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            tinymce.init({
+                selector: '.tinymce',
+                plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
+                toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
+                height: 300,
+                menubar: false,
+                language: 'ka',
+                language_url: '/js/tinymce/langs/ka.js',
+                images_upload_url: '{{ path('app_upload_image') }}',
+                automatic_uploads: true,
+                images_reuse_filename: true,
+                relative_urls: false,
+                remove_script_host: false,
+                convert_urls: true,
+                setup: function(editor) {
+                    // Custom validation handling
+                    editor.on('change', function() {
+                        // Copy content to the hidden textarea
+                        tinymce.triggerSave();
+                    });
+                },
+                init_instance_callback: function(editor) {
+                    // Remove the required attribute from the textarea once TinyMCE is initialized
+                    editor.getElement().removeAttribute('required');
+                }
+            });
+        });
+    </script>
+{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h1>{% if is_edit %}კვლევითი ნაშრომის რედაქტირება{% else %}ახალი კვლევითი ნაშრომი{% endif %}</h1>
+        </div>
+        <div class="col-auto">
+            <a href="/user-content/" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> უკან დაბრუნება
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            {{ form_start(form) }}
+                <div class="row">
+                    <div class="col-md-6">
+                        {{ form_row(form.title) }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form_row(form.title_ka) }}
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        {{ form_row(form.authors) }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form_row(form.authors_ka) }}
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="nav nav-tabs" id="contentTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="english-tab" data-bs-toggle="tab" data-bs-target="#english-content" type="button" role="tab" aria-controls="english-content" aria-selected="true">
+                                    აბსტრაქტი (ინგლისურად)
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="georgian-tab" data-bs-toggle="tab" data-bs-target="#georgian-content" type="button" role="tab" aria-controls="georgian-content" aria-selected="false">
+                                    აბსტრაქტი (ქართულად)
+                                </button>
+                            </li>
+                        </ul>
+                        <div class="tab-content border border-top-0 p-3" id="contentTabsContent">
+                            <div class="tab-pane fade show active" id="english-content" role="tabpanel" aria-labelledby="english-tab">
+                                {{ form_row(form.abstract, {'label': false}) }}
+                            </div>
+                            <div class="tab-pane fade" id="georgian-content" role="tabpanel" aria-labelledby="georgian-tab">
+                                {{ form_row(form.abstract_ka, {'label': false}) }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4">
+                        {{ form_row(form.publicationDate) }}
+                    </div>
+                    <div class="col-md-4">
+                        {{ form_row(form.pdfFile) }}
+                        {% if research_paper.pdfFilename %}
+                            <div class="mb-3">
+                                <p class="text-muted">მიმდინარე ფაილი: <a href="{{ asset('uploads/pdfs/' ~ research_paper.pdfFilename) }}" target="_blank">{{ research_paper.pdfFilename }}</a></p>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-4">
+                        {{ form_row(form.imageFile) }}
+                        {% if research_paper.imageFilename %}
+                            <div class="mb-3">
+                                <p class="text-muted">მიმდინარე სურათი:</p>
+                                <img src="{{ asset('uploads/images/' ~ research_paper.imageFilename) }}" class="img-thumbnail" style="max-width: 150px;">
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> {% if is_edit %}განახლება{% else %}შენახვა{% endif %}
+                    </button>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

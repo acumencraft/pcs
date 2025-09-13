@@ -1,0 +1,106 @@
+{% extends 'admin_base.html.twig' %}
+
+{% block title %}Admin Login{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h1 class="text-center">Admin Login</h1>
+                </div>
+                <div class="card-body">
+                    {% if error %}
+                        <div class="alert alert-danger">
+                            {{ error.messageKey|trans(error.messageData, 'security') }}
+                        </div>
+                        
+                        {% if error_details is defined %}
+                            <div class="alert alert-info">
+                                <strong>Error Details:</strong><br>
+                                Message: {{ error_details.message }}<br>
+                                Message Key: {{ error_details.messageKey }}<br>
+                                Class: {{ error_details.class }}<br>
+                                {% if error_details.previous is defined %}
+                                    <strong>Previous Error:</strong><br>
+                                    Message: {{ error_details.previous.message }}<br>
+                                    Class: {{ error_details.previous.class }}<br>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    {% endif %}
+
+                    {% if admin_login_form is defined %}
+                        {{ form_start(admin_login_form) }}
+                            <div class="form-group mb-3">
+                                {{ form_label(admin_login_form.email) }}
+                                {{ form_widget(admin_login_form.email, {'attr': {'class': 'form-control', 'value': last_username}}) }}
+                            </div>
+
+                            <div class="form-group mb-3">
+                                {{ form_label(admin_login_form.password) }}
+                                {{ form_widget(admin_login_form.password, {'attr': {'class': 'form-control'}}) }}
+                            </div>
+
+                            <div class="form-check mb-3">
+                                {{ form_widget(admin_login_form._remember_me, {'attr': {'class': 'form-check-input'}}) }}
+                                {{ form_label(admin_login_form._remember_me, null, {'label_attr': {'class': 'form-check-label'}}) }}
+                            </div>
+
+                            <div class="d-grid">
+                                <button class="btn btn-lg btn-primary" type="submit">Sign in</button>
+                            </div>
+                        {{ form_end(admin_login_form) }}
+                    {% else %}
+                        {# Fallback to manual form if form is not defined #}
+                        <form method="post" name="admin_login_form">
+                            <input type="hidden" name="admin_login_form[_csrf_token]" value="{{ csrf_token('authenticate_admin') }}">
+
+                            <div class="form-group mb-3">
+                                <label for="inputEmail">Email</label>
+                                <input type="email" name="admin_login_form[email]" id="inputEmail" class="form-control" value="{{ last_username }}" required autofocus>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="inputPassword">Password</label>
+                                <input type="password" name="admin_login_form[password]" id="inputPassword" class="form-control" required>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input type="checkbox" name="admin_login_form[_remember_me]" id="remember_me" class="form-check-input">
+                                <label for="remember_me" class="form-check-label">Remember me</label>
+                            </div>
+
+                            <div class="d-grid">
+                                <button class="btn btn-lg btn-primary" type="submit">Sign in</button>
+                            </div>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if db_info is defined %}
+                <div class="card mt-4">
+                    <div class="card-header bg-secondary text-white">
+                        Admin Database Info
+                    </div>
+                    <div class="card-body">
+                        {% if db_info.error is defined %}
+                            <div class="alert alert-danger">{{ db_info.error }}</div>
+                        {% else %}
+                            <ul class="list-group">
+                                {% for userType, status in db_info.users %}
+                                    <li class="list-group-item">{{ userType }}: {{ status }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+
+            {# Debug information is now displayed via standard flash messages #}
+        </div>
+    </div>
+</div>
+{% endblock %}

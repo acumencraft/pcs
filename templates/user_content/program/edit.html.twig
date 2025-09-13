@@ -1,0 +1,152 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {% if isNew %}{{ 'New Program'|trans }}{% else %}{{ 'Edit Program'|trans }}{% endif %}
+{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h1 class="h4 mb-0">
+                            {% if isNew %}
+                                {{ 'Create New Program'|trans }}
+                            {% else %}
+                                {{ 'Edit Program'|trans }}: {{ program.title }}
+                            {% endif %}
+                        </h1>
+                    </div>
+                    <div class="card-body">
+                        {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+                            
+                            <div class="mb-3">
+                                {{ form_label(form.title, 'Title (English)'|trans) }}
+                                {{ form_widget(form.title, {'attr': {'class': 'form-control' ~ (form.title.vars.valid ? '' : ' is-invalid')}}) }}
+                                {{ form_errors(form.title) }}
+                                <div class="form-text">{{ 'Enter the program title in English.'|trans }}</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                {{ form_label(form.title_ka, 'Title (Georgian)'|trans) }}
+                                {{ form_widget(form.title_ka, {'attr': {'class': 'form-control' ~ (form.title_ka.vars.valid ? '' : ' is-invalid')}}) }}
+                                {{ form_errors(form.title_ka) }}
+                                <div class="form-text">{{ 'Enter the program title in Georgian.'|trans }}</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                {{ form_label(form.description, 'Description (English)'|trans) }}
+                                {{ form_widget(form.description, {'attr': {'class': 'form-control' ~ (form.description.vars.valid ? '' : ' is-invalid'), 'rows': 5}}) }}
+                                {{ form_errors(form.description) }}
+                                <div class="form-text">{{ 'Provide a detailed description of the program in English.'|trans }}</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                {{ form_label(form.description_ka, 'Description (Georgian)'|trans) }}
+                                {{ form_widget(form.description_ka, {'attr': {'class': 'form-control' ~ (form.description_ka.vars.valid ? '' : ' is-invalid'), 'rows': 5}}) }}
+                                {{ form_errors(form.description_ka) }}
+                                <div class="form-text">{{ 'Provide a detailed description of the program in Georgian.'|trans }}</div>
+                            </div>
+                            
+                            {% if form.type is defined %}
+                            <div class="mb-3">
+                                {{ form_label(form.type, 'Program Type'|trans) }}
+                                {{ form_widget(form.type, {'attr': {'class': 'form-select' ~ (form.type.vars.valid ? '' : ' is-invalid')}}) }}
+                                {{ form_errors(form.type) }}
+                                <div class="form-text">{{ 'Select the type of program.'|trans }}</div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if form.status is defined %}
+                            <div class="mb-3">
+                                {{ form_label(form.status, 'Status'|trans) }}
+                                {{ form_widget(form.status, {'attr': {'class': 'form-select' ~ (form.status.vars.valid ? '' : ' is-invalid')}}) }}
+                                {{ form_errors(form.status) }}
+                                <div class="form-text">{{ 'Select the current status of the program.'|trans }}</div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if form.duration is defined %}
+                            <div class="mb-3">
+                                {{ form_label(form.duration, 'Duration'|trans) }}
+                                {{ form_widget(form.duration, {'attr': {'class': 'form-control' ~ (form.duration.vars.valid ? '' : ' is-invalid')}}) }}
+                                {{ form_errors(form.duration) }}
+                                <div class="form-text">{{ 'Specify the duration of the program (e.g., "3 months", "1 year").'|trans }}</div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if form.location is defined %}
+                            <div class="mb-3">
+                                {{ form_label(form.location, 'Location'|trans) }}
+                                {{ form_widget(form.location, {'attr': {'class': 'form-control' ~ (form.location.vars.valid ? '' : ' is-invalid')}}) }}
+                                {{ form_errors(form.location) }}
+                                <div class="form-text">{{ 'Specify where the program takes place.'|trans }}</div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if form.capacity is defined %}
+                            <div class="mb-3">
+                                {{ form_label(form.capacity, 'Capacity'|trans) }}
+                                {{ form_widget(form.capacity, {'attr': {'class': 'form-control' ~ (form.capacity.vars.valid ? '' : ' is-invalid'), 'type': 'number'}}) }}
+                                {{ form_errors(form.capacity) }}
+                                <div class="form-text">{{ 'Maximum number of participants.'|trans }}</div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if form.cost is defined %}
+                            <div class="mb-3">
+                                {{ form_label(form.cost, 'Cost'|trans) }}
+                                {{ form_widget(form.cost, {'attr': {'class': 'form-control' ~ (form.cost.vars.valid ? '' : ' is-invalid')}}) }}
+                                {{ form_errors(form.cost) }}
+                                <div class="form-text">{{ 'Program cost (leave blank if free).'|trans }}</div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if form.contactInfo is defined %}
+                            <div class="mb-3">
+                                {{ form_label(form.contactInfo, 'Contact Information'|trans) }}
+                                {{ form_widget(form.contactInfo, {'attr': {'class': 'form-control' ~ (form.contactInfo.vars.valid ? '' : ' is-invalid')}}) }}
+                                {{ form_errors(form.contactInfo) }}
+                                <div class="form-text">{{ 'Contact information for program inquiries.'|trans }}</div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if form.startDate is defined %}
+                            <div class="mb-3">
+                                {{ form_label(form.startDate, 'Start Date'|trans) }}
+                                {{ form_widget(form.startDate, {'attr': {'class': 'form-control' ~ (form.startDate.vars.valid ? '' : ' is-invalid')}}) }}
+                                {{ form_errors(form.startDate) }}
+                                <div class="form-text">{{ 'When does/did the program start?'|trans }}</div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if form.endDate is defined %}
+                            <div class="mb-3">
+                                {{ form_label(form.endDate, 'End Date'|trans) }}
+                                {{ form_widget(form.endDate, {'attr': {'class': 'form-control' ~ (form.endDate.vars.valid ? '' : ' is-invalid')}}) }}
+                                {{ form_errors(form.endDate) }}
+                                <div class="form-text">{{ 'When is/was the program expected to end?'|trans }}</div>
+                            </div>
+                            {% endif %}
+                            
+                            <div class="row">
+                                <div class="col d-grid">
+                                    <a href="{{ path('app_user_content', {'type': 'program'}) }}" class="btn btn-secondary">
+                                        <i class="fas fa-arrow-left me-1"></i> {{ 'Back to Programs'|trans }}
+                                    </a>
+                                </div>
+                                <div class="col d-grid">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save me-1"></i> {{ 'Save Program'|trans }}
+                                    </button>
+                                </div>
+                            </div>
+                            
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

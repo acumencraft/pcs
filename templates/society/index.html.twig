@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Society - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="mb-4">{% trans %}Society{% endtrans %}</h1>
+
+    <!-- Filter section -->
+    <div class="card mb-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">{% trans %}Filters{% endtrans %}</h5>
+        </div>
+        <div class="card-body">
+            <form method="get" action="{{ path('app_society_index') }}" class="row g-3">
+                <!-- Organization filter -->
+                <div class="col-md-4">
+                    <label for="organization" class="form-label">{% trans %}Organization{% endtrans %}</label>
+                    <select name="organization" id="organization" class="form-select">
+                        <option value="">{% trans %}All Organizations{% endtrans %}</option>
+                        {% for org in organizations %}
+                            <option value="{{ org.name }}" {% if currentOrganization == org.name %}selected{% endif %}>
+                                {{ app.request.locale == 'ka' ? org.name_ka : org.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <!-- Search filter -->
+                <div class="col-md-6">
+                    <label for="search" class="form-label">{% trans %}Search{% endtrans %}</label>
+                    <input type="text" name="search" id="search" class="form-control" 
+                           placeholder="{% trans %}Search by title or content{% endtrans %}" 
+                           value="{{ currentSearch }}">
+                </div>
+                
+                <!-- Submit buttons -->
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary me-2">{% trans %}Filter{% endtrans %}</button>
+                    <a href="{{ path('app_society_index') }}" class="btn btn-outline-secondary">{% trans %}Reset{% endtrans %}</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results section -->
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for society in societies %}
+            <div class="col">
+                <div class="card h-100">
+                    {% if society.imageFilename %}
+                        <img src="{{ asset('uploads/societies/' ~ society.imageFilename) }}" 
+                             class="card-img-top" 
+                             alt="{{ app.request.locale == 'ka' ? society.titleKa : society.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            {{ app.request.locale == 'ka' ? society.titleKa : society.title }}
+                        </h5>
+                        <p class="badge bg-secondary mb-2">
+                            <a href="{{ path('app_society_organization', {'organization': society.organization}) }}" class="text-white text-decoration-none">
+                                {{ app.request.locale == 'ka' ? society.organizationKa : society.organization }}
+                            </a>
+                        </p>
+                        <p class="card-text">
+                            {% if app.request.locale == 'ka' and society.contentKa %}
+                                {{ society.contentKa|u.truncate(150, '...') }}
+                            {% else %}
+                                {{ society.content|u.truncate(150, '...') }}
+                            {% endif %}
+                        </p>
+                        <a href="{{ path('app_society_show', {'id': society.id}) }}" class="btn btn-primary">
+                            {% trans %}Read more{% endtrans %}
+                        </a>
+                    </div>
+                    <div class="card-footer text-muted">
+                        {{ society.createdAt|date('Y-m-d') }}
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    {% trans %}No society entries found{% endtrans %}
+                    {% if currentOrganization or currentSearch %}
+                        {% trans %}matching your filter criteria{% endtrans %}.
+                        <a href="{{ path('app_society_index') }}">{% trans %}Reset filters{% endtrans %}</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

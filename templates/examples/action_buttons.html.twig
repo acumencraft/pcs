@@ -1,0 +1,323 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Action Buttons Example{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1>Action Buttons</h1>
+    <p class="lead">These are the standard action buttons used throughout the PCS application.</p>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <h2>Standard Action Buttons</h2>
+            <div class="card p-4 mb-4">
+                <div class="mb-4">
+                    <h3 class="h5">Add Button</h3>
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'add',
+                        text: 'დამატება',
+                        url: '#'
+                    } %}
+                </div>
+
+                <div class="mb-4">
+                    <h3 class="h5">Edit Button</h3>
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'edit',
+                        text: 'რედაქტირება',
+                        url: '#'
+                    } %}
+                </div>
+
+                <div class="mb-4">
+                    <h3 class="h5">View Button</h3>
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'view',
+                        text: 'ნახვა',
+                        url: '#'
+                    } %}
+                </div>
+
+                <div class="mb-4">
+                    <h3 class="h5">Send Button</h3>
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'send',
+                        text: 'გაგზავნა',
+                        url: '#',
+                        method: 'post',
+                        csrfToken: csrf_token('example')
+                    } %}
+                </div>
+
+                <div class="mb-4">
+                    <h3 class="h5">Delete Button</h3>
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'delete',
+                        text: 'წაშლა',
+                        url: '#',
+                        method: 'post',
+                        csrfToken: csrf_token('example'),
+                        confirmMessage: 'ნამდვილად გსურთ წაშლა?'
+                    } %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 mt-4">
+            <h2>Outline Action Buttons</h2>
+            <div class="card p-4 mb-4">
+                <div class="mb-4">
+                    <h3 class="h5">Add Button (Outline)</h3>
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'add',
+                        text: 'დამატება',
+                        url: '#',
+                        outline: true
+                    } %}
+                </div>
+
+                <div class="mb-4">
+                    <h3 class="h5">Edit Button (Outline)</h3>
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'edit',
+                        text: 'რედაქტირება',
+                        url: '#',
+                        outline: true
+                    } %}
+                </div>
+
+                <div class="mb-4">
+                    <h3 class="h5">View Button (Outline)</h3>
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'view',
+                        text: 'ნახვა',
+                        url: '#',
+                        outline: true
+                    } %}
+                </div>
+
+                <div class="mb-4">
+                    <h3 class="h5">Send Button (Outline)</h3>
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'send',
+                        text: 'გაგზავნა',
+                        url: '#',
+                        method: 'post',
+                        csrfToken: csrf_token('example'),
+                        outline: true
+                    } %}
+                </div>
+
+                <div class="mb-4">
+                    <h3 class="h5">Delete Button (Outline)</h3>
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'delete',
+                        text: 'წაშლა',
+                        url: '#',
+                        method: 'post',
+                        csrfToken: csrf_token('example'),
+                        confirmMessage: 'ნამდვილად გსურთ წაშლა?',
+                        outline: true
+                    } %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 mt-4">
+            <h2>Icon-Only Action Buttons</h2>
+            <div class="card p-4 mb-4">
+                <div class="d-flex gap-2 mb-4">
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'add',
+                        url: '#',
+                        iconOnly: true
+                    } %}
+
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'edit',
+                        url: '#',
+                        iconOnly: true
+                    } %}
+
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'view',
+                        url: '#',
+                        iconOnly: true
+                    } %}
+
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'send',
+                        url: '#',
+                        method: 'post',
+                        csrfToken: csrf_token('example'),
+                        iconOnly: true
+                    } %}
+
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'delete',
+                        url: '#',
+                        method: 'post',
+                        csrfToken: csrf_token('example'),
+                        confirmMessage: 'ნამდვილად გსურთ წაშლა?',
+                        iconOnly: true
+                    } %}
+                </div>
+
+                <div class="d-flex gap-2">
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'add',
+                        url: '#',
+                        iconOnly: true,
+                        outline: true
+                    } %}
+
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'edit',
+                        url: '#',
+                        iconOnly: true,
+                        outline: true
+                    } %}
+
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'view',
+                        url: '#',
+                        iconOnly: true,
+                        outline: true
+                    } %}
+
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'send',
+                        url: '#',
+                        method: 'post',
+                        csrfToken: csrf_token('example'),
+                        iconOnly: true,
+                        outline: true
+                    } %}
+
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'delete',
+                        url: '#',
+                        method: 'post',
+                        csrfToken: csrf_token('example'),
+                        confirmMessage: 'ნამდვილად გსურთ წაშლა?',
+                        iconOnly: true,
+                        outline: true
+                    } %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 mt-4">
+            <h2>Disabled Action Buttons</h2>
+            <div class="card p-4 mb-4">
+                <div class="d-flex gap-2 mb-4">
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'add',
+                        text: 'დამატება',
+                        url: '#',
+                        disabled: true
+                    } %}
+
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'edit',
+                        text: 'რედაქტირება',
+                        url: '#',
+                        disabled: true
+                    } %}
+
+                    {% include 'components/action_button.html.twig' with {
+                        type: 'view',
+                        text: 'ნახვა',
+                        url: '#',
+                        disabled: true
+                    } %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 mt-4">
+            <h2>Action Button Groups</h2>
+            <div class="card p-4 mb-4">
+                <div class="mb-4">
+                    <h3 class="h5">Standard Button Group</h3>
+                    {% include 'components/action_buttons.html.twig' with {
+                        buttons: [
+                            {
+                                type: 'view',
+                                url: '#',
+                                iconOnly: true
+                            },
+                            {
+                                type: 'edit',
+                                url: '#',
+                                iconOnly: true
+                            },
+                            {
+                                type: 'delete',
+                                url: '#',
+                                method: 'post',
+                                csrfToken: csrf_token('example'),
+                                confirmMessage: 'ნამდვილად გსურთ წაშლა?',
+                                iconOnly: true
+                            }
+                        ]
+                    } %}
+                </div>
+
+                <div class="mb-4">
+                    <h3 class="h5">Outline Button Group</h3>
+                    {% include 'components/action_buttons.html.twig' with {
+                        buttons: [
+                            {
+                                type: 'view',
+                                url: '#',
+                                iconOnly: true,
+                                outline: true
+                            },
+                            {
+                                type: 'edit',
+                                url: '#',
+                                iconOnly: true,
+                                outline: true
+                            },
+                            {
+                                type: 'send',
+                                url: '#',
+                                method: 'post',
+                                csrfToken: csrf_token('example'),
+                                iconOnly: true,
+                                outline: true
+                            }
+                        ]
+                    } %}
+                </div>
+
+                <div class="mb-4">
+                    <h3 class="h5">Mixed Button Group</h3>
+                    {% include 'components/action_buttons.html.twig' with {
+                        buttons: [
+                            {
+                                type: 'add',
+                                text: 'დამატება',
+                                url: '#'
+                            },
+                            {
+                                type: 'view',
+                                url: '#',
+                                iconOnly: true,
+                                outline: true
+                            },
+                            {
+                                type: 'edit',
+                                url: '#',
+                                iconOnly: true,
+                                outline: true
+                            }
+                        ]
+                    } %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

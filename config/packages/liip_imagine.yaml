@@ -1,0 +1,38 @@
+# Documentation on how to configure the bundle can be found at: https://symfony.com/doc/current/bundles/LiipImagineBundle/basic-usage.html
+liip_imagine:
+    # valid drivers options include "gd" or "gmagick" or "imagick"
+    driver: "gd"
+    
+    # configure Twig to use lazy loading mode
+    twig:
+        mode: lazy
+
+    # configure resolvers
+    resolvers:
+        # setup the default resolver
+        default:
+            # use the default web path
+            web_path: ~
+
+    # configure filter sets
+    filter_sets:
+        # use the default cache configuration
+        cache: ~
+
+        # thumbnail filter
+        thumbnail:
+            quality: 80
+            filters:
+                thumbnail: { size: [120, 90], mode: outbound }
+                
+        # medium size images
+        medium:
+            quality: 80
+            filters:
+                thumbnail: { size: [800, 600], mode: outbound }
+                
+        # large size images
+        large:
+            quality: 80
+            filters:
+                thumbnail: { size: [1200, 900], mode: inset }

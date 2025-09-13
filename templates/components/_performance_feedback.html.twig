@@ -1,0 +1,45 @@
+{% if app.environment == 'dev' or is_granted('ROLE_ADMIN') %}
+<div id="performance-feedback" class="performance-feedback-container" style="display: none;">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">
+                <i class="fas fa-tachometer-alt me-2"></i>
+                {% trans %}Performance Feedback{% endtrans %}
+                <button type="button" class="btn-close btn-close-white float-end" aria-label="Close"></button>
+            </h5>
+        </div>
+        <div class="card-body">
+            <p>{% trans %}How was the page loading experience?{% endtrans %}</p>
+            <div class="d-flex justify-content-between mb-3">
+                <button class="btn btn-outline-success feedback-btn" data-rating="5">
+                    <i class="fas fa-bolt"></i> {% trans %}Very Fast{% endtrans %}
+                </button>
+                <button class="btn btn-outline-primary feedback-btn" data-rating="4">
+                    <i class="fas fa-thumbs-up"></i> {% trans %}Good{% endtrans %}
+                </button>
+                <button class="btn btn-outline-secondary feedback-btn" data-rating="3">
+                    <i class="fas fa-meh"></i> {% trans %}Average{% endtrans %}
+                </button>
+                <button class="btn btn-outline-warning feedback-btn" data-rating="2">
+                    <i class="fas fa-thumbs-down"></i> {% trans %}Slow{% endtrans %}
+                </button>
+                <button class="btn btn-outline-danger feedback-btn" data-rating="1">
+                    <i class="fas fa-exclamation-triangle"></i> {% trans %}Very Slow{% endtrans %}
+                </button>
+            </div>
+            <div class="feedback-comment-container" style="display:none;">
+                <textarea class="form-control mb-2" id="performance-feedback-comment" rows="2" placeholder="{% trans %}Additional comments (optional){% endtrans %}"></textarea>
+                <button class="btn btn-primary submit-feedback">{% trans %}Submit Feedback{% endtrans %}</button>
+            </div>
+            <div class="feedback-success" style="display:none;">
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle me-2"></i> {% trans %}Thank you for your feedback!{% endtrans %}
+                </div>
+            </div>
+            <div class="text-muted small mt-2">
+                <i class="fas fa-info-circle me-1"></i> {% trans %}Page load time: <span id="page-load-time">calculating...</span>{% endtrans %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}

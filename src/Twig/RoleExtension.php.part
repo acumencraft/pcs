@@ -1,0 +1,93 @@
+    /**
+     * Check if the current user can delete content
+     */
+    public function canDeleteContent(object $content = null): bool
+    {
+        // Admins can delete any content
+        if ($this->security->isGranted('ROLE_ADMIN')) {
+            return true;
+        }
+        
+        // Editors can delete content if they created it or it's in draft status
+        if ($this->security->isGranted('ROLE_EDITOR')) {
+            if (!$content) {
+                return true;
+            }
+            
+            // Check ownership
+            $isOwner = false;
+            if (method_exists($content, 'getCreatedBy') && $content->getCreatedBy() === $this->security->getUser()) {
+                $isOwner = true;
+            } elseif (method_exists($content, 'getAuthor') && $content->getAuthor() === $this->security->getUser()) {
+                $isOwner = true;
+            }
+            
+            // Editors can delete their own content or drafts
+            if ($isOwner) {
+                return true;
+            }
+            
+            // Check status if available - can delete drafts
+            if (method_exists($content, 'getStatus')) {
+                return $content->getStatus()->value === 'draft';
+            }
+        }
+        
+        // Regular users can only delete their own draft content
+        if ($this->security->isGranted('ROLE_USER')) {
+            if (!$content) {
+                return false;
+            }
+            
+            // Check ownership
+            $isOwner = false;
+            if (method_exists($content, 'getCreatedBy') && $content->getCreatedBy() === $this->security->getUser()) {
+                $isOwner = true;
+            } elseif (method_exists($content, 'getAuthor') && $content->getAuthor() === $this->security->getUser()) {
+                $isOwner = true;
+            }
+            
+            // Must be owner
+            if (!$isOwner) {
+                return false;
+            }
+            
+            // And must be in draft status
+            if (method_exists($content, 'getStatus')) {
+                return $content->getStatus()->value === 'draft';
+            }
+        }
+        
+        return false;
+    }
+
+    /**
+     * Check if the current user can approve content
+     */
+    public function canApproveContent(object $content = null): bool
+    {
+        // Only editors and admins can approve content
+        if (!$this->security->isGranted('ROLE_EDITOR')) {
+            return false;
+        }
+        
+        if (!$content) {
+            return true;
+        }
+        
+        // Content must be in pending_review status
+        if (method_exists($content, 'getStatus')) {
+            return $content->getStatus()->value === 'pending_review';
+        }
+        
+        return false;
+    }
+
+    /**
+     * Check if the current user can reject content
+     */
+    public function canRejectContent(object $content = null): bool
+    {
+        // Same logic as approval
+        return $this->canApproveContent($content);
+    }

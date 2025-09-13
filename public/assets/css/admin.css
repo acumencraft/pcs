@@ -1,0 +1,152 @@
+/* Custom styles for admin panel */
+
+/* Custom brand colors */
+:root {
+    --pcs-primary: #3490dc;
+    --pcs-secondary: #6c757d;
+    --pcs-success: #38c172;
+    --pcs-danger: #e3342f;
+    --pcs-warning: #ffed4a;
+    --pcs-info: #6cb2eb;
+    --pcs-light: #f8f9fa;
+    --pcs-dark: #343a40;
+}
+
+/* EasyAdmin specific overrides */
+.ea-dark-scheme, .ea-light-scheme {
+    --font-family-sans-serif: 'Noto Sans Georgian', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Georgian font support */
+body, .form-control, .form-select, .btn, .dropdown-item, .badge, 
+.content-header h1, .content-header .breadcrumb, 
+.content-body .datagrid td, .content-body .datagrid th,
+.field-collection .form-widget, .field-association .form-widget {
+    font-family: 'Noto Sans Georgian', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Adjustments for better spacing */
+.content-header {
+    padding: 1.5rem 0;
+}
+
+.content-body {
+    padding-top: 1rem;
+}
+
+/* Fix EasyAdmin font size issues */
+.form-group label, .form-group legend.col-form-label {
+    font-size: 1rem;
+}
+
+/* Better form styles */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-widget .form-control, 
+.form-widget .form-select {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+/* Better table styling */
+.datagrid thead th {
+    background-color: var(--pcs-light);
+    font-weight: 600;
+}
+
+.datagrid tbody tr:hover {
+    background-color: rgba(52, 144, 220, 0.05);
+}
+
+/* Fix for dropdowns */
+.dropdown-menu {
+    font-size: 0.875rem;
+}
+
+/* Improved button styling */
+.btn {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: var(--pcs-primary);
+    border-color: var(--pcs-primary);
+}
+
+.btn-primary:hover {
+    background-color: #2779bd;
+    border-color: #2779bd;
+}
+
+.btn-secondary {
+    background-color: var(--pcs-secondary);
+    border-color: var(--pcs-secondary);
+}
+
+.btn-success {
+    background-color: var(--pcs-success);
+    border-color: var(--pcs-success);
+}
+
+.btn-danger {
+    background-color: var(--pcs-danger);
+    border-color: var(--pcs-danger);
+}
+
+/* Tabs improvement */
+.nav-tabs .nav-link {
+    font-weight: 500;
+}
+
+/* Better badge styling */
+.badge {
+    font-weight: 500;
+    padding: 0.35em 0.65em;
+}
+
+/* Fix for filters */
+.filter-field .form-widget {
+    font-size: 0.875rem;
+}
+
+/* Better responsive behavior */
+@media (max-width: 992px) {
+    .content-header {
+        padding: 1rem 0;
+    }
+    
+    .content-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .content-body {
+        padding-top: 0.5rem;
+    }
+}
+
+/* Improved pagination */
+.pagination {
+    margin-bottom: 0;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--pcs-primary);
+    border-color: var(--pcs-primary);
+}
+
+/* Code editor and text editor improvements */
+.field-code_editor, .field-text_editor {
+    font-family: monospace !important;
+}
+
+/* Dark mode adjustments */
+.ea-dark-scheme .datagrid thead th {
+    background-color: #2d3748;
+}
+
+.ea-dark-scheme .datagrid tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}

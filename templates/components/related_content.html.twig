@@ -1,0 +1,39 @@
+{# templates/components/related_content.html.twig #}
+{# ეს კომპონენტი გამოიყენება მსგავსი კონტენტის ჩვენებისთვის #}
+{# პარამეტრები: #}
+{# - title - სექციის სათაური #}
+{# - items - ელემენტების მასივი #}
+{# - type - კონტენტის ტიპი (article, project, research) #}
+{# - columns - სვეტების რაოდენობა (2, 3, 4) #}
+{# - viewAllLink - ყველას ნახვის ბმული (არასავალდებულო) #}
+{# - viewAllText - ყველას ნახვის ტექსტი (არასავალდებულო) #}
+
+{% if items is defined and items|length > 0 %}
+    <div class="pcs-related-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="h4 mb-0">{{ title }}</h3>
+            
+            {% if viewAllLink is defined and viewAllLink %}
+                <a href="{{ viewAllLink }}" class="btn btn-sm btn-outline-primary">
+                    {{ viewAllText|default('View all'|trans) }}
+                </a>
+            {% endif %}
+        </div>
+        
+        <div class="row g-4">
+            {% for item in items %}
+                <div class="col-md-{{ 12 / columns|default(3) }}">
+                    {% if type == 'article' %}
+                        {% include 'components/article_card.html.twig' with {'article': item} %}
+                    {% elseif type == 'project' %}
+                        {% include 'components/project_card.html.twig' with {'project': item} %}
+                    {% elseif type == 'research' %}
+                        {% include 'components/research_card.html.twig' with {'research': item} %}
+                    {% elseif type == 'statistics' %}
+                        {% include 'components/statistics_card.html.twig' with {'statistic': item} %}
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}

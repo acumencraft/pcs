@@ -1,0 +1,142 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ project.title }} - {{ parent() }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .project-image {
+            max-width: 100%;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .project-details {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 20px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #007bff;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #007bff;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ path('app_project_index') }}">{{ 'Projects'|trans }}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ project.title }}</li>
+            </ol>
+        </nav>
+        
+        <div class="row">
+            <div class="col-md-8">
+                <h1>{{ project.title }}</h1>
+                <span class="badge bg-{{ project.status.getCssClass() }}">
+                    {{ project.status.value }}
+                </span>
+                
+                {% if project.imageFilename %}
+                    <img src="{{ asset('uploads/projects/' ~ project.imageFilename) }}" class="project-image mt-3" alt="{{ project.title }}">
+                {% endif %}
+                
+                <div class="project-details">
+                    <h3>{{ 'Project Description'|trans }}</h3>
+                    <div>{{ project.description|raw }}</div>
+                </div>
+                
+                <div class="project-details">
+                    <h3>{{ 'Project Goals'|trans }}</h3>
+                    <div>{{ project.goals|raw }}</div>
+                </div>
+                
+                {% if project.results %}
+                    <div class="project-details">
+                        <h3>{{ 'Results & Outcomes'|trans }}</h3>
+                        <div>{{ project.results|raw }}</div>
+                    </div>
+                {% endif %}
+                
+                {% if project.timeline %}
+                    <div class="project-details">
+                        <h3>{{ 'Timeline'|trans }}</h3>
+                        <div class="timeline">
+                            {{ project.timeline|raw }}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        {{ 'Project Details'|trans }}
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <strong>{{ 'Status'|trans }}:</strong> {{ project.status.value }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>{{ 'Start Date'|trans }}:</strong> {{ project.startDate ? project.startDate|date('Y-m-d') : 'N/A' }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>{{ 'End Date'|trans }}:</strong> {{ project.endDate ? project.endDate|date('Y-m-d') : 'Ongoing'|trans }}
+                        </li>
+                        {% if project.budget %}
+                            <li class="list-group-item">
+                                <strong>{{ 'Budget'|trans }}:</strong> {{ project.budget }}
+                            </li>
+                        {% endif %}
+                        {% if project.partners %}
+                            <li class="list-group-item">
+                                <strong>{{ 'Partners'|trans }}:</strong> {{ project.partners }}
+                            </li>
+                        {% endif %}
+                        <li class="list-group-item">
+                            <strong>{{ 'Published'|trans }}:</strong> {{ project.publishedAt ? project.publishedAt|date('Y-m-d') : 'N/A' }}
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        {{ 'Related Projects'|trans }}
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">{{ 'View more projects with the same status'|trans }}</p>
+                        <a href="{{ path('app_project_status', {'status': project.status.value}) }}" class="btn btn-primary">
+                            {{ 'View Status'|trans }}: {{ project.status.value }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

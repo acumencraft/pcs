@@ -1,0 +1,95 @@
+{# templates/components/user_profile_card.html.twig #}
+{# ეს კომპონენტი გამოიყენება მომხმარებლის პროფილის ბარათისთვის #}
+{# პარამეტრები: #}
+{# - user - მომხმარებლის ობიექტი #}
+{# - showStats - სტატისტიკის ჩვენება (true/false) #}
+{# - showDescription - აღწერის ჩვენება (true/false) #}
+
+<div class="pcs-user-profile-card">
+    <div class="pcs-user-profile-header">
+        <div class="d-flex align-items-center">
+            {% if user.profileImage %}
+                <img src="{{ asset(user.profileImage) }}" class="pcs-user-avatar me-3" alt="{{ user.firstName }}">
+            {% else %}
+                <div class="pcs-user-avatar-placeholder me-3">
+                    <i class="bi bi-person"></i>
+                </div>
+            {% endif %}
+            
+            <div>
+                <h3 class="mb-1">{{ user.firstName }} {{ user.lastName }}</h3>
+                
+                {% if user.title %}
+                    <div class="pcs-user-title text-muted">{{ user.title }}</div>
+                {% endif %}
+                
+                {% if user.organization %}
+                    <div class="pcs-user-organization text-muted">{{ user.organization }}</div>
+                {% endif %}
+            </div>
+        </div>
+        
+        {% if showStats|default(false) %}
+            <div class="pcs-user-stats row mt-4">
+                <div class="col-4 text-center">
+                    <div class="pcs-stat-value">{{ user.articleCount|default(0) }}</div>
+                    <div class="pcs-stat-label">{{ 'Articles'|trans }}</div>
+                </div>
+                <div class="col-4 text-center">
+                    <div class="pcs-stat-value">{{ user.researchCount|default(0) }}</div>
+                    <div class="pcs-stat-label">{{ 'Research'|trans }}</div>
+                </div>
+                <div class="col-4 text-center">
+                    <div class="pcs-stat-value">{{ user.projectCount|default(0) }}</div>
+                    <div class="pcs-stat-label">{{ 'Projects'|trans }}</div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    
+    {% if showDescription|default(false) and user.biography %}
+        <div class="pcs-user-bio mt-3">
+            {{ user.biography|nl2br }}
+        </div>
+    {% endif %}
+    
+    <div class="pcs-user-contact mt-3">
+        {% if user.email %}
+            <div class="pcs-contact-item">
+                <i class="bi bi-envelope me-2"></i> {{ user.email }}
+            </div>
+        {% endif %}
+        
+        {% if user.phone %}
+            <div class="pcs-contact-item">
+                <i class="bi bi-telephone me-2"></i> {{ user.phone }}
+            </div>
+        {% endif %}
+        
+        <div class="pcs-user-social mt-2">
+            {% if user.linkedin %}
+                <a href="{{ user.linkedin }}" class="me-2" target="_blank">
+                    <i class="bi bi-linkedin"></i>
+                </a>
+            {% endif %}
+            
+            {% if user.twitter %}
+                <a href="{{ user.twitter }}" class="me-2" target="_blank">
+                    <i class="bi bi-twitter-x"></i>
+                </a>
+            {% endif %}
+            
+            {% if user.facebook %}
+                <a href="{{ user.facebook }}" class="me-2" target="_blank">
+                    <i class="bi bi-facebook"></i>
+                </a>
+            {% endif %}
+            
+            {% if user.researchGate %}
+                <a href="{{ user.researchGate }}" class="me-2" target="_blank">
+                    <i class="bi bi-book"></i>
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>

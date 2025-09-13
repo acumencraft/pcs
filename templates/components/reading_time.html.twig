@@ -1,0 +1,15 @@
+{# templates/components/reading_time.html.twig #}
+{# ეს კომპონენტი გამოიყენება წასაკითხი დროის ჩვენებისთვის #}
+{# პარამეტრები: #}
+{# - minutes - წუთების რაოდენობა #}
+{# - iconClass - ხატულის კლასი (არასავალდებულო) #}
+
+<span class="pcs-reading-time">
+    <i class="{{ iconClass|default('bi bi-clock') }} me-1"></i>
+    {% set minutesText = 'minute'|trans %}
+    {% if minutes > 1 %}
+        {% set minutesText = 'minutes'|trans %}
+    {% endif %}
+    
+    {{ minutes }} {{ minutesText }} {{ 'read'|trans }}
+</span>

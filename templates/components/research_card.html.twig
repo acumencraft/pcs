@@ -1,0 +1,40 @@
+{# templates/components/research_card.html.twig #}
+{# ეს კომპონენტი გამოიყენება კვლევის ბარათის შესაქმნელად #}
+{# პარამეტრები: #}
+{# - research - კვლევის ობიექტი #}
+
+<div class="pcs-card h-100">
+    {% if research.featuredImage %}
+        <img src="{{ asset(research.featuredImage) }}" class="card-img-top" alt="{{ research.title }}">
+    {% else %}
+        <div class="pcs-card-img-placeholder">
+            <i class="bi bi-journal-text fs-2"></i>
+        </div>
+    {% endif %}
+    <div class="card-body">
+        <h3 class="card-title h5">{{ research.title }}</h3>
+        
+        <div class="d-flex align-items-center mb-3">
+            <span class="badge bg-primary me-2">{{ research.category.name }}</span>
+            <span class="small text-muted ms-auto">{{ research.publicationDate|date('Y-m-d') }}</span>
+        </div>
+        
+        {% if research.status is defined %}
+            <div class="mb-2">
+                {% include 'components/status_badge.html.twig' with {'status': research.status} %}
+            </div>
+        {% endif %}
+        
+        <p class="card-text">{{ research.abstract|length > 120 ? research.abstract|slice(0, 120) ~ '...' : research.abstract }}</p>
+        
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <a href="{{ path('app_research_show', {'slug': research.slug}) }}" class="btn btn-sm btn-outline-primary">დეტალურად</a>
+            
+            {% if research.authorCount is defined and research.authorCount > 0 %}
+                <span class="text-muted small">
+                    <i class="bi bi-people"></i> {{ research.authorCount }} ავტორი
+                </span>
+            {% endif %}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,18 @@
+doctrine:
+    orm:
+        second_level_cache:
+            enabled: true
+            region_cache_driver:
+                type: pool
+                pool: pcs.cache.query
+            regions:
+                project_region:
+                    lifetime: 3600
+                    cache_driver:
+                        type: pool
+                        pool: pcs.cache.project
+                query_region:
+                    lifetime: 1800
+                    cache_driver:
+                        type: pool
+                        pool: pcs.cache.query

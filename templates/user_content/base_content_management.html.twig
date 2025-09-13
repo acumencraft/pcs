@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/content-management.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <!-- Role-specific toolbar -->
+    <div class="admin-toolbar mb-4 rounded">
+        <div class="role-indicator">
+            {% if is_granted('ROLE_ADMIN') %}
+                <i class="fas fa-shield-alt text-danger"></i>
+                <span class="role-badge role-badge-admin">ადმინისტრატორი</span>
+            {% elseif is_granted('ROLE_EDITOR') %}
+                <i class="fas fa-pen-fancy text-success"></i>
+                <span class="role-badge role-badge-editor">რედაქტორი</span>
+            {% else %}
+                <i class="fas fa-user text-primary"></i>
+                <span class="role-badge role-badge-user">მომხმარებელი</span>
+            {% endif %}
+        </div>
+        <div>
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('admin') }}" class="btn btn-sm btn-outline-secondary">
+                    <i class="fas fa-tachometer-alt"></i> ადმინ-პანელი
+                </a>
+            {% endif %}
+            <a href="{{ path('app_home') }}" class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-home"></i> მთავარი გვერდი
+            </a>
+        </div>
+    </div>
+
+    {% block content_management_content %}{% endblock %}
+</div>
+{% endblock %}

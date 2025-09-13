@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ organization }} {% trans %}Organizations{% endtrans %} - {{ parent() }}
+{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">{% trans %}Home{% endtrans %}</a></li>
+            <li class="breadcrumb-item"><a href="{{ path('app_society_index') }}">{% trans %}Society{% endtrans %}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">
+                {{ app.request.locale == 'ka' ? organizationKa : organization }}
+            </li>
+        </ol>
+    </nav>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1>{{ app.request.locale == 'ka' ? organizationKa : organization }}</h1>
+            <p class="lead">{% trans %}All entities for organization{% endtrans %}: {{ app.request.locale == 'ka' ? organizationKa : organization }}</p>
+        </div>
+    </div>
+
+    {% if societies|length > 0 %}
+        <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+            {% for society in societies %}
+                <div class="col">
+                    <div class="card h-100">
+                        {% if society.imageFilename %}
+                            <img src="{{ asset('uploads/societies/' ~ society.imageFilename) }}" 
+                                 class="card-img-top" 
+                                 alt="{{ app.request.locale == 'ka' ? society.titleKa : society.title }}">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ app.request.locale == 'ka' ? society.titleKa : society.title }}</h5>
+                            <p class="card-text">
+                                {% set content = app.request.locale == 'ka' ? society.contentKa : society.content %}
+                                {{ content|striptags|slice(0, 150) }}{% if content|length > 150 %}...{% endif %}
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="text-muted">{{ society.createdAt|date('Y-m-d') }}</small>
+                            <a href="{{ path('app_society_show', {'id': society.id}) }}" class="btn btn-sm btn-outline-primary float-end">
+                                {% trans %}Read more{% endtrans %}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            {% trans %}No entities found for this organization.{% endtrans %}
+        </div>
+    {% endif %}
+
+    <div class="d-flex justify-content-between">
+        <a href="{{ path('app_society_index') }}" class="btn btn-secondary">
+            {% trans %}Back to list{% endtrans %}
+        </a>
+    </div>
+</div>
+{% endblock %}

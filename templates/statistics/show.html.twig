@@ -1,0 +1,96 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ statistics.title }} - {{ parent() }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .statistics-image {
+            max-width: 100%;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .statistics-details {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .chart-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ path('app_statistics_index') }}">{{ 'Statistics'|trans }}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ statistics.title }}</li>
+            </ol>
+        </nav>
+        
+        <div class="row">
+            <div class="col-md-8">
+                <h1>{{ statistics.title }}</h1>
+                
+                {% if statistics.imageFilename %}
+                    <img src="{{ asset('uploads/statistics/' ~ statistics.imageFilename) }}" class="statistics-image" alt="{{ statistics.title }}">
+                {% endif %}
+                
+                <div class="statistics-details">
+                    <h3>{{ 'Description'|trans }}</h3>
+                    <div>{{ statistics.description|raw }}</div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>{{ 'Data Visualization'|trans }}</h3>
+                    <div>{{ statistics.data|raw }}</div>
+                </div>
+                
+                {% if statistics.source %}
+                    <div class="mt-4">
+                        <h4>{{ 'Source'|trans }}</h4>
+                        <p>{{ statistics.source }}</p>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        {{ 'Details'|trans }}
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <strong>{{ 'Category'|trans }}:</strong> {{ statistics.category }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>{{ 'Year'|trans }}:</strong> {{ statistics.year }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>{{ 'Published'|trans }}:</strong> {{ statistics.publishedAt ? statistics.publishedAt|date('Y-m-d') : 'N/A' }}
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        {{ 'Related Statistics'|trans }}
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">{{ 'View more statistics in the same category'|trans }}</p>
+                        <a href="{{ path('app_statistics_category', {'category': statistics.category}) }}" class="btn btn-primary">
+                            {{ 'View Category'|trans }}: {{ statistics.category }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

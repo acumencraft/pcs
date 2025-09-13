@@ -1,0 +1,77 @@
+{# templates/components/card.html.twig #}
+{# ეს კომპონენტი გამოიყენება სხვადასხვა ტიპის ბარათებისთვის #}
+{# პარამეტრები: #}
+{# - title - ბარათის სათაური (აუცილებელი) #}
+{# - content - ბარათის შინაარსი (არააუცილებელი) #}
+{# - footer - ბარათის ქვედა ნაწილი (არააუცილებელი) #}
+{# - image - ბარათის სურათის მისამართი (არააუცილებელი) #}
+{# - imageAlt - სურათის ალტერნატიული ტექსტი (არააუცილებელი) #}
+{# - imagePosition - სურათის პოზიცია ('top', 'bottom', არააუცილებელი, სტანდარტული: 'top') #}
+{# - type - ბარათის ტიპი ('default', 'research', 'program', 'statistics', არააუცილებელი, სტანდარტული: 'default') #}
+{# - tag - ბარათის ზედა იარლიყი (არააუცილებელი) #}
+{# - tagType - იარლიყის ტიპი ('info', 'success', 'warning', 'danger', 'primary', არააუცილებელი, სტანდარტული: 'info') #}
+{# - subtitle - ქვესათაური (არააუცილებელი) #}
+{# - link - ბარათის ბმული (არააუცილებელი) #}
+{# - linkText - ბმულის ტექსტი (არააუცილებელი, სტანდარტული: 'მეტის ნახვა') #}
+{# - metadata - მეტა მონაცემების მასივი (key-value წყვილები, არააუცილებელი) #}
+
+{% set imagePosition = imagePosition|default('top') %}
+{% set type = type|default('default') %}
+{% set tagType = tagType|default('info') %}
+{% set linkText = linkText|default('მეტის ნახვა') %}
+
+<div class="pcs-card pcs-card-{{ type }}">
+    {% if tag is defined and tag %}
+        <div class="pcs-card-tag pcs-card-tag-{{ tagType }}">{{ tag }}</div>
+    {% endif %}
+    
+    {% if image is defined and image and imagePosition == 'top' %}
+        <div class="pcs-card-image">
+            <img src="{{ asset(image) }}" alt="{{ imageAlt|default(title) }}" class="card-img-top">
+        </div>
+    {% endif %}
+    
+    <div class="pcs-card-header">
+        <h3 class="pcs-card-title">{{ title }}</h3>
+        {% if subtitle is defined and subtitle %}
+            <div class="pcs-card-subtitle">{{ subtitle }}</div>
+        {% endif %}
+    </div>
+    
+    {% if content is defined and content %}
+        <div class="pcs-card-body">
+            <div class="pcs-card-text">{{ content|raw }}</div>
+        </div>
+    {% endif %}
+    
+    {% if image is defined and image and imagePosition == 'bottom' %}
+        <div class="pcs-card-image">
+            <img src="{{ asset(image) }}" alt="{{ imageAlt|default(title) }}" class="card-img-bottom">
+        </div>
+    {% endif %}
+    
+    {% if metadata is defined and metadata is not empty %}
+        <div class="pcs-card-meta">
+            {% for key, value in metadata %}
+                <div class="meta-item">
+                    <span class="meta-label">{{ key }}:</span>
+                    <span class="meta-value">{{ value }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    
+    {% if footer is defined and footer or link is defined and link %}
+        <div class="pcs-card-footer">
+            {% if footer is defined and footer %}
+                {{ footer|raw }}
+            {% endif %}
+            
+            {% if link is defined and link %}
+                <a href="{{ path(link) }}" class="pcs-card-link">
+                    {{ linkText }} <i class="bi bi-arrow-right"></i>
+                </a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>

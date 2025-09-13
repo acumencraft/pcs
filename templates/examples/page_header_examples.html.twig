@@ -1,0 +1,191 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}გვერდის სათაურის მაგალითები - {{ site_name }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <h2 class="mb-4">გვერდის სათაურის კომპონენტის მაგალითები</h2>
+            <p class="lead">
+                ეს გვერდი გვიჩვენებს სხვადასხვა ვარიანტებს თუ როგორ შეგვიძლია გამოვიყენოთ გვერდის სათაურის კომპონენტი.
+            </p>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">მარტივი სათაური</h3>
+                </div>
+                <div class="card-body">
+                    <p>მარტივი სათაური მხოლოდ სათაურის ტექსტით:</p>
+                    
+                    <div class="example-box border rounded p-3 mb-3">
+                        {% include 'components/page_header.html.twig' with {
+                            'title': 'გვერდის სათაური'
+                        } %}
+                    </div>
+                    
+                    <p>კოდი:</p>
+                    <pre class="bg-light p-3 rounded"><code>{{ "{% include 'components/page_header.html.twig' with {
+    'title': 'გვერდის სათაური'
+} %}" }}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">სათაური აღწერით</h3>
+                </div>
+                <div class="card-body">
+                    <p>სათაური აღწერით:</p>
+                    
+                    <div class="example-box border rounded p-3 mb-3">
+                        {% include 'components/page_header.html.twig' with {
+                            'title': 'გვერდის სათაური აღწერით',
+                            'description': 'ეს არის გვერდის აღწერა, რომელიც გვიჩვენებს დამატებით ინფორმაციას ამ გვერდის შესახებ.'
+                        } %}
+                    </div>
+                    
+                    <p>კოდი:</p>
+                    <pre class="bg-light p-3 rounded"><code>{{ "{% include 'components/page_header.html.twig' with {
+    'title': 'გვერდის სათაური აღწერით',
+    'description': 'ეს არის გვერდის აღწერა, რომელიც გვიჩვენებს დამატებით ინფორმაციას ამ გვერდის შესახებ.'
+} %}" }}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">სათაური მოქმედებებით</h3>
+                </div>
+                <div class="card-body">
+                    <p>სათაური დამატებითი მოქმედებების ღილაკებით:</p>
+                    
+                    <div class="example-box border rounded p-3 mb-3">
+                        {% include 'components/page_header.html.twig' with {
+                            'title': 'სათაური მოქმედებებით',
+                            'description': 'გვერდის აღწერა ღილაკებით მარჯვენა მხარეს.',
+                            'actions': '<a href="#" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i> ახალი</a> <a href="#" class="btn btn-outline-secondary ms-2"><i class="bi bi-filter me-1"></i> ფილტრი</a>'
+                        } %}
+                    </div>
+                    
+                    <p>კოდი:</p>
+                    <pre class="bg-light p-3 rounded"><code>{{ "{% include 'components/page_header.html.twig' with {
+    'title': 'სათაური მოქმედებებით',
+    'description': 'გვერდის აღწერა ღილაკებით მარჯვენა მხარეს.',
+    'actions': '<a href=\"#\" class=\"btn btn-primary\"><i class=\"bi bi-plus-lg me-1\"></i> ახალი</a> <a href=\"#\" class=\"btn btn-outline-secondary ms-2\"><i class=\"bi bi-filter me-1\"></i> ფილტრი</a>'
+} %}" }}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">სათაური ფონური სურათით</h3>
+                </div>
+                <div class="card-body">
+                    <p>სათაური ფონური სურათით:</p>
+                    
+                    <div class="example-box border rounded p-3 mb-3">
+                        {% include 'components/page_header.html.twig' with {
+                            'title': 'სათაური ფონური სურათით',
+                            'description': 'ფონური სურათი აძლევს გვერდს ვიზუალურ ეფექტს.',
+                            'backgroundImage': 'https://picsum.photos/1200/400'
+                        } %}
+                    </div>
+                    
+                    <p>კოდი:</p>
+                    <pre class="bg-light p-3 rounded"><code>{{ "{% include 'components/page_header.html.twig' with {
+    'title': 'სათაური ფონური სურათით',
+    'description': 'ფონური სურათი აძლევს გვერდს ვიზუალურ ეფექტს.',
+    'backgroundImage': 'https://picsum.photos/1200/400'
+} %}" }}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">მუქი თემით სათაური</h3>
+                </div>
+                <div class="card-body">
+                    <p>სათაური მუქი თემით:</p>
+                    
+                    <div class="example-box border rounded p-3 mb-3">
+                        {% include 'components/page_header.html.twig' with {
+                            'title': 'მუქი თემით სათაური',
+                            'description': 'მუქი ფონი ტექსტით კონტრასტისთვის.',
+                            'theme': 'dark'
+                        } %}
+                    </div>
+                    
+                    <p>კოდი:</p>
+                    <pre class="bg-light p-3 rounded"><code>{{ "{% include 'components/page_header.html.twig' with {
+    'title': 'მუქი თემით სათაური',
+    'description': 'მუქი ფონი ტექსტით კონტრასტისთვის.',
+    'theme': 'dark'
+} %}" }}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">სრული მაგალითი</h3>
+                </div>
+                <div class="card-body">
+                    <p>სათაური ყველა ოფციით:</p>
+                    
+                    <div class="example-box border rounded p-3 mb-3">
+                        {% include 'components/page_header.html.twig' with {
+                            'title': 'სრული მაგალითი',
+                            'description': 'ფონური სურათი, მოქმედებები და მუქი თემა ერთად.',
+                            'backgroundImage': 'https://picsum.photos/1200/400',
+                            'actions': '<a href="#" class="btn btn-light"><i class="bi bi-plus-lg me-1"></i> ახალი</a> <a href="#" class="btn btn-outline-light ms-2"><i class="bi bi-filter me-1"></i> ფილტრი</a>',
+                            'theme': 'dark'
+                        } %}
+                    </div>
+                    
+                    <p>კოდი:</p>
+                    <pre class="bg-light p-3 rounded"><code>{{ "{% include 'components/page_header.html.twig' with {
+    'title': 'სრული მაგალითი',
+    'description': 'ფონური სურათი, მოქმედებები და მუქი თემა ერთად.',
+    'backgroundImage': 'https://picsum.photos/1200/400',
+    'actions': '<a href=\"#\" class=\"btn btn-light\"><i class=\"bi bi-plus-lg me-1\"></i> ახალი</a> <a href=\"#\" class=\"btn btn-outline-light ms-2\"><i class=\"bi bi-filter me-1\"></i> ფილტრი</a>',
+    'theme': 'dark'
+} %}" }}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    .example-box {
+        overflow: hidden;
+    }
+</style>
+{% endblock %}

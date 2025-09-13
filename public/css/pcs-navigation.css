@@ -1,0 +1,105 @@
+/**
+ * PCS - Person • Crime • Society
+ * Navigation Components Styles
+ */
+
+/* ===== მთავარი ნავიგაცია ===== */
+.pcs-navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* დასქროლვისას ნავიგაციის სტილის ცვლილება */
+.pcs-navbar.scrolled {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    background-color: var(--pcs-white) !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* აქტიური ელემენტები */
+.pcs-navbar .nav-link.active {
+    font-weight: var(--pcs-font-semibold);
+    color: var(--pcs-primary);
+}
+
+/* ნავიგაციის ბმულებზე hover ეფექტი */
+.pcs-navbar .nav-link:hover {
+    color: var(--pcs-primary);
+}
+
+/* ლოგო */
+.pcs-navbar .navbar-brand {
+    font-weight: var(--pcs-font-bold);
+    color: var(--pcs-gray-900);
+}
+
+/* ენის გადამრთველი */
+.pcs-navbar .language-switcher {
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+    background-color: var(--pcs-gray-100);
+    font-weight: var(--pcs-font-medium);
+}
+
+/* ===== Breadcrumb ნავიგაცია ===== */
+.pcs-breadcrumb {
+    font-size: var(--pcs-text-sm);
+    background-color: transparent;
+    padding: 0;
+}
+
+.pcs-breadcrumb .breadcrumb {
+    margin-bottom: 0;
+    padding: 0.5rem 0;
+}
+
+.pcs-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+    color: var(--pcs-gray-400);
+}
+
+.pcs-breadcrumb .breadcrumb-item a {
+    color: var(--pcs-gray-600);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.pcs-breadcrumb .breadcrumb-item a:hover {
+    color: var(--pcs-primary);
+    text-decoration: underline;
+}
+
+.pcs-breadcrumb .breadcrumb-item.active {
+    color: var(--pcs-gray-800);
+    font-weight: var(--pcs-font-medium);
+}
+
+/* მობილური ვერსიის ნავიგაცია */
+@media (max-width: 991.98px) {
+    .pcs-navbar .navbar-collapse {
+        padding: 1rem 0;
+    }
+    
+    .pcs-navbar .navbar-nav {
+        padding-bottom: 0.5rem;
+    }
+    
+    .pcs-navbar .dropdown-menu {
+        border: none;
+        padding-left: 1.5rem;
+        background-color: transparent;
+    }
+}
+
+/* პატარა ეკრანებზე გამარტივებული breadcrumb */
+@media (max-width: 767.98px) {
+    .pcs-breadcrumb {
+        white-space: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .pcs-breadcrumb::-webkit-scrollbar {
+        display: none;
+    }
+}

@@ -1,0 +1,73 @@
+{# templates/components/navigation.html.twig #}
+{# ეს კომპონენტი გამოიყენება საიტის ნავიგაციისთვის #}
+{# პარამეტრები: #}
+{# - items - ნავიგაციის ელემენტების მასივი, თითოეული ელემენტი უნდა შეიცავდეს შემდეგ ინფორმაციას: #}
+{#   - label - ელემენტის სახელი #}
+{#   - path - მისამართი (route name, რომელიც გამოიყენება path() ფუნქციაში) #}
+{#   - active - აქტიურია თუ არა ელემენტი (არააუცილებელი, ლოგიკა ავტომატურად გამოითვლის) #}
+{#   - icon - ხატულა (Bootstrap Icons კლასი, მაგ: 'bi-house', არააუცილებელი) #}
+{#   - children - ქვე-ელემენტების მასივი (არააუცილებელი, მხოლოდ dropdown მენიუსთვის) #}
+{# - brand - ბრენდის სახელი (არააუცილებელი, სტანდარტული: 'PCS') #}
+{# - brandImage - ბრენდის ლოგოს მისამართი (არააუცილებელი) #}
+{# - theme - თემა ('light' ან 'dark', არააუცილებელი, სტანდარტული: 'light') #}
+{# - container - კონტეინერის ტიპი ('container', 'container-fluid', არააუცილებელი, სტანდარტული: 'container') #}
+{# - position - პოზიცია ('fixed-top', 'fixed-bottom', 'sticky-top', არააუცილებელი) #}
+
+{% set brand = brand|default('PCS') %}
+{% set theme = theme|default('light') %}
+{% set container = container|default('container') %}
+
+<nav class="pcs-navbar navbar navbar-expand-lg {% if theme == 'dark' %}navbar-dark bg-dark{% else %}navbar-light bg-light{% endif %} {% if position is defined %}{{ position }}{% endif %}">
+    <div class="{{ container }}">
+        <a class="navbar-brand" href="{{ path('app_homepage') }}">
+            {% if brandImage is defined and brandImage %}
+                <img src="{{ asset(brandImage) }}" alt="{{ brand }}" height="30" class="d-inline-block align-top me-2">
+            {% endif %}
+            {{ brand }}
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#pcsNavigation" aria-controls="pcsNavigation" aria-expanded="false" aria-label="გაშლა">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="pcsNavigation">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                {% for item in items %}
+                    {% set isActive = item.active is defined ? item.active : app.request.get('_route') starts with item.path %}
+                    
+                    {% if item.children is defined and item.children|length > 0 %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle {% if isActive %}active{% endif %}" href="#" id="navbarDropdown{{ loop.index }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                {% if item.icon is defined and item.icon %}
+                                    <i class="bi {{ item.icon }} me-1"></i>
+                                {% endif %}
+                                {{ item.label }}
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown{{ loop.index }}">
+                                {% for child in item.children %}
+                                    {% set childIsActive = child.active is defined ? child.active : app.request.get('_route') starts with child.path %}
+                                    <li>
+                                        <a class="dropdown-item {% if childIsActive %}active{% endif %}" href="{{ path(child.path) }}">
+                                            {% if child.icon is defined and child.icon %}
+                                                <i class="bi {{ child.icon }} me-1"></i>
+                                            {% endif %}
+                                            {{ child.label }}
+                                        </a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link {% if isActive %}active{% endif %}" href="{{ path(item.path) }}" {% if isActive %}aria-current="page"{% endif %}>
+                                {% if item.icon is defined and item.icon %}
+                                    <i class="bi {{ item.icon }} me-1"></i>
+                                {% endif %}
+                                {{ item.label }}
+                            </a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</nav>

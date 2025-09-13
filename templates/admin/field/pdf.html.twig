@@ -1,0 +1,30 @@
+{# templates/admin/field/pdf.html.twig #}
+{% if ea.crud.currentAction == 'detail' or ea.crud.currentAction == 'index' %}
+    {% if field.value %}
+        <a href="{{ asset(field.formattedValue) }}" target="_blank" class="btn btn-sm btn-outline-primary">
+            <i class="fas fa-file-pdf"></i> View PDF
+        </a>
+    {% else %}
+        <span class="badge badge-secondary">No PDF</span>
+    {% endif %}
+{% else %}
+    <div class="ea-fileupload">
+        {% set placeholder = 'Choose PDF...' %}
+
+        <div class="input-group">
+            {{ form_widget(form, { attr: { placeholder: placeholder, title: field.value, 'data-files-label': 'files', class: 'form-control' } }) }}
+
+            {% if field.value %}
+                <span class="input-group-text">
+                    <a href="{{ asset(field.formattedValue) }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-file-pdf"></i> View PDF
+                    </a>
+                </span>
+            {% endif %}
+        </div>
+
+        <div class="small text-muted mt-1">
+            Max file size: 10MB. Only PDF files are allowed.
+        </div>
+    </div>
+{% endif %}

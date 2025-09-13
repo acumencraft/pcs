@@ -1,0 +1,15 @@
+{# This template provides a convenient way to display optimized images #}
+{% macro optimized_image(path, filter, alt, attrs = {}) %}
+    {% if path %}
+        {% set image_url = path|imagine_filter(filter) %}
+        <img src="{{ asset(image_url) }}" alt="{{ alt|default('') }}" 
+            {% for attr, value in attrs %}
+                {{ attr }}="{{ value }}"
+            {% endfor %}
+        >
+    {% else %}
+        <div class="image-placeholder">
+            <span>No image</span>
+        </div>
+    {% endif %}
+{% endmacro %}

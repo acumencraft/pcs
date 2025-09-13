@@ -1,0 +1,98 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {% if isNew %}{{ 'New Project'|trans }}{% else %}{{ 'Edit Project'|trans }}{% endif %}
+{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h1 class="h4 mb-0">
+                            {% if isNew %}
+                                {{ 'Create New Project'|trans }}
+                            {% else %}
+                                {{ 'Edit Project'|trans }}: {{ project.title }}
+                            {% endif %}
+                        </h1>
+                    </div>
+                    <div class="card-body">
+                        {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+                            
+                            <div class="mb-3">
+                                {{ form_label(form.title, 'Title (English)'|trans) }}
+                                {{ form_widget(form.title, {'attr': {'class': 'form-control' ~ (form.title.vars.valid ? '' : ' is-invalid')}}) }}
+                                {{ form_errors(form.title) }}
+                                <div class="form-text">{{ 'Enter the project title in English.'|trans }}</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                {{ form_label(form.titleKa, 'Title (Georgian)'|trans) }}
+                                {{ form_widget(form.titleKa, {'attr': {'class': 'form-control' ~ (form.titleKa.vars.valid ? '' : ' is-invalid')}}) }}
+                                {{ form_errors(form.titleKa) }}
+                                <div class="form-text">{{ 'Enter the project title in Georgian.'|trans }}</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                {{ form_label(form.content, 'Description (English)'|trans) }}
+                                {{ form_widget(form.content, {'attr': {'class': 'form-control' ~ (form.content.vars.valid ? '' : ' is-invalid'), 'rows': 5}}) }}
+                                {{ form_errors(form.content) }}
+                                <div class="form-text">{{ 'Provide a detailed description of the project in English.'|trans }}</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                {{ form_label(form.contentKa, 'Description (Georgian)'|trans) }}
+                                {{ form_widget(form.contentKa, {'attr': {'class': 'form-control' ~ (form.contentKa.vars.valid ? '' : ' is-invalid'), 'rows': 5}}) }}
+                                {{ form_errors(form.contentKa) }}
+                                <div class="form-text">{{ 'Provide a detailed description of the project in Georgian.'|trans }}</div>
+                            </div>
+                            
+                            {% if form.status is defined %}
+                            <div class="mb-3">
+                                {{ form_label(form.status, 'Status'|trans) }}
+                                {{ form_widget(form.status, {'attr': {'class': 'form-select' ~ (form.status.vars.valid ? '' : ' is-invalid')}}) }}
+                                {{ form_errors(form.status) }}
+                                <div class="form-text">{{ 'Select the current status of the project.'|trans }}</div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if form.startDate is defined %}
+                            <div class="mb-3">
+                                {{ form_label(form.startDate, 'Start Date'|trans) }}
+                                {{ form_widget(form.startDate, {'attr': {'class': 'form-control' ~ (form.startDate.vars.valid ? '' : ' is-invalid')}}) }}
+                                {{ form_errors(form.startDate) }}
+                                <div class="form-text">{{ 'When does/did the project start?'|trans }}</div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if form.endDate is defined %}
+                            <div class="mb-3">
+                                {{ form_label(form.endDate, 'End Date'|trans) }}
+                                {{ form_widget(form.endDate, {'attr': {'class': 'form-control' ~ (form.endDate.vars.valid ? '' : ' is-invalid')}}) }}
+                                {{ form_errors(form.endDate) }}
+                                <div class="form-text">{{ 'When is/was the project expected to end?'|trans }}</div>
+                            </div>
+                            {% endif %}
+                            
+                            <div class="row">
+                                <div class="col d-grid">
+                                    <a href="{{ path('app_user_content', {'type': 'project'}) }}" class="btn btn-secondary">
+                                        <i class="fas fa-arrow-left me-1"></i> {{ 'Back to Projects'|trans }}
+                                    </a>
+                                </div>
+                                <div class="col d-grid">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save me-1"></i> {{ 'Save Project'|trans }}
+                                    </button>
+                                </div>
+                            </div>
+                            
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

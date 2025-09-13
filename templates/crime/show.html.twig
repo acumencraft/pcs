@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ app.request.locale == 'ka' ? crime.titleKa : crime.title }} - {{ parent() }}
+{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {{ include('components/breadcrumb.html.twig', {
+        'items': [
+            {'label': 'nav.crimes'|trans, 'path': path('app_crime_index')},
+            {'label': app.request.locale == 'ka' ? crime.titleKa : crime.title}
+        ]
+    }) }}
+
+    <div class="row">
+        <div class="col-md-4">
+            {% if crime.imageFilename %}
+                <img src="{{ asset('uploads/crimes/' ~ crime.imageFilename) }}" 
+                     class="img-fluid rounded mb-4" 
+                     alt="{{ app.request.locale == 'ka' ? crime.titleKa : crime.title }}">
+            {% endif %}
+            
+            <div class="card mb-4">
+                <div class="card-header">
+                    {% trans %}Category{% endtrans %}
+                </div>
+                <div class="card-body">
+                    <a href="{{ path('app_crime_category', {'category': crime.category}) }}" class="btn btn-outline-secondary">
+                        {{ app.request.locale == 'ka' ? crime.categoryKa : crime.category }}
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <h1 class="mb-3">{{ app.request.locale == 'ka' ? crime.titleKa : crime.title }}</h1>
+            
+            <div class="text-muted mb-4">
+                <small>{% trans %}Created at{% endtrans %}: {{ crime.createdAt|date('Y-m-d') }}</small>
+                {% if crime.updatedAt %}
+                    <small class="ms-3">{% trans %}Updated at{% endtrans %}: {{ crime.updatedAt|date('Y-m-d') }}</small>
+                {% endif %}
+            </div>
+            
+            <div class="crime-content mb-5">
+                {% if app.request.locale == 'ka' and crime.contentKa %}
+                    {{ crime.contentKa|nl2br }}
+                {% else %}
+                    {{ crime.content|nl2br }}
+                {% endif %}
+            </div>
+            
+            <a href="{{ path('app_crime_index') }}" class="btn btn-secondary">
+                {% trans %}Back to list{% endtrans %}
+            </a>
+            
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('admin', {crudAction: 'edit', crudControllerFqcn: 'App\\Controller\\Admin\\CrimeCrudController', entityId: crime.id}) }}" 
+                   class="btn btn-primary ms-2">
+                    {% trans %}Edit{% endtrans %}
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

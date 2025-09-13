@@ -1,0 +1,40 @@
+{# templates/components/tag_cloud.html.twig #}
+{# ეს კომპონენტი გამოიყენება ტეგების ღრუბლისთვის #}
+{# პარამეტრები: #}
+{# - tags - ტეგების მასივი #}
+{# - route - მარშრუტის სახელი (ფილტრაციისთვის) #}
+{# - routeParams - მარშრუტის პარამეტრები (არასავალდებულო) #}
+{# - selectedTagId - არჩეული ტეგის ID (არასავალდებულო) #}
+{# - maxCount - ტეგების მაქსიმალური რაოდენობა (არასავალდებულო) #}
+
+{% if tags is defined and tags|length > 0 %}
+    <div class="pcs-tag-cloud">
+        {% set displayedCount = 0 %}
+        {% for tag in tags %}
+            {% if maxCount is not defined or displayedCount < maxCount %}
+                {% set isSelected = selectedTagId is defined and selectedTagId == tag.id %}
+                
+                <a href="{{ path(route, (routeParams|default({})|merge({'tag': tag.id}))) }}" 
+                   class="pcs-tag {% if isSelected %}pcs-tag-selected{% endif %}"
+                   style="font-size: {{ (tag.count / tags|first.count * 0.5 + 0.8)|round(2) }}em">
+                    {{ tag.name }}
+                    {% if tag.count is defined %}
+                        <span class="pcs-tag-count">({{ tag.count }})</span>
+                    {% endif %}
+                </a>
+                
+                {% set displayedCount = displayedCount + 1 %}
+            {% endif %}
+        {% endfor %}
+        
+        {% if maxCount is defined and tags|length > maxCount %}
+            <a href="{{ path(route, (routeParams|default({}))) }}" class="pcs-tag pcs-tag-more">
+                {{ 'View all'|trans }} ({{ tags|length }})
+            </a>
+        {% endif %}
+    </div>
+{% else %}
+    <div class="pcs-tag-cloud-empty text-muted small">
+        {{ 'No tags available'|trans }}
+    </div>
+{% endif %}

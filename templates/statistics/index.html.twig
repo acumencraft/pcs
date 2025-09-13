@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Statistics'|trans }} - {{ parent() }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .statistics-card {
+            height: 100%;
+            transition: transform 0.3s;
+        }
+        .statistics-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .filter-section {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1>{{ 'Statistics'|trans }}</h1>
+        
+        <div class="filter-section">
+            <form method="get" class="row g-3">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" name="search" class="form-control" placeholder="{{ 'Search...'|trans }}" value="{{ app.request.query.get('search') }}">
+                        <button class="btn btn-primary" type="submit">{{ 'Search'|trans }}</button>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <select name="category" class="form-select" onchange="this.form.submit()">
+                        <option value="">{{ 'All Categories'|trans }}</option>
+                        {% for category in categories %}
+                            <option value="{{ category }}" {% if currentCategory == category %}selected{% endif %}>
+                                {{ category }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="col-md-2">
+                    <a href="{{ path('app_statistics_index') }}" class="btn btn-outline-secondary w-100">{{ 'Reset'|trans }}</a>
+                </div>
+            </form>
+        </div>
+        
+        {% if statistics|length > 0 %}
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                {% for stat in statistics %}
+                    <div class="col">
+                        <div class="card statistics-card">
+                            {% if stat.imageFilename %}
+                                <img src="{{ asset('uploads/statistics/' ~ stat.imageFilename) }}" class="card-img-top" alt="{{ stat.title }}">
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title">{{ stat.title }}</h5>
+                                <p class="card-text small text-muted">{{ 'Category'|trans }}: {{ stat.category }}</p>
+                                <p class="card-text">{{ stat.description|striptags|slice(0, 100) }}{% if stat.description|length > 100 %}...{% endif %}</p>
+                                <a href="{{ path('app_statistics_show', {'id': stat.id}) }}" class="btn btn-primary">{{ 'View Details'|trans }}</a>
+                            </div>
+                            <div class="card-footer">
+                                <small class="text-muted">{{ 'statistics.published'|trans }}: {{ stat.createdAt ? stat.createdAt|date('Y-m-d') : 'N/A' }}</small>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                {{ 'No statistics found'|trans }}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

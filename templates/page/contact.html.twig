@@ -1,0 +1,132 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{% if app.request.locale == 'en' %}Contact Us{% else %}კონტაქტი{% endif %} - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="mb-4">{% if app.request.locale == 'en' %}Contact Us{% else %}დაგვიკავშირდით{% endif %}</h1>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">{% if app.request.locale == 'en' %}Get in Touch{% else %}დაგვიკავშირდით{% endif %}</h5>
+                    <p class="card-text">
+                        {% if app.request.locale == 'en' %}
+                        We'd love to hear from you. Whether you have a question about our research, programs, or just want to provide feedback, our team is ready to assist you.
+                        {% else %}
+                        გვსურს თქვენგან ინფორმაციის მიღება. თუ გაქვთ კითხვა ჩვენი კვლევის, პროგრამების შესახებ, ან უბრალოდ გსურთ უკუკავშირის მოწოდება, ჩვენი გუნდი მზადაა დაგეხმაროთ.
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{% if app.request.locale == 'en' %}Contact Information{% else %}საკონტაქტო ინფორმაცია{% endif %}</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <i class="bi bi-geo-alt-fill me-2"></i> 
+                                    {% if app.request.locale == 'en' %}
+                                    Tbilisi, Georgia
+                                    {% else %}
+                                    თბილისი, საქართველო
+                                    {% endif %}
+                                </li>
+                                <li class="mb-2">
+                                    <i class="bi bi-envelope-fill me-2"></i> 
+                                    <a href="mailto:info@pcs.ge">info@pcs.ge</a>
+                                </li>
+                                <li class="mb-2">
+                                    <i class="bi bi-telephone-fill me-2"></i> 
+                                    <a href="tel:+995322123456">+995 322 12 34 56</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3 mt-md-0">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{% if app.request.locale == 'en' %}Follow Us{% else %}გამოგვყევით{% endif %}</h5>
+                            <div class="d-flex gap-3 fs-3">
+                                <a href="#" class="text-decoration-none">
+                                    <i class="bi bi-facebook"></i>
+                                </a>
+                                <a href="#" class="text-decoration-none">
+                                    <i class="bi bi-twitter"></i>
+                                </a>
+                                <a href="#" class="text-decoration-none">
+                                    <i class="bi bi-linkedin"></i>
+                                </a>
+                                <a href="#" class="text-decoration-none">
+                                    <i class="bi bi-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{% if app.request.locale == 'en' %}Send us a Message{% else %}გამოგვიგზავნეთ შეტყობინება{% endif %}</h5>
+                    <form>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">{% if app.request.locale == 'en' %}Name{% else %}სახელი{% endif %}</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">{% if app.request.locale == 'en' %}Email{% else %}ელ-ფოსტა{% endif %}</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">{% if app.request.locale == 'en' %}Subject{% else %}თემა{% endif %}</label>
+                            <input type="text" class="form-control" id="subject" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">{% if app.request.locale == 'en' %}Message{% else %}შეტყობინება{% endif %}</label>
+                            <textarea class="form-control" id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            {% if app.request.locale == 'en' %}Send Message{% else %}გაგზავნა{% endif %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Contact page loaded');
+    
+    // Simple form submission handler
+    const contactForm = document.querySelector('.card form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            console.log('Form submitted with:', {name, email, subject, message});
+            
+            // Show success message (in a real app, you'd send this to the server)
+            alert('Thank you for your message! We will get back to you soon.');
+            
+            // Reset the form
+            contactForm.reset();
+        });
+    }
+});
+</script>
+{% endblock %}

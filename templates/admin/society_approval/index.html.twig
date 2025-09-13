@@ -1,0 +1,64 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Societies Waiting for Approval{% endblock %}
+
+{% block main %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Society Content Waiting for Approval</h3>
+                </div>
+                <div class="card-body">
+                    {% if societies|length > 0 %}
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Title</th>
+                                        <th>Organization</th>
+                                        <th>Created By</th>
+                                        <th>Created At</th>
+                                        <th>Submitted At</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for society in societies %}
+                                        <tr>
+                                            <td>{{ society.id }}</td>
+                                            <td>{{ society.title }}</td>
+                                            <td>{{ society.organization }}</td>
+                                            <td>{{ society.createdBy ? society.createdBy.email : 'Unknown' }}</td>
+                                            <td>{{ society.createdAt|date('Y-m-d H:i:s') }}</td>
+                                            <td>{{ society.submittedAt|date('Y-m-d H:i:s') }}</td>
+                                            <td>
+                                                <div class="btn-group">
+                                                    <a href="{{ path('admin_society_approval_publish', {'id': society.id}) }}" class="btn btn-success btn-sm">
+                                                        <i class="fa fa-check-circle"></i> Publish
+                                                    </a>
+                                                    <a href="{{ path('admin_society_approval_archive', {'id': society.id}) }}" class="btn btn-secondary btn-sm">
+                                                        <i class="fa fa-archive"></i> Archive
+                                                    </a>
+                                                    
+                                                    <a href="{{ path('admin_society', {'crudAction': 'edit', 'entityId': society.id}) }}" class="btn btn-primary btn-sm">
+                                                        <i class="fa fa-edit"></i> Edit
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">
+                            No pending society content found.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{# templates/components/statistics_card.html.twig #}
+{# ეს კომპონენტი გამოიყენება სტატისტიკის ბარათის შესაქმნელად #}
+{# პარამეტრები: #}
+{# - statistic - სტატისტიკის ობიექტი #}
+
+<div class="pcs-card h-100">
+    <div class="card-body">
+        <h3 class="card-title h5">{{ statistic.title }}</h3>
+        
+        <div class="d-flex align-items-center mb-3">
+            <span class="badge bg-info me-2">{{ statistic.type }}</span>
+            <span class="small text-muted ms-auto">{{ statistic.lastUpdated|date('Y-m-d') }}</span>
+        </div>
+        
+        <div class="pcs-chart-preview mb-3">
+            {% if statistic.chartType == 'pie' %}
+                <div class="pcs-chart-placeholder rounded" style="height: 150px; background-color: var(--pcs-gray-100); display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-pie-chart fs-1 text-primary"></i>
+                </div>
+            {% elseif statistic.chartType == 'bar' %}
+                <div class="pcs-chart-placeholder rounded" style="height: 150px; background-color: var(--pcs-gray-100); display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-bar-chart fs-1 text-primary"></i>
+                </div>
+            {% elseif statistic.chartType == 'line' %}
+                <div class="pcs-chart-placeholder rounded" style="height: 150px; background-color: var(--pcs-gray-100); display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-graph-up fs-1 text-primary"></i>
+                </div>
+            {% else %}
+                <div class="pcs-chart-placeholder rounded" style="height: 150px; background-color: var(--pcs-gray-100); display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-clipboard-data fs-1 text-primary"></i>
+                </div>
+            {% endif %}
+        </div>
+        
+        <p class="card-text">{{ statistic.description|length > 100 ? statistic.description|slice(0, 100) ~ '...' : statistic.description }}</p>
+        
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <a href="{{ path('app_statistics_show', {'slug': statistic.slug}) }}" class="btn btn-sm btn-outline-primary">დეტალურად</a>
+            
+            <div class="small text-muted">
+                <i class="bi bi-download"></i> {{ statistic.downloadCount }}
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ app.request.locale == 'ka' ? society.titleKa : society.title }} - {{ parent() }}
+{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">{% trans %}Home{% endtrans %}</a></li>
+            <li class="breadcrumb-item"><a href="{{ path('app_society_index') }}">{% trans %}Society{% endtrans %}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">
+                {{ app.request.locale == 'ka' ? society.titleKa : society.title }}
+            </li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-4">
+            {% if society.imageFilename %}
+                <img src="{{ asset('uploads/societies/' ~ society.imageFilename) }}" 
+                     class="img-fluid rounded mb-4" 
+                     alt="{{ app.request.locale == 'ka' ? society.titleKa : society.title }}">
+            {% endif %}
+            
+            <div class="card mb-4">
+                <div class="card-header">
+                    {% trans %}Organization{% endtrans %}
+                </div>
+                <div class="card-body">
+                    <a href="{{ path('app_society_organization', {'organization': society.organization}) }}" class="btn btn-outline-secondary">
+                        {{ app.request.locale == 'ka' ? society.organizationKa : society.organization }}
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <h1 class="mb-3">{{ app.request.locale == 'ka' ? society.titleKa : society.title }}</h1>
+            
+            <div class="text-muted mb-4">
+                <small>{% trans %}Created at{% endtrans %}: {{ society.createdAt|date('Y-m-d') }}</small>
+                {% if society.updatedAt %}
+                    <small class="ms-3">{% trans %}Updated at{% endtrans %}: {{ society.updatedAt|date('Y-m-d') }}</small>
+                {% endif %}
+            </div>
+            
+            <div class="society-content mb-5">
+                {% if app.request.locale == 'ka' and society.contentKa %}
+                    {{ society.contentKa|nl2br }}
+                {% else %}
+                    {{ society.content|nl2br }}
+                {% endif %}
+            </div>
+            
+            <a href="{{ path('app_society_index') }}" class="btn btn-secondary">
+                {% trans %}Back to list{% endtrans %}
+            </a>
+            
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('admin', {crudAction: 'edit', crudControllerFqcn: 'App\\Controller\\Admin\\SocietyCrudController', entityId: society.id}) }}" 
+                   class="btn btn-primary ms-2">
+                    {% trans %}Edit{% endtrans %}
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

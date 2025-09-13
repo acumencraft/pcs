@@ -1,0 +1,9 @@
+services:
+    # Voters for access control
+    App\Security\Voter\ContentVoter:
+        tags:
+            - { name: 'security.voter' }
+    
+    App\Security\Voter\UserVoter:
+        tags:
+            - { name: 'security.voter' }

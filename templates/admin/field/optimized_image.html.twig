@@ -1,0 +1,30 @@
+{# templates/admin/field/optimized_image.html.twig #}
+{% if ea.crud.currentAction == 'detail' or ea.crud.currentAction == 'index' %}
+    {% if field.value %}
+        <a href="{{ asset(field.formattedValue) }}" target="_blank">
+            <img src="{{ asset(field.formattedValue) }}" class="img-fluid" style="max-width: 150px; max-height: 100px;">
+        </a>
+    {% else %}
+        <span class="badge badge-secondary">No image</span>
+    {% endif %}
+{% else %}
+    <div class="ea-fileupload">
+        {% set placeholder = 'Choose image...' %}
+
+        <div class="input-group">
+            {{ form_widget(form, { attr: { placeholder: placeholder, title: field.value, 'data-files-label': 'files', class: 'form-control' } }) }}
+
+            {% if field.value %}
+                <span class="input-group-text">
+                    <a href="{{ asset(field.formattedValue) }}" target="_blank">
+                        <img src="{{ asset(field.formattedValue) }}" class="img-fluid" style="max-width: 100px; max-height: 70px;">
+                    </a>
+                </span>
+            {% endif %}
+        </div>
+
+        <div class="small text-muted mt-1">
+            Max file size: 5MB. Allowed formats: JPG, PNG, GIF, WEBP. Image will be optimized and resized to max width of 1200px.
+        </div>
+    </div>
+{% endif %}

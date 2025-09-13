@@ -1,0 +1,153 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ article.title }} - {{ site_name }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {% include 'components/breadcrumb.html.twig' with {
+        'items': [
+            {'text': 'მთავარი', 'path': path('app_homepage')},
+            {'text': 'სტატიები', 'path': path('app_resources_articles_index')},
+            {'text': article.title, 'active': true}
+        ]
+    } %}
+    
+    <div class="pcs-article">
+        <div class="pcs-article-header">
+            <h1 class="article-title">{{ article.title }}</h1>
+            
+            <div class="article-meta">
+                <div class="article-author">
+                    {% if article.author.profileImage %}
+                        <img src="{{ asset(article.author.profileImage) }}" class="author-avatar" alt="{{ article.author.firstName }}">
+                    {% else %}
+                        <div class="pcs-avatar-placeholder rounded-circle me-2">
+                            <i class="bi bi-person"></i>
+                        </div>
+                    {% endif %}
+                    <div>
+                        <div class="author-name">{{ article.author.firstName }} {{ article.author.lastName }}</div>
+                        {% if article.author.title %}
+                            <div class="author-title small text-muted">{{ article.author.title }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="article-date">
+                    <i class="bi bi-calendar me-1"></i> {{ article.publicationDate|date('d.m.Y') }}
+                </div>
+            </div>
+            
+            {% if article.status is defined %}
+                <div class="mb-2">
+                    {% include 'components/status_badge.html.twig' with {'status': article.status} %}
+                </div>
+            {% endif %}
+        </div>
+        
+        {% if article.featuredImage %}
+            <img src="{{ asset(article.featuredImage) }}" class="pcs-article-featured-image" alt="{{ article.title }}">
+        {% endif %}
+        
+        <div class="pcs-article-content">
+            {{ article.content|raw }}
+        </div>
+        
+        {% if article.tags is defined and article.tags|length > 0 %}
+            <div class="pcs-article-tags">
+                {% for tag in article.tags %}
+                    <a href="{{ path('app_resources_articles_index', {'tag': tag.id}) }}" class="pcs-article-tag">
+                        {{ tag.name }}
+                    </a>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <div class="pcs-article-actions mt-4 d-flex justify-content-between">
+            <div>
+                <a href="{{ path('app_resources_articles_index') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> უკან დაბრუნება
+                </a>
+            </div>
+            
+            <div>
+                {% if is_granted('EDIT', article) %}
+                    <a href="{{ path('app_articles_edit', {'id': article.id}) }}" class="btn btn-outline-primary me-2">
+                        <i class="bi bi-pencil me-1"></i> რედაქტირება
+                    </a>
+                {% endif %}
+                
+                <button class="btn btn-outline-success share-btn" data-url="{{ url('app_resources_articles_show', {'slug': article.slug}) }}">
+                    <i class="bi bi-share me-1"></i> გაზიარება
+                </button>
+            </div>
+        </div>
+        
+        {% if relatedArticles is defined and relatedArticles|length > 0 %}
+            <div class="pcs-related-articles mt-5">
+                <h3 class="h4 mb-4">მსგავსი სტატიები</h3>
+                
+                <div class="row g-4">
+                    {% for relatedArticle in relatedArticles %}
+                        <div class="col-md-6">
+                            {% include 'components/article_card.html.twig' with {'article': relatedArticle} %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // გაზიარების ფუნქციონალი
+    const shareButtons = document.querySelectorAll('.share-btn');
+    
+    shareButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const url = this.getAttribute('data-url');
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: document.title,
+                    url: url
+                }).catch(console.error);
+            } else {
+                // Fallback for browsers that don't support the Web Share API
+                navigator.clipboard.writeText(url)
+                    .then(() => {
+                        // Create and show temporary tooltip
+                        const tooltip = document.createElement('div');
+                        tooltip.textContent = 'ბმული დაკოპირებულია!';
+                        tooltip.style.position = 'fixed';
+                        tooltip.style.background = 'rgba(0,0,0,0.8)';
+                        tooltip.style.color = 'white';
+                        tooltip.style.padding = '8px 12px';
+                        tooltip.style.borderRadius = '4px';
+                        tooltip.style.zIndex = '9999';
+                        tooltip.style.fontSize = '14px';
+                        
+                        // Position near the button
+                        const rect = this.getBoundingClientRect();
+                        tooltip.style.top = (rect.top - 40) + 'px';
+                        tooltip.style.left = (rect.left + rect.width/2 - 75) + 'px';
+                        
+                        document.body.appendChild(tooltip);
+                        
+                        // Remove after 2 seconds
+                        setTimeout(() => {
+                            tooltip.style.opacity = '0';
+                            tooltip.style.transition = 'opacity 0.5s';
+                            setTimeout(() => tooltip.remove(), 500);
+                        }, 2000);
+                    })
+                    .catch(console.error);
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

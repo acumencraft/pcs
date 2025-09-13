@@ -1,0 +1,9 @@
+form:
+    email: "ელ-ფოსტა"
+    password: "პაროლი"
+    remember_me: "დამიმახსოვრე"
+"Invalid credentials.": "არასწორი მომხმარებელი ან პაროლი."
+"Bad credentials.": "არასწორი მომხმარებელი ან პაროლი."
+"Please enter your email": "გთხოვთ შეიყვანოთ ელ-ფოსტა"
+"Please enter a valid email": "გთხოვთ შეიყვანოთ სწორი ელ-ფოსტა"
+"Please enter your password": "გთხოვთ შეიყვანოთ პაროლი"

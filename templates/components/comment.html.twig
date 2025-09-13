@@ -1,0 +1,57 @@
+{# templates/components/comment.html.twig #}
+{# ეს კომპონენტი გამოიყენება კომენტარების გამოსაჩენად #}
+{# პარამეტრები: #}
+{# - comment - კომენტარის ობიექტი #}
+{# - depth - კომენტარის სიღრმე (არააუცილებელი, ნაგულისხმევი: 0) #}
+
+{% set depth = depth|default(0) %}
+{% set max_depth = 3 %} {# მაქსიმალური სიღრმე კომენტარების ჩასმისთვის #}
+
+<div class="pcs-comment mb-3 {% if depth > 0 %}ms-4{% endif %}">
+    <div class="pcs-comment-header d-flex align-items-center mb-2">
+        {% if comment.author.profileImage %}
+            <img src="{{ asset(comment.author.profileImage) }}" class="rounded-circle me-2" alt="{{ comment.author.firstName }}" width="32" height="32">
+        {% else %}
+            <div class="pcs-avatar-placeholder rounded-circle me-2"></div>
+        {% endif %}
+        <div>
+            <div class="fw-bold">{{ comment.author.firstName }} {{ comment.author.lastName }}</div>
+            <div class="text-muted small">{{ comment.createdAt|date('Y-m-d H:i') }}</div>
+        </div>
+    </div>
+    
+    <div class="pcs-comment-body mb-2">
+        {{ comment.content|nl2br }}
+    </div>
+    
+    <div class="pcs-comment-actions">
+        {% if is_granted('IS_AUTHENTICATED_REMEMBERED') and depth < max_depth %}
+            <button class="btn btn-sm btn-link p-0 pcs-reply-toggle" 
+                   data-comment-id="{{ comment.id }}"
+                   data-bs-toggle="collapse" 
+                   data-bs-target="#replyForm{{ comment.id }}" 
+                   aria-expanded="false" 
+                   aria-controls="replyForm{{ comment.id }}">
+                პასუხი
+            </button>
+            
+            <div class="collapse mt-2" id="replyForm{{ comment.id }}">
+                <form action="{{ path('app_comment_reply', {'id': comment.id}) }}" method="post" class="pcs-reply-form">
+                    <div class="form-group mb-2">
+                        <textarea name="content" class="form-control" rows="2" placeholder="დაწერეთ პასუხი..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-sm btn-primary">გაგზავნა</button>
+                    <button type="button" class="btn btn-sm btn-link" data-bs-toggle="collapse" data-bs-target="#replyForm{{ comment.id }}">გაუქმება</button>
+                </form>
+            </div>
+        {% endif %}
+    </div>
+    
+    {% if comment.replies|length > 0 %}
+        <div class="pcs-comment-replies mt-3">
+            {% for reply in comment.replies %}
+                {% include 'components/comment.html.twig' with {'comment': reply, 'depth': depth + 1} %}
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>

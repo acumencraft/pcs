@@ -1,0 +1,194 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4">Dashboard</h2>
+            
+            <div class="row">
+                {% if is_granted('ROLE_REVIEWER') %}
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-primary shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                            Pending Reviews</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ pendingReviewsCount }}</div>
+                                    </div>
+                                        <div class="col-auto">
+                                        <i class="fas fa-clipboard-check fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="{{ path('app_reviews_index') }}" class="card-footer text-center">
+                                View Reviews <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                {% endif %}                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card border-left-success shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                        My Content</div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{ myContentCount }}</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-file-alt fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="{{ path('app_user_content') }}" class="card-footer text-center">
+                            Manage Content <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                {% if is_granted('ROLE_EDITOR') %}
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-info shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                            Pending Approval</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ pendingApprovalCount }}</div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-tasks fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="{{ path('admin_content_approval') }}" class="card-footer text-center">
+                                View Content <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                {% endif %}
+                
+                {% if is_granted('ROLE_ADMIN') %}
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-warning shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                            User Accounts</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ userCount }}</div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-users fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="{{ path('admin') }}?entity=User&action=list" class="card-footer text-center">
+                                Manage Users <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="row mt-4">
+                {% if pendingReviews is defined and pendingReviews|length > 0 %}
+                    <div class="col-lg-6">
+                        <div class="card mb-4">
+                            <div class="card-header pb-0">
+                                <h5 class="mb-0">Pending Reviews</h5>
+                                <p class="text-sm mb-0">Content awaiting your review</p>
+                            </div>
+                            <div class="card-body px-0 pt-0 pb-2">
+                                <div class="table-responsive p-0">
+                                    <table class="table align-items-center mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Content</th>
+                                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Type</th>
+                                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for review in pendingReviews %}
+                                                <tr>
+                                                    <td>
+                                                        <div class="d-flex px-2 py-1">
+                                                            <div class="d-flex flex-column justify-content-center">
+                                                                <h6 class="mb-0 text-sm">{{ review.content.title }}</h6>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <p class="text-xs font-weight-bold mb-0">{{ review.contentType }}</p>
+                                                    </td>
+                                                    <td>
+                                                        <a href="{{ path('app_review_complete', {'id': review.id}) }}" class="btn btn-sm btn-primary">Review</a>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="card-footer text-center">
+                                <a href="{{ path('app_reviews_index') }}" class="btn btn-link">View All Reviews</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+                
+                {% if recentFeedback is defined and recentFeedback|length > 0 %}
+                    <div class="col-lg-6">
+                        <div class="card mb-4">
+                            <div class="card-header pb-0">
+                                <h5 class="mb-0">Recent Feedback</h5>
+                                <p class="text-sm mb-0">Latest reviews on your content</p>
+                            </div>
+                            <div class="card-body px-0 pt-0 pb-2">
+                                <div class="table-responsive p-0">
+                                    <table class="table align-items-center mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Content</th>
+                                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Status</th>
+                                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for review in recentFeedback %}
+                                                <tr>
+                                                    <td>
+                                                        <div class="d-flex px-2 py-1">
+                                                            <div class="d-flex flex-column justify-content-center">
+                                                                <h6 class="mb-0 text-sm">{{ review.content.title }}</h6>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        {% if review.approved %}
+                                                            <span class="badge bg-success">Approved</span>
+                                                        {% else %}
+                                                            <span class="badge bg-danger">Rejected</span>
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        <a href="{{ path('app_review_view', {'id': review.id}) }}" class="btn btn-sm btn-info">View</a>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

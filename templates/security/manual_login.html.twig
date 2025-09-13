@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Manual Login Test{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title">Manual Login Test</h3>
+                </div>
+                <div class="card-body">
+                    {% for label, messages in app.flashes %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ label }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endfor %}
+                    
+                    {% if error %}
+                        <div class="alert alert-danger">{{ error }}</div>
+                    {% endif %}
+                    
+                    <p>This page tests manual login by directly using the user provider and token storage.</p>
+                    
+                    <div class="list-group mb-4">
+                        <a href="{{ path('app_manual_login', {'email': 'admin@pcs.ge'}) }}" class="list-group-item list-group-item-action">
+                            Login as admin@pcs.ge
+                        </a>
+                        <a href="{{ path('app_manual_login', {'email': 'editor@pcs.ge'}) }}" class="list-group-item list-group-item-action">
+                            Login as editor@pcs.ge
+                        </a>
+                        <a href="{{ path('app_manual_login', {'email': 'user@pcs.ge'}) }}" class="list-group-item list-group-item-action">
+                            Login as user@pcs.ge
+                        </a>
+                        <a href="{{ path('app_manual_login', {'email': 'contact@acumencraft.com'}) }}" class="list-group-item list-group-item-action">
+                            Login as contact@acumencraft.com
+                        </a>
+                    </div>
+                    
+                    {% if debug %}
+                        <h4>Debug Information</h4>
+                        <div class="alert alert-info">
+                            <pre>{{ debug|json_encode(constant('JSON_PRETTY_PRINT'))|raw }}</pre>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

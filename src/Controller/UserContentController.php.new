@@ -1,0 +1,127 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\BlogPost;
+use App\Entity\Project;
+use App\Entity\Program;
+use App\Entity\ResearchPaper;
+use App\Entity\Statistics;
+use App\Enum\ContentStatus;
+use App\Form\BlogPostType;
+use App\Form\ProjectType;
+use App\Form\ProgramType;
+use App\Form\ResearchPaperType;
+use App\Form\StatisticsType;
+use App\Service\FileUploader;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+
+#[Route('/user-content')]
+#[IsGranted('ROLE_USER')]
+class UserContentController extends AbstractController
+{
+    private EntityManagerInterface $entityManager;
+    private FileUploader $fileUploader;
+
+    public function __construct(
+        EntityManagerInterface $entityManager,
+        FileUploader $fileUploader
+    ) {
+        $this->entityManager = $entityManager;
+        $this->fileUploader = $fileUploader;
+    }
+
+    #[Route('/', name: 'app_user_content')]
+    public function index(Request $request): Response
+    {
+        $user = $this->getUser();
+        $searchQuery = $request->query->get('search', '');
+        $status = $request->query->get('status', '');
+        $sortBy = $request->query->get('sort', 'createdAt');
+        $sortDir = $request->query->get('direction', 'DESC');
+        
+        // Validate sort field and direction
+        $validSortFields = ['title', 'createdAt', 'status'];
+        $sortBy = in_array($sortBy, $validSortFields) ? $sortBy : 'createdAt';
+        $sortDir = in_array(strtoupper($sortDir), ['ASC', 'DESC']) ? strtoupper($sortDir) : 'DESC';
+        
+        // Build criteria for repositories
+        $criteria = ['createdBy' => $user];
+        if ($status) {
+            $criteria['status'] = ContentStatus::from($status);
+        }
+        
+        $orderBy = [$sortBy => $sortDir];
+        
+        // Get user's research papers with filters
+        $researchPaperRepo = $this->entityManager->getRepository(ResearchPaper::class);
+        if ($searchQuery) {
+            $researchPapers = $researchPaperRepo->findByFilters($searchQuery, $criteria, $orderBy);
+        } else {
+            $researchPapers = $researchPaperRepo->findBy($criteria, $orderBy);
+        }
+            
+        // Get user's blog posts with filters
+        $blogPostRepo = $this->entityManager->getRepository(BlogPost::class);
+        if ($searchQuery) {
+            $blogPosts = $blogPostRepo->findByFilters($searchQuery, $criteria, $orderBy);
+        } else {
+            $blogPosts = $blogPostRepo->findBy($criteria, $orderBy);
+        }
+            
+        // Get user's statistics with filters
+        $statisticsRepo = $this->entityManager->getRepository(Statistics::class);
+        if ($searchQuery) {
+            $statistics = $statisticsRepo->findByFilters($searchQuery, $criteria, $orderBy);
+        } else {
+            $statistics = $statisticsRepo->findBy($criteria, $orderBy);
+        }
+            
+        // Get user's projects with filters
+        $projectRepo = $this->entityManager->getRepository(Project::class);
+        if ($searchQuery) {
+            $projects = $projectRepo->findByFilters($searchQuery, $criteria, $orderBy);
+        } else {
+            $projects = $projectRepo->findBy($criteria, $orderBy);
+        }
+        
+        // Get user's programs with filters
+        $programRepo = $this->entityManager->getRepository(Program::class);
+        if ($searchQuery) {
+            $programs = $programRepo->findByFilters($searchQuery, $criteria, $orderBy);
+        } else {
+            $programs = $programRepo->findBy($criteria, $orderBy);
+        }
+        
+        // For editors and admins, also get content waiting for approval
+        if ($this->isGranted('ROLE_EDITOR')) {
+            $pendingCriteria = ['status' => ContentStatus::from('draft')];
+            $pendingResearchPapers = $researchPaperRepo->findBy($pendingCriteria + ['isSubmitted' => true]);
+            $pendingBlogPosts = $blogPostRepo->findBy($pendingCriteria + ['isSubmitted' => true]);
+            $pendingStatistics = $statisticsRepo->findBy($pendingCriteria + ['isSubmitted' => true]);
+            $pendingProjects = $projectRepo->findBy($pendingCriteria + ['isSubmitted' => true]);
+            $pendingPrograms = $programRepo->findBy($pendingCriteria + ['isSubmitted' => true]);
+        }
+        
+        return $this->render('user_content/index.html.twig', [
+            'researchPapers' => $researchPapers,
+            'blogPosts' => $blogPosts,
+            'statistics' => $statistics,
+            'projects' => $projects,
+            'programs' => $programs,
+            'searchQuery' => $searchQuery,
+            'statusFilter' => $status,
+            'sortBy' => $sortBy,
+            'sortDir' => $sortDir,
+            'statuses' => [
+                'draft' => 'დრაფტი',
+                'published' => 'გამოქვეყნებული',
+                'archived' => 'არქივირებული'
+            ]
+        ]);
+    }

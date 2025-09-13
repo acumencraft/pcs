@@ -1,0 +1,147 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Notifications{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1>Notifications</h1>
+        
+        <div class="d-flex justify-content-between mb-3">
+            <div>
+                <span class="badge bg-primary">{{ unreadCount }} Unread</span>
+            </div>
+            {% if unreadCount > 0 %}
+                <button id="mark-all-read" class="btn btn-sm btn-outline-primary">Mark All as Read</button>
+            {% endif %}
+        </div>
+        
+        <div class="list-group notification-list">
+            {% if notifications|length > 0 %}
+                {% for notification in notifications %}
+                    <div class="list-group-item list-group-item-action {% if not notification.isRead %}unread{% endif %}" 
+                         data-id="{{ notification.id }}">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">
+                                {% if not notification.isRead %}
+                                    <span class="badge bg-primary me-2">New</span>
+                                {% endif %}
+                                {{ notification.message }}
+                            </h5>
+                            <small>{{ notification.createdAt|date('Y-m-d H:i') }}</small>
+                        </div>
+                        {% if notification.message_ka %}
+                            <p class="mb-1 text-muted">{{ notification.message_ka }}</p>
+                        {% endif %}
+                        {% if notification.actionUrl %}
+                            <div class="mt-2">
+                                <a href="{{ notification.actionUrl }}" class="btn btn-sm btn-outline-primary">View</a>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="list-group-item">
+                    <p class="mb-0">No notifications yet.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mark individual notification as read when clicked
+            document.querySelectorAll('.notification-list .list-group-item').forEach(function(item) {
+                item.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    if (this.classList.contains('unread')) {
+                        fetch('/notifications/mark-read/' + id, {
+                            method: 'POST',
+                            headers: {
+                                'X-Requested-With': 'XMLHttpRequest',
+                                'Content-Type': 'application/json'
+                            }
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                this.classList.remove('unread');
+                                this.querySelector('.badge.bg-primary')?.remove();
+                                
+                                // Update unread count in the header
+                                updateUnreadCount();
+                            }
+                        });
+                    }
+                });
+            });
+            
+            // Mark all notifications as read
+            const markAllReadBtn = document.getElementById('mark-all-read');
+            if (markAllReadBtn) {
+                markAllReadBtn.addEventListener('click', function() {
+                    fetch('/notifications/mark-all-read', {
+                        method: 'POST',
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Content-Type': 'application/json'
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Remove unread styling from all notifications
+                            document.querySelectorAll('.notification-list .list-group-item.unread').forEach(function(item) {
+                                item.classList.remove('unread');
+                                item.querySelector('.badge.bg-primary')?.remove();
+                            });
+                            
+                            // Hide the mark all as read button
+                            markAllReadBtn.style.display = 'none';
+                            
+                            // Update unread count in the header
+                            updateUnreadCount();
+                        }
+                    });
+                });
+            }
+            
+            // Function to update unread count
+            function updateUnreadCount() {
+                fetch('/notifications/count', {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    // Update the count in the header if it exists
+                    const headerCount = document.querySelector('.notification-count');
+                    if (headerCount) {
+                        headerCount.textContent = data.count;
+                        if (data.count > 0) {
+                            headerCount.style.display = 'inline';
+                        } else {
+                            headerCount.style.display = 'none';
+                        }
+                    }
+                    
+                    // Update the count on this page
+                    const pageCount = document.querySelector('.badge.bg-primary');
+                    if (pageCount) {
+                        pageCount.textContent = data.count + ' Unread';
+                    }
+                });
+            }
+        });
+    </script>
+    
+    <style>
+        .notification-list .list-group-item.unread {
+            background-color: rgba(13, 110, 253, 0.05);
+            border-left: 3px solid #0d6efd;
+        }
+    </style>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}რედაქტორის პანელი{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h2>რედაქტორის პანელი</h2>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        მოგესალმებით რედაქტორის პანელში. აქ შეგიძლიათ მართოთ და განიხილოთ კონტენტი.
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header">დასამტკიცებელი კონტენტი</div>
+                                <div class="card-body">
+                                    <p>ნახეთ დასამტკიცებელი კონტენტი და გააკეთეთ რეცენზია</p>
+                                    <a href="{{ path('admin_content_approval') }}" class="btn btn-primary">დასამტკიცებელი კონტენტი</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header">რეცენზიები</div>
+                                <div class="card-body">
+                                    <p>ნახეთ და მართეთ კონტენტის რეცენზიები</p>
+                                    <a href="{{ path('app_reviews_index') }}" class="btn btn-primary">რეცენზიები</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header">კონტენტის მართვა</div>
+                                <div class="card-body">
+                                    <p>კონტენტის მართვა ადმინისტრაციულ პანელში</p>
+                                    <a href="{{ path('admin') }}" class="btn btn-primary">ადმინისტრაციული პანელი</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header">მთავარი გვერდი</div>
+                                <div class="card-body">
+                                    <p>დაბრუნება მთავარ გვერდზე</p>
+                                    <a href="{{ path('app_home') }}" class="btn btn-secondary">მთავარი გვერდი</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

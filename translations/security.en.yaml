@@ -1,0 +1,9 @@
+form:
+    email: "Email"
+    password: "Password"
+    remember_me: "Remember me"
+"Invalid credentials.": "Invalid credentials."
+"Bad credentials.": "Bad credentials."
+"Please enter your email": "Please enter your email"
+"Please enter a valid email": "Please enter a valid email"
+"Please enter your password": "Please enter your password"

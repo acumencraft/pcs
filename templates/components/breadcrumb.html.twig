@@ -1,0 +1,31 @@
+{# templates/components/breadcrumb.html.twig #}
+{# ეს კომპონენტი გამოიყენება breadcrumb ნავიგაციისთვის #}
+{# პარამეტრები: #}
+{# - items - ელემენტების მასივი, რომელიც შეიცავს: #}
+{#   - label - ტექსტი #}
+{#   - path - ბმული (არააუცილებელი, ბოლო ელემენტისთვის) #}
+
+<nav aria-label="breadcrumb" class="pcs-breadcrumb my-3">
+    <ol class="breadcrumb">
+        {# ყოველთვის დავამატოთ მთავარი გვერდი პირველ ელემენტად #}
+        <li class="breadcrumb-item">
+            <a href="{{ path('app_home') }}">
+                <i class="fas fa-home me-1"></i>
+                <span class="d-none d-md-inline">{% trans %}Home{% endtrans %}</span>
+            </a>
+        </li>
+        
+        {# ჩამოვთვალოთ გადაცემული ელემენტები #}
+        {% for item in items %}
+            {% if loop.last %}
+                <li class="breadcrumb-item active" aria-current="page">
+                    {{ item.label }}
+                </li>
+            {% else %}
+                <li class="breadcrumb-item">
+                    <a href="{{ item.path }}">{{ item.label }}</a>
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ol>
+</nav>

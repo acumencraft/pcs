@@ -1,0 +1,173 @@
+/* PCS - Person • Crime • Society Styles */
+
+/* Base styles */
+:root {
+    --pcs-primary: #3490dc;
+    --pcs-secondary: #6c757d;
+    --pcs-success: #38c172;
+    --pcs-danger: #e3342f;
+    --pcs-warning: #ffed4a;
+    --pcs-info: #3498db;
+    --pcs-light: #f8f9fa;
+    --pcs-dark: #343a40;
+}
+
+/* Georgian typography */
+body {
+    font-family: 'Noto Sans Georgian', sans-serif;
+}
+
+/* Override for EasyAdmin */
+.ea-dark-scheme, .ea-light-scheme {
+    --font-family-sans-serif: 'Noto Sans Georgian', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+}
+
+/* Navigation styles */
+.pcs-navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.pcs-navbar .navbar-brand {
+    font-weight: 700;
+}
+
+/* Card styles */
+.pcs-card {
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.pcs-card:hover {
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Hero section styles */
+.pcs-hero {
+    background-color: var(--pcs-light);
+    padding: 3rem 0;
+    border-radius: 0.5rem;
+}
+
+/* Pathways section styles */
+.pcs-pathways {
+    padding: 3rem 0;
+}
+
+.pcs-card-pathway {
+    height: 100%;
+    background-color: #fff;
+    border: none;
+    text-align: center;
+    padding: 2rem;
+}
+
+.pcs-card-pathway .icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--pcs-primary);
+}
+
+/* Statistics card styles */
+.pcs-card-stat {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.pcs-card-stat .value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--pcs-primary);
+}
+
+.pcs-card-stat .label {
+    color: var(--pcs-secondary);
+    font-size: 1rem;
+}
+
+/* Research card styles */
+.pcs-card-research {
+    margin-bottom: 2rem;
+}
+
+.pcs-card-research .card-title {
+    font-weight: 600;
+}
+
+.pcs-card-research .card-subtitle {
+    color: var(--pcs-secondary);
+    font-size: 0.9rem;
+}
+
+/* Chart container styles */
+.pcs-chart-container {
+    position: relative;
+    margin: auto;
+    height: 400px;
+    width: 100%;
+}
+
+/* Form styles */
+.pcs-form .form-control:focus {
+    border-color: var(--pcs-primary);
+    box-shadow: 0 0 0 0.25rem rgba(52, 144, 220, 0.25);
+}
+
+/* Breadcrumb styles */
+.pcs-breadcrumb {
+    background-color: transparent;
+    padding: 1rem 0;
+}
+
+/* Footer styles */
+.pcs-footer {
+    background-color: var(--pcs-light);
+    padding: 3rem 0;
+    margin-top: 3rem;
+}
+
+/* Language switcher */
+.language-switcher .dropdown-item.active {
+    background-color: var(--pcs-primary);
+    color: white;
+}
+
+/* EasyAdmin specific overrides */
+.ea-dark-scheme .content-header, 
+.ea-light-scheme .content-header {
+    padding: 1.5rem 0;
+}
+
+.ea-dark-scheme .form-group label, 
+.ea-dark-scheme .form-group legend.col-form-label,
+.ea-light-scheme .form-group label, 
+.ea-light-scheme .form-group legend.col-form-label {
+    font-size: 1rem;
+}
+
+.ea-dark-scheme .datagrid thead th,
+.ea-light-scheme .datagrid thead th {
+    background-color: var(--pcs-light);
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .pcs-hero {
+        padding: 2rem 0;
+    }
+    
+    .pcs-card-stat .value {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .pcs-card-pathway {
+        padding: 1.5rem;
+    }
+    
+    .pcs-card-pathway .icon {
+        font-size: 2.5rem;
+    }
+}

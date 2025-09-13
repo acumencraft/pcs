@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Crimes - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="mb-4">{% trans %}Crimes{% endtrans %}</h1>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for crime in crimes %}
+            <div class="col">
+                <div class="card h-100">
+                    {% if crime.imageFilename %}
+                        <img src="{{ asset('uploads/crimes/' ~ crime.imageFilename) }}" 
+                             class="card-img-top" 
+                             alt="{{ app.request.locale == 'ka' ? crime.titleKa : crime.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            {{ app.request.locale == 'ka' ? crime.titleKa : crime.title }}
+                        </h5>
+                        <p class="badge bg-secondary mb-2">
+                            {{ app.request.locale == 'ka' ? crime.categoryKa : crime.category }}
+                        </p>
+                        <p class="card-text">
+                            {% if app.request.locale == 'ka' and crime.contentKa %}
+                                {{ crime.contentKa|u.truncate(150, '...') }}
+                            {% else %}
+                                {{ crime.content|u.truncate(150, '...') }}
+                            {% endif %}
+                        </p>
+                        <a href="{{ path('app_crime_show', {'id': crime.id}) }}" class="btn btn-primary">
+                            {% trans %}Read more{% endtrans %}
+                        </a>
+                    </div>
+                    <div class="card-footer text-muted">
+                        {{ crime.createdAt|date('Y-m-d') }}
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <p>{% trans %}No crimes found{% endtrans %}</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

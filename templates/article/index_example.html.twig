@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}PCS - სტატიები{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {% include 'components/breadcrumb.html.twig' with {
+        'items': [
+            {'text': 'მთავარი', 'path': path('app_homepage')},
+            {'text': 'სტატიები', 'active': true}
+        ]
+    } %}
+    
+    {% include 'components/content_section_header.html.twig' with {
+        'title': 'სტატიები',
+        'description': 'იხილეთ ჩვენი უახლესი სტატიები კრიმინოლოგიისა და სამართლის საკითხებზე',
+        'actionLink': path('app_articles_create'),
+        'actionText': 'ახალი სტატია'
+    } %}
+    
+    {% include 'components/content_filter.html.twig' with {
+        'contentType': 'articles',
+        'categories': categories|default([]),
+        'years': years|default([]),
+        'tags': tags|default([]),
+        'currentFilters': app.request.query.all
+    } %}
+    
+    <div class="row g-4">
+        {% for article in articles %}
+            <div class="col-md-6 col-lg-4">
+                {% include 'components/article_card.html.twig' with {'article': article} %}
+            </div>
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    არ მოიძებნა სტატიები. გთხოვთ, შეცვალოთ ფილტრები ან სცადოთ მოგვიანებით.
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    
+    <div class="mt-5">
+        {% include 'components/pagination.html.twig' with {
+            'pagination': pagination,
+            'route': 'app_articles_index',
+            'route_params': app.request.query.all|merge({'page': null})
+        } %}
+    </div>
+    
+    <div class="pcs-related-content mt-5">
+        {% include 'components/content_section_header.html.twig' with {
+            'title': 'პროექტები',
+            'description': 'გაეცანით ჩვენს მიმდინარე კვლევით პროექტებს',
+            'actionLink': path('app_projects_index'),
+            'actionText': 'ყველა პროექტი'
+        } %}
+        
+        <div class="row g-4">
+            {% for project in featuredProjects|default([]) %}
+                <div class="col-md-6 col-lg-4">
+                    {% include 'components/project_card.html.twig' with {'project': project} %}
+                </div>
+            {% else %}
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        ამჟამად აქტიური პროექტები არ არის.
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

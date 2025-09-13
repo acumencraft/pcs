@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Society - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="mb-4">{% trans %}Society{% endtrans %}</h1>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for society in societies %}
+            <div class="col">
+                <div class="card h-100">
+                    {% if society.imageFilename %}
+                        <img src="{{ asset('uploads/societies/' ~ society.imageFilename) }}" 
+                             class="card-img-top" 
+                             alt="{{ app.request.locale == 'ka' ? society.titleKa : society.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            {{ app.request.locale == 'ka' ? society.titleKa : society.title }}
+                        </h5>
+                        <p class="card-text">
+                            <small class="text-muted">{{ app.request.locale == 'ka' ? society.organizationKa : society.organization }}</small>
+                        </p>
+                        <p class="card-text">
+                            {% if app.request.locale == 'ka' and society.contentKa %}
+                                {{ society.contentKa|u.truncate(150, '...') }}
+                            {% else %}
+                                {{ society.content|u.truncate(150, '...') }}
+                            {% endif %}
+                        </p>
+                        <a href="{{ path('app_society_show', {'id': society.id}) }}" class="btn btn-primary">
+                            {% trans %}Read more{% endtrans %}
+                        </a>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">
+                            {% trans %}Added on{% endtrans %} {{ society.createdAt|date('d.m.Y') }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    {% trans %}No society information available.{% endtrans %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

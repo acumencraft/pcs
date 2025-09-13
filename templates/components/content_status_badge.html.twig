@@ -1,0 +1,60 @@
+{% if is_granted('ROLE_USER') %}
+    <div class="workflow-status-badge mb-3">
+        {% if content.status.value == 'draft' %}
+            {% if content.isSubmitted %}
+                <span class="badge bg-info text-white">
+                    <i class="fas fa-hourglass-half me-1"></i> Submitted for Review
+                </span>
+                
+                {% if content.reviews is defined and content.reviews|length > 0 %}
+                    {% set totalReviews = content.reviews|length %}
+                    {% set completedReviews = 0 %}
+                    {% set approvedReviews = 0 %}
+                    
+                    {% for review in content.reviews %}
+                        {% if review.completedAt %}
+                            {% set completedReviews = completedReviews + 1 %}
+                            {% if review.approved %}
+                                {% set approvedReviews = approvedReviews + 1 %}
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                    
+                    <span class="badge bg-secondary ms-1">
+                        <i class="fas fa-check-circle me-1"></i> {{ completedReviews }}/{{ totalReviews }} Reviews Completed
+                    </span>
+                    
+                    {% if completedReviews > 0 %}
+                        <span class="badge {% if approvedReviews == completedReviews %}bg-success{% else %}bg-warning text-dark{% endif %} ms-1">
+                            <i class="fas fa-thumbs-up me-1"></i> {{ approvedReviews }}/{{ completedReviews }} Approved
+                        </span>
+                    {% endif %}
+                {% endif %}
+            {% else %}
+                <span class="badge bg-warning text-dark">
+                    <i class="fas fa-edit me-1"></i> Draft
+                </span>
+            {% endif %}
+        {% elseif content.status.value == 'published' %}
+            <span class="badge bg-success">
+                <i class="fas fa-check-circle me-1"></i> Published
+            </span>
+            
+            {% if content.publishedAt %}
+                <span class="badge bg-light text-dark ms-1">
+                    <i class="fas fa-calendar me-1"></i> {{ content.publishedAt|date('Y-m-d') }}
+                </span>
+            {% endif %}
+        {% elseif content.status.value == 'archived' %}
+            <span class="badge bg-secondary">
+                <i class="fas fa-archive me-1"></i> Archived
+            </span>
+        {% endif %}
+        
+        {% if app.user == content.author or app.user == content.createdBy %}
+            <span class="badge bg-primary ms-1">
+                <i class="fas fa-user me-1"></i> You are the author
+            </span>
+        {% endif %}
+    </div>
+{% endif %}

@@ -1,0 +1,5 @@
+<div class="pcs-action-buttons {{ class|default('') }}">
+    {% for button in buttons %}
+        {% include 'components/action_button.html.twig' with button %}
+    {% endfor %}
+</div>

@@ -1,0 +1,16 @@
+controllers_frontend:
+    resource:
+        path: ../src/Controller/
+        namespace: App\Controller
+    type: attribute
+    exclude: '../src/Controller/Admin/'
+    defaults:
+        priority: 1000
+
+controllers_admin:
+    resource:
+        path: ../src/Controller/Admin/
+        namespace: App\Controller\Admin
+    type: attribute
+    defaults:
+        priority: 500

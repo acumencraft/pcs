@@ -1,0 +1,120 @@
+{% if is_granted('ROLE_REVIEWER') %}
+    <div class="card mb-4">
+        <div class="card-header pb-0">
+            <h5>Review Status</h5>
+        </div>
+        <div class="card-body">
+            {% if content.reviews is defined and content.reviews|length > 0 %}
+                <div class="table-responsive">
+                    <table class="table align-items-center mb-0">
+                        <thead>
+                            <tr>
+                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Reviewer</th>
+                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Status</th>
+                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Date</th>
+                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for review in content.reviews %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex px-2 py-1">
+                                            <div class="d-flex flex-column justify-content-center">
+                                                <h6 class="mb-0 text-sm">{{ review.reviewer.fullName }}</h6>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {% if review.completedAt %}
+                                            {% if review.approved %}
+                                                <span class="badge bg-success">Approved</span>
+                                            {% else %}
+                                                <span class="badge bg-danger">Rejected</span>
+                                            {% endif %}
+                                        {% else %}
+                                            <span class="badge bg-warning text-dark">Pending</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <p class="text-xs font-weight-bold mb-0">
+                                            {% if review.completedAt %}
+                                                {{ review.completedAt|date('Y-m-d H:i') }}
+                                            {% else %}
+                                                Assigned: {{ review.assignedAt|date('Y-m-d H:i') }}
+                                            {% endif %}
+                                        </p>
+                                    </td>
+                                    <td>
+                                        {% if review.completedAt %}
+                                            <a href="{{ path('app_review_view', {'id': review.id}) }}" class="btn btn-sm btn-info">View</a>
+                                        {% else %}
+                                            {% if app.user == review.reviewer %}
+                                                <a href="{{ path('app_review_complete', {'id': review.id}) }}" class="btn btn-sm btn-primary">Complete</a>
+                                            {% else %}
+                                                <span class="text-muted">Awaiting review</span>
+                                            {% endif %}
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info">
+                    <p class="mb-0">No reviews have been assigned yet.</p>
+                </div>
+                
+                {% if is_granted('ROLE_EDITOR') or is_granted('ROLE_ADMIN') %}
+                    <a href="{{ path('app_review_assign', {'contentId': content.id, 'contentType': content_type}) }}" class="btn btn-sm btn-primary mt-2">
+                        <i class="fas fa-user-check me-2"></i>Assign Reviewers
+                    </a>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+{% endif %}
+
+{% if is_granted('ROLE_USER') and content.reviews is defined and content.reviews|length > 0 and app.user == content.author or app.user == content.createdBy %}
+    <div class="card mb-4">
+        <div class="card-header pb-0">
+            <h5>Review Feedback</h5>
+        </div>
+        <div class="card-body">
+            {% set hasCompletedReviews = false %}
+            {% for review in content.reviews %}
+                {% if review.completedAt %}
+                    {% set hasCompletedReviews = true %}
+                    <div class="review-feedback mb-3 p-3 {% if review.approved %}border-success{% else %}border-danger{% endif %} border rounded">
+                        <div class="d-flex justify-content-between mb-2">
+                            <div>
+                                <strong>Reviewer:</strong> {{ review.reviewer.fullName }}
+                            </div>
+                            <div>
+                                {% if review.approved %}
+                                    <span class="badge bg-success">Approved</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Rejected</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="feedback">
+                            <strong>Feedback:</strong>
+                            <p class="mb-0">{{ review.feedback|nl2br }}</p>
+                        </div>
+                        <div class="text-muted mt-2 text-sm">
+                            Completed on {{ review.completedAt|date('Y-m-d H:i') }}
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+            
+            {% if not hasCompletedReviews %}
+                <div class="alert alert-info">
+                    <p class="mb-0">Your content is currently being reviewed. Feedback will appear here once reviews are completed.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endif %}

@@ -1,0 +1,78 @@
+/* Custom admin styles for PCS */
+
+/* Make bilingual fields more distinctive */
+.field-group {
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 5px;
+    background-color: #f8f9fa;
+}
+
+.field-group label {
+    font-weight: bold;
+}
+
+/* Language indicator badges */
+.lang-en, .lang-ka {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+.lang-en {
+    background-color: #e3f2fd;
+    color: #1565c0;
+}
+
+.lang-ka {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+/* Improve the dashboard layout */
+.content-header {
+    margin-bottom: 30px;
+}
+
+.content-header h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+/* Better image previews */
+.image-preview {
+    max-width: 150px;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Fix for long text in tables */
+.table td {
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Improve form display */
+.form-group.field-collection {
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+/* Status indicators */
+.badge-published {
+    background-color: #4caf50;
+    color: white;
+}
+
+.badge-draft {
+    background-color: #ff9800;
+    color: white;
+}

@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ app.request.locale == 'ka' ? person.nameKa : person.name }} - {{ parent() }}
+{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">{% trans %}Home{% endtrans %}</a></li>
+            <li class="breadcrumb-item"><a href="{{ path('app_person_index') }}">{% trans %}Persons{% endtrans %}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">
+                {{ app.request.locale == 'ka' ? person.nameKa : person.name }}
+            </li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-4">
+            {% if person.imageFilename %}
+                <img src="{{ asset('uploads/persons/' ~ person.imageFilename) }}" 
+                     class="img-fluid rounded mb-4" 
+                     alt="{{ app.request.locale == 'ka' ? person.nameKa : person.name }}">
+            {% endif %}
+        </div>
+        <div class="col-md-8">
+            <h1 class="mb-3">{{ app.request.locale == 'ka' ? person.nameKa : person.name }}</h1>
+            
+            <div class="text-muted mb-4">
+                <small>{% trans %}Created at{% endtrans %}: {{ person.createdAt|date('Y-m-d') }}</small>
+                {% if person.updatedAt %}
+                    <small class="ms-3">{% trans %}Updated at{% endtrans %}: {{ person.updatedAt|date('Y-m-d') }}</small>
+                {% endif %}
+            </div>
+            
+            <div class="person-content mb-5">
+                {% if app.request.locale == 'ka' and person.descriptionKa %}
+                    {{ person.descriptionKa|nl2br }}
+                {% else %}
+                    {{ person.description|nl2br }}
+                {% endif %}
+            </div>
+            
+            <a href="{{ path('app_person_index') }}" class="btn btn-secondary">
+                {% trans %}Back to list{% endtrans %}
+            </a>
+            
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('admin', {crudAction: 'edit', crudControllerFqcn: 'App\\Controller\\Admin\\PersonCrudController', entityId: person.id}) }}" 
+                   class="btn btn-primary ms-2">
+                    {% trans %}Edit{% endtrans %}
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

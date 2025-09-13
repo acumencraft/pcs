@@ -1,0 +1,27 @@
+{# templates/components/form_errors.html.twig #}
+{# ეს კომპონენტი გამოიყენება ფორმის შეცდომების გამოსაჩენად #}
+{# პარამეტრები: #}
+{# - form - ფორმის ობიექტი #}
+
+{% if form.vars.errors|length > 0 %}
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            {% for error in form.vars.errors %}
+                <li>{{ error.message }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+
+{% for child in form.children %}
+    {% if child.vars.errors|length > 0 %}
+        <div class="alert alert-danger">
+            <strong>{{ child.vars.label|default(child.vars.name|humanize) }}:</strong>
+            <ul class="mb-0">
+                {% for error in child.vars.errors %}
+                    <li>{{ error.message }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+{% endfor %}

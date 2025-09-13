@@ -1,0 +1,814 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\BlogPost;
+use App\Entity\Project;
+use App\E        // Get user's programs with filters
+                } else {
+            $projects = $projectRepo->findBy($criteria, $orderBy);
+        }
+        
+        // Get user's programs with filters
+        $programRepo = $this->entityManager->getRepository(Program::class);
+        if ($searchQuery) {
+            $programs = $programRepo->findByFilters($searchQuery, $criteria, $orderBy);
+        } else {
+            $programs = $programRepo->findBy($criteria, $orderBy);
+        }
+        
+        // For editors and admins, also get content waiting for approval
+        if ($this->isGranted('ROLE_EDITOR')) {
+            $pendingCriteria = ['status' => ContentStatus::from('draft')];
+            $pendingResearchPapers = $researchPaperRepo->findBy($pendingCriteria + ['isSubmitted' => true]);
+            $pendingBlogPosts = $blogPostRepo->findBy($pendingCriteria + ['isSubmitted' => true]);
+            $pendingStatistics = $statisticsRepo->findBy($pendingCriteria + ['isSubmitted' => true]);
+            $pendingProjects = $projectRepo->findBy($pendingCriteria + ['isSubmitted' => true]);
+            $pendingPrograms = $programRepo->findBy($pendingCriteria + ['isSubmitted' => true]);
+        }
+        
+        return $this->render('user_content/index.html.twig', [
+            'researchPapers' => $researchPapers,
+            'blogPosts' => $blogPosts,
+            'statistics' => $statistics,
+            'projects' => $projects,
+            'programs' => $programs,
+            'searchQuery' => $searchQuery,
+            'statusFilter' => $status,
+            'sortBy' => $sortBy,
+            'sortDir' => $sortDir,
+            'statuses' => [
+                'draft' => 'დრაფტი',
+                'published' => 'გამოქვეყნებული',
+                'archived' => 'არქივირებული'
+            ]
+        ]);
+        
+        // For editors and admins, also get content waiting for approval
+        if ($this->isGranted('ROLE_EDITOR')) {
+            $pendingCriteria = ['status' => ContentStatus::from('draft')];
+            $pendingResearchPapers = $researchPaperRepo->findBy($pendingCriteria + ['isSubmitted' => true]);
+            $pendingBlogPosts = $blogPostRepo->findBy($pendingCriteria + ['isSubmitted' => true]);
+            $pendingStatistics = $statisticsRepo->findBy($pendingCriteria + ['isSubmitted' => true]);
+            $pendingProjects = $projectRepo->findBy($pendingCriteria + ['isSubmitted' => true]);
+            $pendingPrograms = $programRepo->findBy($pendingCriteria + ['isSubmitted' => true]);
+        }
+        
+        return $this->render('user_content/index.html.twig', [
+            'researchPapers' => $researchPapers,
+            'blogPosts' => $blogPosts,
+            'statistics' => $statistics,
+            'projects' => $projects,
+            'programs' => $programs,
+            'searchQuery' => $searchQuery,
+            'statusFilter' => $status,
+            'sortBy' => $sortBy,
+            'sortDir' => $sortDir,
+            'statuses' => [
+                'draft' => 'დრაფტი',
+                'published' => 'გამოქვეყნებული',
+                'archived' => 'არქივირებული'
+            ]
+        ]);am;
+use App\Entity\ResearchPaper;
+use App\Entity\Statistics;
+use App\Enum\ContentStatus;
+use App\Form\BlogPostType;
+use App\Form\ProjectType;
+use App\Form\ProgramType;
+use App\Form\ResearchPaperType;
+use App\Form\StatisticsType;
+use App\Service\FileUploader;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+
+#[Route('/user-content')]
+#[IsGranted('ROLE_USER')]
+class UserContentController extends AbstractController
+{
+    private EntityManagerInterface $entityManager;
+    private FileUploader $fileUploader;
+
+    public function __construct(
+        EntityManagerInterface $entityManager,
+        FileUploader $fileUploader
+    ) {
+        $this->entityManager = $entityManager;
+        $this->fileUploader = $fileUploader;
+    }
+
+    #[Route('/', name: 'app_user_content')]
+    public function index(Request $request): Response
+    {
+        $user = $this->getUser();
+        $searchQuery = $request->query->get('search', '');
+        $status = $request->query->get('status', '');
+        $sortBy = $request->query->get('sort', 'createdAt');
+        $sortDir = $request->query->get('direction', 'DESC');
+        
+        // Validate sort field and direction
+        $validSortFields = ['title', 'createdAt', 'status'];
+        $sortBy = in_array($sortBy, $validSortFields) ? $sortBy : 'createdAt';
+        $sortDir = in_array(strtoupper($sortDir), ['ASC', 'DESC']) ? strtoupper($sortDir) : 'DESC';
+        
+        // Build criteria for repositories
+        $criteria = ['createdBy' => $user];
+        if ($status) {
+            $criteria['status'] = ContentStatus::from($status);
+        }
+        
+        $orderBy = [$sortBy => $sortDir];
+        
+        // Get user's research papers with filters
+        $researchPaperRepo = $this->entityManager->getRepository(ResearchPaper::class);
+        if ($searchQuery) {
+            $researchPapers = $researchPaperRepo->findByFilters($searchQuery, $criteria, $orderBy);
+        } else {
+            $researchPapers = $researchPaperRepo->findBy($criteria, $orderBy);
+        }
+            
+        // Get user's blog posts with filters
+        $blogPostRepo = $this->entityManager->getRepository(BlogPost::class);
+        if ($searchQuery) {
+            $blogPosts = $blogPostRepo->findByFilters($searchQuery, $criteria, $orderBy);
+        } else {
+            $blogPosts = $blogPostRepo->findBy($criteria, $orderBy);
+        }
+            
+        // Get user's statistics with filters
+        $statisticsRepo = $this->entityManager->getRepository(Statistics::class);
+        if ($searchQuery) {
+            $statistics = $statisticsRepo->findByFilters($searchQuery, $criteria, $orderBy);
+        } else {
+            $statistics = $statisticsRepo->findBy($criteria, $orderBy);
+        }
+            
+        // Get user's projects with filters
+        $projectRepo = $this->entityManager->getRepository(Project::class);
+        if ($searchQuery) {
+            $projects = $projectRepo->findByFilters($searchQuery, $criteria, $orderBy);
+        } else {
+            $projects = $projectRepo->findBy($criteria, $orderBy);
+        }
+            
+        // Get user's programs
+        $programs = $this->entityManager->getRepository(Program::class)
+            ->findBy(['createdBy' => $user], ['createdAt' => 'DESC']);
+        
+        return $this->render('user_content/index.html.twig', [
+            'researchPapers' => $researchPapers,
+            'blogPosts' => $blogPosts,
+            'statistics' => $statistics,
+            'projects' => $projects,
+            'programs' => $programs,
+        ]);
+    }
+
+    #[Route('/research-paper/new', name: 'app_user_research_paper_new')]
+    public function newResearchPaper(Request $request): Response
+    {
+        $researchPaper = new ResearchPaper();
+        $researchPaper->setCreatedBy($this->getUser());
+        $researchPaper->setStatus(ContentStatus::DRAFT);
+        
+        $form = $this->createForm(ResearchPaperType::class, $researchPaper);
+        $form->handleRequest($request);
+        
+        if ($form->isSubmitted() && $form->isValid()) {
+            // Handle PDF upload
+            $pdfFile = $form->get('pdfFile')->getData();
+            if ($pdfFile) {
+                $pdfFilename = $this->fileUploader->upload($pdfFile, 'pdfs');
+                $researchPaper->setPdfFilename($pdfFilename);
+            }
+            
+            // Handle image upload
+            $imageFile = $form->get('imageFile')->getData();
+            if ($imageFile) {
+                $imageFilename = $this->fileUploader->upload($imageFile, 'images');
+                $researchPaper->setImageFilename($imageFilename);
+            }
+            
+            $this->entityManager->persist($researchPaper);
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'კვლევითი ნაშრომი წარმატებით შეიქმნა');
+            
+            return $this->redirectToRoute('app_user_content');
+        }
+        
+        return $this->render('user_content/research_paper_form.html.twig', [
+            'form' => $form->createView(),
+            'research_paper' => $researchPaper,
+            'is_edit' => false,
+        ]);
+    }
+
+    #[Route('/research-paper/{id}/edit', name: 'app_user_research_paper_edit')]
+    public function editResearchPaper(Request $request, ResearchPaper $researchPaper): Response
+    {
+        // Check if the user is the owner of the research paper
+        if ($researchPaper->getCreatedBy() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('თქვენ არ გაქვთ ამ ნაშრომის რედაქტირების უფლება');
+        }
+        
+        // Only allow editing of draft research papers that are not submitted
+        if ($researchPaper->getStatus() !== ContentStatus::DRAFT || $researchPaper->isSubmitted()) {
+            $this->addFlash('error', 'მხოლოდ დრაფტ სტატუსის მქონე და არაწარდგენილი ნაშრომების რედაქტირებაა შესაძლებელი');
+            return $this->redirectToRoute('app_user_content');
+        }
+        
+        $form = $this->createForm(ResearchPaperType::class, $researchPaper);
+        $form->handleRequest($request);
+        
+        if ($form->isSubmitted() && $form->isValid()) {
+            // Handle PDF upload
+            $pdfFile = $form->get('pdfFile')->getData();
+            if ($pdfFile) {
+                $pdfFilename = $this->fileUploader->upload($pdfFile, 'pdfs');
+                $researchPaper->setPdfFilename($pdfFilename);
+            }
+            
+            // Handle image upload
+            $imageFile = $form->get('imageFile')->getData();
+            if ($imageFile) {
+                $imageFilename = $this->fileUploader->upload($imageFile, 'images');
+                $researchPaper->setImageFilename($imageFilename);
+            }
+            
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'კვლევითი ნაშრომი წარმატებით განახლდა');
+            
+            return $this->redirectToRoute('app_user_content');
+        }
+        
+        return $this->render('user_content/research_paper_form.html.twig', [
+            'form' => $form->createView(),
+            'research_paper' => $researchPaper,
+            'is_edit' => true,
+        ]);
+    }
+
+    #[Route('/research-paper/{id}/delete', name: 'app_user_research_paper_delete', methods: ['POST'])]
+    public function deleteResearchPaper(Request $request, ResearchPaper $researchPaper): Response
+    {
+        // Check if the user is the owner of the research paper
+        if ($researchPaper->getCreatedBy() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('თქვენ არ გაქვთ ამ ნაშრომის წაშლის უფლება');
+        }
+        
+        // Only allow deletion of draft research papers that are not submitted
+        if ($researchPaper->getStatus() !== ContentStatus::DRAFT || $researchPaper->isSubmitted()) {
+            $this->addFlash('error', 'მხოლოდ დრაფტ სტატუსის მქონე და არაწარდგენილი ნაშრომების წაშლაა შესაძლებელი');
+            return $this->redirectToRoute('app_user_content');
+        }
+        
+        if ($this->isCsrfTokenValid('delete'.$researchPaper->getId(), $request->request->get('_token'))) {
+            $this->entityManager->remove($researchPaper);
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'კვლევითი ნაშრომი წარმატებით წაიშალა');
+        }
+        
+        return $this->redirectToRoute('app_user_content');
+    }
+
+    #[Route('/research-paper/{id}/submit', name: 'app_user_research_paper_submit', methods: ['POST'])]
+    public function submitResearchPaper(Request $request, ResearchPaper $researchPaper): Response
+    {
+        // Check if the user is the owner of the research paper
+        if ($researchPaper->getCreatedBy() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('თქვენ არ გაქვთ ამ ნაშრომის გაგზავნის უფლება');
+        }
+        
+        // Only allow submission of draft research papers that are not already submitted
+        if ($researchPaper->getStatus() !== ContentStatus::DRAFT || $researchPaper->isSubmitted()) {
+            $this->addFlash('error', 'ეს ნაშრომი უკვე გაგზავნილია');
+            return $this->redirectToRoute('app_user_content');
+        }
+        
+        if ($this->isCsrfTokenValid('submit'.$researchPaper->getId(), $request->request->get('_token'))) {
+            // Change status to SUBMITTED or similar when such status is available
+            // For now we keep it as DRAFT but we can add a submitted flag
+            $researchPaper->setIsSubmitted(true);
+            $researchPaper->setSubmittedAt(new \DateTimeImmutable());
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'კვლევითი ნაშრომი წარმატებით გაიგზავნა დასამტკიცებლად');
+        }
+        
+        return $this->redirectToRoute('app_user_content');
+    }
+    
+    #[Route('/blog-post/new', name: 'app_user_blog_post_new')]
+    public function newBlogPost(Request $request): Response
+    {
+        $blogPost = new BlogPost();
+        $blogPost->setAuthor($this->getUser());
+        $blogPost->setStatus(ContentStatus::DRAFT);
+        
+        $form = $this->createForm(BlogPostType::class, $blogPost);
+        $form->handleRequest($request);
+        
+        if ($form->isSubmitted() && $form->isValid()) {
+            // Handle image upload
+            $imageFile = $form->get('imageFile')->getData();
+            if ($imageFile) {
+                $imageFilename = $this->fileUploader->upload($imageFile, 'images');
+                $blogPost->setImageFilename($imageFilename);
+            }
+            
+            // Create slug from title
+            $slug = $this->createSlug($blogPost->getTitle());
+            $blogPost->setSlug($slug);
+            
+            $this->entityManager->persist($blogPost);
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'ბლოგ პოსტი წარმატებით შეიქმნა');
+            
+            return $this->redirectToRoute('app_user_content');
+        }
+        
+        return $this->render('user_content/blog_post_form.html.twig', [
+            'form' => $form->createView(),
+            'blog_post' => $blogPost,
+            'is_edit' => false,
+        ]);
+    }
+    
+    #[Route('/blog-post/{id}/edit', name: 'app_user_blog_post_edit')]
+    public function editBlogPost(Request $request, BlogPost $blogPost): Response
+    {
+        // Check if the user is the owner of the blog post
+        if ($blogPost->getAuthor() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('თქვენ არ გაქვთ ამ ბლოგ პოსტის რედაქტირების უფლება');
+        }
+        
+        // Only allow editing of draft blog posts that are not submitted
+        if ($blogPost->getStatus() !== ContentStatus::DRAFT || $blogPost->isSubmitted()) {
+            $this->addFlash('error', 'მხოლოდ დრაფტ სტატუსის მქონე და არაწარდგენილი ბლოგ პოსტების რედაქტირებაა შესაძლებელი');
+            return $this->redirectToRoute('app_user_content');
+        }
+        
+        $form = $this->createForm(BlogPostType::class, $blogPost);
+        $form->handleRequest($request);
+        
+        if ($form->isSubmitted() && $form->isValid()) {
+            // Handle image upload
+            $imageFile = $form->get('imageFile')->getData();
+            if ($imageFile) {
+                $imageFilename = $this->fileUploader->upload($imageFile, 'images');
+                $blogPost->setImageFilename($imageFilename);
+            }
+            
+            // Update slug if title changed
+            $slug = $this->createSlug($blogPost->getTitle());
+            $blogPost->setSlug($slug);
+            
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'ბლოგ პოსტი წარმატებით განახლდა');
+            
+            return $this->redirectToRoute('app_user_content');
+        }
+        
+        return $this->render('user_content/blog_post_form.html.twig', [
+            'form' => $form->createView(),
+            'blog_post' => $blogPost,
+            'is_edit' => true,
+        ]);
+    }
+    
+    #[Route('/blog-post/{id}/delete', name: 'app_user_blog_post_delete', methods: ['POST'])]
+    public function deleteBlogPost(Request $request, BlogPost $blogPost): Response
+    {
+        // Check if the user is the owner of the blog post
+        if ($blogPost->getAuthor() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('თქვენ არ გაქვთ ამ ბლოგ პოსტის წაშლის უფლება');
+        }
+        
+        // Only allow deletion of draft blog posts that are not submitted
+        if ($blogPost->getStatus() !== ContentStatus::DRAFT || $blogPost->isSubmitted()) {
+            $this->addFlash('error', 'მხოლოდ დრაფტ სტატუსის მქონე და არაწარდგენილი ბლოგ პოსტების წაშლაა შესაძლებელი');
+            return $this->redirectToRoute('app_user_content');
+        }
+        
+        if ($this->isCsrfTokenValid('delete'.$blogPost->getId(), $request->request->get('_token'))) {
+            $this->entityManager->remove($blogPost);
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'ბლოგ პოსტი წარმატებით წაიშალა');
+        }
+        
+        return $this->redirectToRoute('app_user_content');
+    }
+    
+    #[Route('/blog-post/{id}/submit', name: 'app_user_blog_post_submit', methods: ['POST'])]
+    public function submitBlogPost(Request $request, BlogPost $blogPost): Response
+    {
+        // Check if the user is the owner of the blog post
+        if ($blogPost->getAuthor() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You can only submit your own blog posts.');
+        }
+        
+        // Only allow submission of draft blog posts that are not already submitted
+        if ($blogPost->getStatus() !== ContentStatus::DRAFT || $blogPost->isSubmitted()) {
+            throw $this->createAccessDeniedException('You can only submit draft blog posts that have not been submitted yet.');
+        }
+        
+        if ($this->isCsrfTokenValid('submit'.$blogPost->getId(), $request->request->get('_token'))) {
+            $blogPost->setSubmitted(true);
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'ბლოგის პოსტი წარმატებით გაიგზავნა დასამტკიცებლად');
+        }
+        
+        return $this->redirectToRoute('app_user_content');
+    }
+    
+    #[Route('/statistics/new', name: 'app_user_statistics_new')]
+    public function newStatistics(Request $request): Response
+    {
+        $statistics = new Statistics();
+        $statistics->setCreatedBy($this->getUser());
+        $statistics->setStatus(ContentStatus::DRAFT);
+        
+        $form = $this->createForm(StatisticsType::class, $statistics);
+        $form->handleRequest($request);
+        
+        if ($form->isSubmitted() && $form->isValid()) {
+            // Handle image upload
+            $imageFile = $form->get('imageFile')->getData();
+            if ($imageFile) {
+                $imageFilename = $this->fileUploader->upload($imageFile, 'statistics_images');
+                $statistics->setImageFilename($imageFilename);
+            }
+            
+            $this->entityManager->persist($statistics);
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'სტატისტიკა წარმატებით შეიქმნა');
+            
+            return $this->redirectToRoute('app_user_content');
+        }
+        
+        return $this->render('user_content/statistics_form.html.twig', [
+            'form' => $form->createView(),
+            'is_edit' => false,
+        ]);
+    }
+    
+    #[Route('/statistics/{id}/edit', name: 'app_user_statistics_edit')]
+    public function editStatistics(Request $request, Statistics $statistics): Response
+    {
+        // Check if the user is the owner of the statistics
+        if ($statistics->getCreatedBy() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You can only edit your own statistics.');
+        }
+        
+        // Only allow editing of draft statistics that are not submitted
+        if ($statistics->getStatus() !== ContentStatus::DRAFT || $statistics->isSubmitted()) {
+            throw $this->createAccessDeniedException('You can only edit draft statistics that have not been submitted yet.');
+        }
+        
+        $form = $this->createForm(StatisticsType::class, $statistics);
+        $form->handleRequest($request);
+        
+        if ($form->isSubmitted() && $form->isValid()) {
+            // Handle image upload
+            $imageFile = $form->get('imageFile')->getData();
+            if ($imageFile) {
+                $imageFilename = $this->fileUploader->upload($imageFile, 'statistics_images');
+                $statistics->setImageFilename($imageFilename);
+            }
+            
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'სტატისტიკა წარმატებით განახლდა');
+            
+            return $this->redirectToRoute('app_user_content');
+        }
+        
+        return $this->render('user_content/statistics_form.html.twig', [
+            'form' => $form->createView(),
+            'is_edit' => true,
+        ]);
+    }
+    
+    #[Route('/statistics/{id}/delete', name: 'app_user_statistics_delete', methods: ['POST'])]
+    public function deleteStatistics(Request $request, Statistics $statistics): Response
+    {
+        // Check if the user is the owner of the statistics
+        if ($statistics->getCreatedBy() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You can only delete your own statistics.');
+        }
+        
+        // Only allow deletion of draft statistics that are not submitted
+        if ($statistics->getStatus() !== ContentStatus::DRAFT || $statistics->isSubmitted()) {
+            throw $this->createAccessDeniedException('You can only delete draft statistics that have not been submitted yet.');
+        }
+        
+        if ($this->isCsrfTokenValid('delete'.$statistics->getId(), $request->request->get('_token'))) {
+            $this->entityManager->remove($statistics);
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'სტატისტიკა წარმატებით წაიშალა');
+        }
+        
+        return $this->redirectToRoute('app_user_content');
+    }
+    
+    #[Route('/statistics/{id}/submit', name: 'app_user_statistics_submit', methods: ['POST'])]
+    public function submitStatistics(Request $request, Statistics $statistics): Response
+    {
+        // Check if the user is the owner of the statistics
+        if ($statistics->getCreatedBy() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You can only submit your own statistics.');
+        }
+        
+        // Only allow submission of draft statistics that are not already submitted
+        if ($statistics->getStatus() !== ContentStatus::DRAFT || $statistics->isSubmitted()) {
+            throw $this->createAccessDeniedException('You can only submit draft statistics that have not been submitted yet.');
+        }
+        
+        if ($this->isCsrfTokenValid('submit'.$statistics->getId(), $request->request->get('_token'))) {
+            $statistics->setSubmitted(true);
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'სტატისტიკა წარმატებით გაიგზავნა დასამტკიცებლად');
+        }
+        
+        return $this->redirectToRoute('app_user_content');
+    }
+    
+    #[Route('/project/new', name: 'app_user_project_new')]
+    public function newProject(Request $request): Response
+    {
+        $project = new Project();
+        $project->setCreatedBy($this->getUser());
+        $project->setStatus(ContentStatus::DRAFT);
+        
+        $form = $this->createForm(ProjectType::class, $project);
+        $form->handleRequest($request);
+        
+        if ($form->isSubmitted() && $form->isValid()) {
+            // Handle image upload
+            $imageFile = $form->get('imageFile')->getData();
+            if ($imageFile) {
+                $imageFilename = $this->fileUploader->upload($imageFile, 'project_images');
+                $project->setImageFilename($imageFilename);
+            }
+            
+            // Generate slug
+            $project->setSlug($this->createSlug($project->getTitle()));
+            
+            $this->entityManager->persist($project);
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'პროექტი წარმატებით შეიქმნა');
+            
+            return $this->redirectToRoute('app_user_content');
+        }
+        
+        return $this->render('user_content/project_form.html.twig', [
+            'form' => $form->createView(),
+            'is_edit' => false,
+        ]);
+    }
+    
+    #[Route('/project/{id}/edit', name: 'app_user_project_edit')]
+    public function editProject(Request $request, Project $project): Response
+    {
+        // Check if the user is the owner of the project
+        if ($project->getCreatedBy() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You can only edit your own projects.');
+        }
+        
+        // Only allow editing of draft projects that are not submitted
+        if ($project->getStatus() !== ContentStatus::DRAFT || $project->isSubmitted()) {
+            throw $this->createAccessDeniedException('You can only edit draft projects that have not been submitted yet.');
+        }
+        
+        $form = $this->createForm(ProjectType::class, $project);
+        $form->handleRequest($request);
+        
+        if ($form->isSubmitted() && $form->isValid()) {
+            // Handle image upload
+            $imageFile = $form->get('imageFile')->getData();
+            if ($imageFile) {
+                $imageFilename = $this->fileUploader->upload($imageFile, 'project_images');
+                $project->setImageFilename($imageFilename);
+            }
+            
+            // Update slug
+            $project->setSlug($this->createSlug($project->getTitle()));
+            
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'პროექტი წარმატებით განახლდა');
+            
+            return $this->redirectToRoute('app_user_content');
+        }
+        
+        return $this->render('user_content/project_form.html.twig', [
+            'form' => $form->createView(),
+            'is_edit' => true,
+        ]);
+    }
+    
+    #[Route('/project/{id}/delete', name: 'app_user_project_delete', methods: ['POST'])]
+    public function deleteProject(Request $request, Project $project): Response
+    {
+        // Check if the user is the owner of the project
+        if ($project->getCreatedBy() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You can only delete your own projects.');
+        }
+        
+        // Only allow deletion of draft projects that are not submitted
+        if ($project->getStatus() !== ContentStatus::DRAFT || $project->isSubmitted()) {
+            throw $this->createAccessDeniedException('You can only delete draft projects that have not been submitted yet.');
+        }
+        
+        if ($this->isCsrfTokenValid('delete'.$project->getId(), $request->request->get('_token'))) {
+            $this->entityManager->remove($project);
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'პროექტი წარმატებით წაიშალა');
+        }
+        
+        return $this->redirectToRoute('app_user_content');
+    }
+    
+    #[Route('/project/{id}/submit', name: 'app_user_project_submit', methods: ['POST'])]
+    public function submitProject(Request $request, Project $project): Response
+    {
+        // Check if the user is the owner of the project
+        if ($project->getCreatedBy() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You can only submit your own projects.');
+        }
+        
+        // Only allow submission of draft projects that are not already submitted
+        if ($project->getStatus() !== ContentStatus::DRAFT || $project->isSubmitted()) {
+            throw $this->createAccessDeniedException('You can only submit draft projects that have not been submitted yet.');
+        }
+        
+        if ($this->isCsrfTokenValid('submit'.$project->getId(), $request->request->get('_token'))) {
+            $project->setSubmitted(true);
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'პროექტი წარმატებით გაიგზავნა დასამტკიცებლად');
+        }
+        
+        return $this->redirectToRoute('app_user_content');
+    }
+    
+    #[Route('/program/new', name: 'app_user_program_new')]
+    public function newProgram(Request $request): Response
+    {
+        $program = new Program();
+        $program->setCreatedBy($this->getUser());
+        $program->setStatus(ContentStatus::DRAFT);
+        
+        $form = $this->createForm(ProgramType::class, $program);
+        $form->handleRequest($request);
+        
+        if ($form->isSubmitted() && $form->isValid()) {
+            // Handle image upload
+            $imageFile = $form->get('imageFile')->getData();
+            if ($imageFile) {
+                $imageFilename = $this->fileUploader->upload($imageFile, 'program_images');
+                $program->setImageFilename($imageFilename);
+            }
+            
+            // Generate slug
+            $program->setSlug($this->createSlug($program->getTitle()));
+            
+            $this->entityManager->persist($program);
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'პროგრამა წარმატებით შეიქმნა');
+            
+            return $this->redirectToRoute('app_user_content');
+        }
+        
+        return $this->render('user_content/program_form.html.twig', [
+            'form' => $form->createView(),
+            'is_edit' => false,
+        ]);
+    }
+    
+    #[Route('/program/{id}/edit', name: 'app_user_program_edit')]
+    public function editProgram(Request $request, Program $program): Response
+    {
+        // Check if the user is the owner of the program
+        if ($program->getCreatedBy() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You can only edit your own programs.');
+        }
+        
+        // Only allow editing of draft programs that are not submitted
+        if ($program->getStatus() !== ContentStatus::DRAFT || $program->isSubmitted()) {
+            throw $this->createAccessDeniedException('You can only edit draft programs that have not been submitted yet.');
+        }
+        
+        $form = $this->createForm(ProgramType::class, $program);
+        $form->handleRequest($request);
+        
+        if ($form->isSubmitted() && $form->isValid()) {
+            // Handle image upload
+            $imageFile = $form->get('imageFile')->getData();
+            if ($imageFile) {
+                $imageFilename = $this->fileUploader->upload($imageFile, 'program_images');
+                $program->setImageFilename($imageFilename);
+            }
+            
+            // Update slug
+            $program->setSlug($this->createSlug($program->getTitle()));
+            
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'პროგრამა წარმატებით განახლდა');
+            
+            return $this->redirectToRoute('app_user_content');
+        }
+        
+        return $this->render('user_content/program_form.html.twig', [
+            'form' => $form->createView(),
+            'is_edit' => true,
+        ]);
+    }
+    
+    #[Route('/program/{id}/delete', name: 'app_user_program_delete', methods: ['POST'])]
+    public function deleteProgram(Request $request, Program $program): Response
+    {
+        // Check if the user is the owner of the program
+        if ($program->getCreatedBy() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You can only delete your own programs.');
+        }
+        
+        // Only allow deletion of draft programs that are not submitted
+        if ($program->getStatus() !== ContentStatus::DRAFT || $program->isSubmitted()) {
+            throw $this->createAccessDeniedException('You can only delete draft programs that have not been submitted yet.');
+        }
+        
+        if ($this->isCsrfTokenValid('delete'.$program->getId(), $request->request->get('_token'))) {
+            $this->entityManager->remove($program);
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'პროგრამა წარმატებით წაიშალა');
+        }
+        
+        return $this->redirectToRoute('app_user_content');
+    }
+    
+    #[Route('/program/{id}/submit', name: 'app_user_program_submit', methods: ['POST'])]
+    public function submitProgram(Request $request, Program $program): Response
+    {
+        // Check if the user is the owner of the program
+        if ($program->getCreatedBy() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You can only submit your own programs.');
+        }
+        
+        // Only allow submission of draft programs that are not already submitted
+        if ($program->getStatus() !== ContentStatus::DRAFT || $program->isSubmitted()) {
+            throw $this->createAccessDeniedException('You can only submit draft programs that have not been submitted yet.');
+        }
+        
+        if ($this->isCsrfTokenValid('submit'.$program->getId(), $request->request->get('_token'))) {
+            $program->setSubmitted(true);
+            $this->entityManager->flush();
+            
+            $this->addFlash('success', 'პროგრამა წარმატებით გაიგზავნა დასამტკიცებლად');
+        }
+        
+        return $this->redirectToRoute('app_user_content');
+    }
+    
+    /**
+     * Creates a slug from a string.
+     */
+    private function createSlug(string $string): string
+    {
+        // Use transliteration for best support of non-Latin characters
+        $string = transliterator_transliterate('Any-Latin; Latin-ASCII; Lower()', $string);
+        
+        // Replace spaces with hyphens
+        $slug = str_replace(' ', '-', $string);
+        
+        // Remove any non-alphanumeric characters except hyphens
+        $slug = preg_replace('/[^a-z0-9\-]/', '', $slug);
+        
+        // Remove duplicate hyphens
+        $slug = preg_replace('/-+/', '-', $slug);
+        
+        // Remove leading and trailing hyphens
+        $slug = trim($slug, '-');
+        
+        return $slug;
+    }
+}

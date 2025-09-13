@@ -1,0 +1,19 @@
+{% if isMobile is not defined %}
+    {% set isMobile = true %} {# Development: Always show the component for testing #}
+{% endif %}
+
+{% if isMobile %}
+<div class="mobile-scroll-indicator d-block d-md-none">
+    <div class="scroll-indicator-container">
+        <div class="scroll-indicator-text">
+            <i class="fas fa-hand-point-right me-1"></i> 
+            <span>{% trans %}გადაფურცლეთ მარჯვნივ მეტი კონტენტისთვის{% endtrans %}</span>
+        </div>
+        <div class="scroll-indicator-animation">
+            <i class="fas fa-chevron-right"></i>
+            <i class="fas fa-chevron-right"></i>
+            <i class="fas fa-chevron-right"></i>
+        </div>
+    </div>
+</div>
+{% endif %}

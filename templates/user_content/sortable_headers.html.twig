@@ -1,0 +1,34 @@
+<tr>
+    <th>
+        სათაური
+        <a href="{{ path('app_user_content', {
+            'search': searchQuery,
+            'status': statusFilter,
+            'sort': 'title',
+            'direction': sortBy == 'title' and sortDir == 'ASC' ? 'DESC' : 'ASC'
+        }) }}" class="text-muted ms-1">
+            <i class="fas fa-sort{% if sortBy == 'title' %}-{{ sortDir == 'ASC' ? 'up' : 'down' }}{% endif %}"></i>
+        </a>
+    </th>
+    <th>
+        სტატუსი
+        <a href="{{ path('app_user_content', {
+            'search': searchQuery,
+            'status': statusFilter,
+            'sort': 'status',
+            'direction': sortBy == 'status' and sortDir == 'ASC' ? 'DESC' : 'ASC'
+        }) }}" class="text-muted ms-1">
+            <i class="fas fa-sort{% if sortBy == 'status' %}-{{ sortDir == 'ASC' ? 'up' : 'down' }}{% endif %}"></i>
+        </a>
+    </th>
+    <th>
+        შექმნის თარიღი
+        <a href="{{ path('app_user_content', {
+            'search': searchQuery,
+            'status': statusFilter,
+            'sort': 'createdAt',
+            'direction': sortBy == 'createdAt' and sortDir == 'ASC' ? 'DESC' : 'ASC'
+        }) }}" class="text-muted ms-1">
+            <i class="fas fa-sort{% if sortBy == 'createdAt' %}-{{ sortDir == 'ASC' ? 'up' : 'down' }}{% endif %}"></i>
+        </a>
+    </th>

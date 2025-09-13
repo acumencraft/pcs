@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <h1>პროფილის რედაქტირება</h1>
+            
+            <div class="card">
+                <div class="card-body">
+                    {{ form_start(profileForm) }}
+                        {{ form_row(profileForm.firstName) }}
+                        {{ form_row(profileForm.lastName) }}
+                        {{ form_row(profileForm.firstName_ka) }}
+                        {{ form_row(profileForm.lastName_ka) }}
+                        {{ form_row(profileForm.email) }}
+                        
+                        {% if profileForm.plainPassword is defined %}
+                            {{ form_row(profileForm.plainPassword) }}
+                        {% endif %}
+                        
+                        <button type="submit" class="btn btn-primary">შენახვა</button>
+                        <a href="{{ path('app_profile') }}" class="btn btn-secondary">გაუქმება</a>
+                    {{ form_end(profileForm) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
